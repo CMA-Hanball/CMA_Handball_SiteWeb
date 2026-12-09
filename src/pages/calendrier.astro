@@ -1,0 +1,183 @@
+---
+// src/pages/calendrier.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StandingsTable from '../components/StandingsTable.astro';
+import {
+  getUnifiedFixtures,
+  formatDateFr,
+  formatTimeFr,
+} from '../utils/fixtures';
+import { buildGoogleCalendarUrl } from '../utils/calendar';
+
+const matches = await getUnifiedFixtures();
+---
+
+<BaseLayout
+  title="Calendrier & Résultats"
+  description="Calendrier complet, scores officiels FFHandball et billetterie HelloAsso des matchs du CMA Handball à domicile au Gymnase Guy Môquet et à l'extérieur."
+>
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+        Saison 2026–2027 • Synchronisation FFHandball
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+        Calendrier &amp; Résultats
+      </h1>
+      <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
+        Toutes les rencontres officielles de la Nationale 1 Féminine (Poule 2) et des collectifs du
+        club. Cliquez sur « Billetterie » pour réserver votre place au Gymnase Guy Môquet.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Full Filterable Fixtures -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="bg-white border border-hairline rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer par lieu ou statut">
+            {[
+              { id: 'all', label: 'Tous' },
+              { id: 'scheduled', label: 'À venir' },
+              { id: 'finished', label: 'Terminés' },
+              { id: 'home', label: 'Domicile (Guy Môquet)' },
+              { id: 'away', label: 'Extérieur' },
+            ].map((btn, i) => (
+              <button
+                type="button"
+                data-cal-filter={btn.id}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                class={`cal-filter-btn px-3 py-1.5 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors ${
+                  i === 0
+                    ? 'bg-auber-blue text-white border-auber-blue'
+                    : 'bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-ink-muted tabular-nums">
+            {matches.length} rencontres
+          </span>
+        </div>
+
+        <div class="space-y-4" id="full-calendar-list">
+          {matches.map((m) => {
+            const isFinished = m.statut === 'FINISHED' && m.scoreDomicile !== null && m.scoreExterieur !== null;
+            return (
+              <article
+                class="cal-match-card bg-white border border-hairline rounded-lg p-5 shadow-editorial hover:border-auber-blue/40 transition-colors"
+                data-status={isFinished ? 'finished' : 'scheduled'}
+                data-venue={m.isAubervilliersHome ? 'home' : 'away'}
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold bg-auber-blue text-white px-2 py-0.5 rounded">
+                      {m.journee ? `Journée ${m.journee}` : m.division}
+                    </span>
+                    <span
+                      class={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                        m.isAubervilliersHome
+                          ? 'bg-auber-red/10 text-auber-red'
+                          : 'bg-slate-100 text-ink-muted'
+                      }`}
+                    >
+                      {m.isAubervilliersHome ? 'Domicile' : 'Extérieur'}
+                    </span>
+                    <span class="text-xs text-ink-muted">{m.division}</span>
+                  </div>
+                  <time datetime={m.dateIso} class="font-mono text-xs text-ink-muted capitalize tabular-nums">
+                    {formatDateFr(m.dateIso)} • {formatTimeFr(m.dateIso)}
+                  </time>
+                </div>
+
+                <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <p class="font-display font-extrabold text-xl sm:text-2xl text-ink-dark uppercase tracking-wide">
+                      <span class={m.isAubervilliersHome ? 'text-auber-blue' : ''}>
+                        {m.equipeDomicile}
+                      </span>
+                      <span class="text-auber-red mx-2 text-base">vs</span>
+                      <span class={!m.isAubervilliersHome ? 'text-auber-blue' : ''}>
+                        {m.equipeExterieur}
+                      </span>
+                    </p>
+                    <p class="text-xs text-ink-muted mt-1">{m.lieu}</p>
+                    {m.notes && (
+                      <p class="text-xs text-auber-red font-medium mt-1.5">{m.notes}</p>
+                    )}
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    {isFinished ? (
+                      <span class="font-mono font-extrabold text-lg tabular-nums px-4 py-2 rounded bg-court-surface border border-hairline text-auber-blue">
+                        {m.scoreDomicile} – {m.scoreExterieur}
+                      </span>
+                    ) : (
+                      <>
+                        {m.ticketUrl && (
+                          <a
+                            href={m.ticketUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-bold text-xs px-4 py-2.5 rounded transition-colors"
+                          >
+                            Billetterie →
+                          </a>
+                        )}
+                        <a
+                          href={buildGoogleCalendarUrl(m)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="border border-hairline hover:border-auber-blue text-auber-blue font-display uppercase tracking-wider font-bold text-xs px-3 py-2.5 rounded transition-colors"
+                          title="Ajouter à Google Agenda"
+                        >
+                          + Agenda
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Right: Full Standings Table -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24">
+        <StandingsTable compact={false} />
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.cal-filter-btn');
+  const matchCards = document.querySelectorAll<HTMLElement>('.cal-match-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-cal-filter') || 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        b.className = active
+          ? 'cal-filter-btn px-3 py-1.5 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-auber-blue text-white border-auber-blue'
+          : 'cal-filter-btn px-3 py-1.5 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue';
+      });
+
+      matchCards.forEach((card) => {
+        const status = card.getAttribute('data-status');
+        const venue = card.getAttribute('data-venue');
+        const visible =
+          filter === 'all' ||
+          filter === status ||
+          filter === venue;
+        card.style.display = visible ? '' : 'none';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,54 @@
+---
+// src/components/HelloAssoWidget.astro
+// Sandboxed HelloAsso iframe embed with accessible direct external link fallback.
+interface Props {
+  widgetUrl: string;
+  directUrl: string;
+  title: string;
+  height?: number;
+}
+
+const { widgetUrl, directUrl, title, height = 720 } = Astro.props;
+---
+
+<div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
+  <div class="bg-court-surface px-5 py-3.5 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+      <span class="font-display font-bold text-sm uppercase tracking-wider text-auber-blue">
+        Paiement sécurisé 0% commission — HelloAsso
+      </span>
+    </div>
+    <a
+      href={directUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs font-sans font-semibold text-auber-blue hover:text-auber-red underline transition-colors"
+    >
+      Ouvrir dans un nouvel onglet ↗
+    </a>
+  </div>
+
+  <div class="relative bg-white">
+    <iframe
+      title={title}
+      src={widgetUrl}
+      loading="lazy"
+      class="w-full border-0"
+      style={`height: ${height}px;`}
+      allow="payment"
+    ></iframe>
+  </div>
+
+  <div class="bg-court-surface px-5 py-3 border-t border-hairline text-xs text-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <span>Association Loi 1901 : Club Municipal d'Aubervilliers de Handball (RNA W931009336)</span>
+    <a
+      href={directUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-semibold text-auber-blue hover:text-auber-red"
+    >
+      Problème d'affichage ? Accéder directement à HelloAsso →
+    </a>
+  </div>
+</div>

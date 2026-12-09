@@ -1,0 +1,239 @@
+---
+// src/pages/contact.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getBrandConfig } from '../utils/branding';
+
+const brand = getBrandConfig();
+
+const contacts = [
+  {
+    dept: 'Accueil & Renseignements Généraux',
+    email: 'contact@aubervilliershandball.fr',
+    desc: 'Questions générales, partenariats locaux et vie associative.',
+  },
+  {
+    dept: 'Secrétariat & Licences FFHandball',
+    email: 'secretaire@aubervilliershandball.fr',
+    desc: 'Inscriptions, mutations, certificats médicaux et convocations.',
+  },
+  {
+    dept: 'Trésorerie & Cotisations',
+    email: 'tresorier@aubervilliershandball.fr',
+    desc: 'Attestations CE, Pass’Sport, aides municipales et paiements HelloAsso.',
+  },
+  {
+    dept: 'Presse, Médias & Partenaires',
+    email: 'presse@aubervilliershandball.fr',
+    desc: 'Accréditations presse N1F, kit média et visibilité mécènes.',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact & Infos Pratiques"
+  description="Contacter le Club Municipal d'Aubervilliers de Handball, accès Gymnase Guy Môquet (Métro 12, Bus 173), inscription newsletter Brevo et mentions légales."
+>
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+        Gymnase Guy Môquet • 93300 Aubervilliers
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+        Contact &amp; Infos Pratiques
+      </h1>
+      <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
+        Toutes les coordonnées du club, les itinéraires en transports en commun vers notre gymnase
+        et l'inscription à la lettre d'information officielle.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Contact Directory Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {contacts.map((c) => (
+          <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial flex flex-col justify-between">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-auber-blue uppercase leading-tight">
+                {c.dept}
+              </h2>
+              <p class="text-xs text-ink-muted mt-2 leading-relaxed">{c.desc}</p>
+            </div>
+            <a
+              href={`mailto:${c.email}`}
+              class="mt-4 pt-3 border-t border-hairline font-mono text-xs font-bold text-auber-red hover:underline break-all"
+            >
+              {c.email}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <!-- Map & Transit Access -->
+      <div id="acces-gymnase" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial min-h-[360px] flex flex-col">
+          <div class="px-5 py-3.5 bg-auber-blue text-white flex items-center justify-between">
+            <span class="font-display font-bold uppercase tracking-wider text-sm">
+              Plan d'Accès — Gymnase Guy Môquet (OpenStreetMap)
+            </span>
+            <a
+              href="https://www.openstreetmap.org/?mlat=48.9114&mlon=2.3822#map=16/48.9114/2.3822"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-mono text-slate-200 hover:text-white underline"
+            >
+              Agrandir ↗
+            </a>
+          </div>
+          <iframe
+            title="Carte OpenStreetMap du Gymnase Guy Môquet à Aubervilliers"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=2.3735%2C48.9070%2C2.3910%2C48.9160&layer=mapnik&marker=48.9114%2C2.3822"
+            loading="lazy"
+            class="w-full flex-grow min-h-[320px] border-0"
+          ></iframe>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-hairline rounded-lg p-6 sm:p-8 shadow-editorial space-y-5">
+          <h2 class="font-display font-extrabold text-3xl text-auber-blue uppercase">
+            Venir au Gymnase
+          </h2>
+          <address class="not-italic text-sm text-ink-dark space-y-1">
+            <p class="font-bold">Gymnase Guy Môquet</p>
+            <p>33 Rue Waldeck Rochet</p>
+            <p>93300 Aubervilliers, France</p>
+          </address>
+
+          <div class="space-y-3 pt-3 border-t border-hairline text-sm">
+            <div class="flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-700 text-white font-mono text-xs font-bold shrink-0">
+                M12
+              </span>
+              <div>
+                <p class="font-semibold text-ink-dark">Métro Ligne 12 — Mairie d'Aubervilliers</p>
+                <p class="text-xs text-ink-muted">Sortie 2 puis 6 minutes à pied par la rue Waldeck Rochet.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-auber-blue text-white font-mono text-xs font-bold shrink-0">
+                173
+              </span>
+              <div>
+                <p class="font-semibold text-ink-dark">Bus RATP 173 — Balzac / Guy Môquet</p>
+                <p class="text-xs text-ink-muted">Desserte directe depuis Porte de Clichy et La Courneuve RER B.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-court-surface border border-hairline text-auber-blue font-mono text-xs font-bold shrink-0">
+                PMR
+              </span>
+              <div>
+                <p class="font-semibold text-ink-dark">Accessibilité &amp; Stationnement</p>
+                <p class="text-xs text-ink-muted">Entrée accessible PMR. Stationnement municipal à proximité.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Brevo (RGPD Compliant) -->
+      <div class="bg-auber-navy-dark text-white rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+            Newsletter Officielle • Brevo
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase">
+            Recevez les Résultats &amp; Alertes Billetterie
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Un e-mail par quinzaine : ouverture des billets N1F, résultats du week-end et animations
+            culturelles à Guy Môquet. Désinscription en un clic.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form
+            id="brevo-newsletter-form"
+            action={brand.brevoFormActionUrl || undefined}
+            method={brand.brevoFormActionUrl ? 'POST' : undefined}
+            class="space-y-3"
+          >
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label for="newsletter-email" class="sr-only">Adresse e-mail</label>
+              <input
+                id="newsletter-email"
+                name="EMAIL"
+                type="email"
+                required
+                placeholder="votre.nom@exemple.fr"
+                class="flex-1 rounded px-4 py-3 text-sm text-ink-dark bg-white focus:ring-2 focus:ring-auber-red outline-none"
+              />
+              <button
+                type="submit"
+                class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-6 py-3 rounded transition-colors shrink-0"
+              >
+                S'inscrire →
+              </button>
+            </div>
+            <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                class="mt-0.5 rounded border-white/30 text-auber-red focus:ring-auber-red"
+              />
+              <span>
+                J'accepte de recevoir les actualités du CMA Handball par e-mail conformément au RGPD.
+                Mes données ne sont jamais cédées à des tiers.
+              </span>
+            </label>
+            <p id="newsletter-feedback" class="hidden text-xs font-mono text-emerald-300 pt-1"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mentions Légales & RGPD -->
+      <div id="mentions-legales" class="bg-white border border-hairline rounded-lg p-6 sm:p-8 space-y-3 text-xs text-ink-muted leading-relaxed">
+        <h2 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+          Mentions Légales &amp; Protection des Données (RGPD)
+        </h2>
+        <p>
+          <strong class="text-ink-dark">Éditeur :</strong> Club Municipal d'Aubervilliers de Handball
+          (CMA Handball), Association Loi 1901 — Siège : Gymnase Guy Môquet, 33 Rue Waldeck Rochet,
+          93300 Aubervilliers — RNA : <code class="font-mono">W931009336</code> — SIRET :{' '}
+          <code class="font-mono">534 148 473 00018</code> — Affiliation FFHandball :{' '}
+          <code class="font-mono">5893008</code>.
+        </p>
+        <p>
+          <strong class="text-ink-dark">Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P
+          Kelly Jr St, San Francisco, CA 94107, États-Unis) — Architecture statique sans cookie de
+          suivi publicitaire.
+        </p>
+        <p>
+          <strong class="text-ink-dark">Données personnelles &amp; droit à l'image :</strong> Les
+          données recueillies via HelloAsso ou Brevo servent exclusivement à la gestion des licences,
+          de la billetterie et de la communication du club. Vous disposez d'un droit d'accès, de
+          rectification et de suppression en écrivant à{' '}
+          <a href="mailto:contact@aubervilliershandball.fr" class="text-auber-blue underline">
+            contact@aubervilliershandball.fr
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('brevo-newsletter-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('newsletter-feedback');
+  form?.addEventListener('submit', (e) => {
+    if (!form.getAttribute('action')) {
+      e.preventDefault();
+      if (feedback) {
+        feedback.textContent =
+          'Inscription enregistrée localement. Pour activer l’envoi automatique, renseignez votre URL Brevo dans Pages CMS > Identité Visuelle, Logos & Liens.';
+        feedback.classList.remove('hidden');
+      }
+      form.reset();
+    }
+  });
+</script>

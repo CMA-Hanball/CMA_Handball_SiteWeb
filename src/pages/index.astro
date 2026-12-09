@@ -1,0 +1,33 @@
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NextHomeMatchHero from '../components/NextHomeMatchHero.astro';
+import HeritageTimeline from '../components/HeritageTimeline.astro';
+import FixturesAndNews from '../components/FixturesAndNews.astro';
+import RegistrationAndStandings from '../components/RegistrationAndStandings.astro';
+import MatchdayCultureSecondary from '../components/MatchdayCultureSecondary.astro';
+import { getUnifiedFixtures, pickNextHomeMatch } from '../utils/fixtures';
+
+const matches = await getUnifiedFixtures();
+const nextHomeMatch = pickNextHomeMatch(matches);
+---
+
+<BaseLayout
+  title="Accueil"
+  description="Site officiel du Club Municipal d'Aubervilliers de Handball (CMA Handball) — Nationale 1 Féminine, billetterie HelloAsso, résultats FFHandball, équipes jeunes et histoire depuis 1945."
+>
+  <!-- PRIORITY 1: Next N1F Home Match Hero Banner -->
+  <NextHomeMatchHero match={nextHomeMatch} />
+
+  <!-- 1945-to-Present Scroll-Driven Heritage Timeline -->
+  <HeritageTimeline />
+
+  <!-- PRIORITY 2: Match Calendar & Latest Club News -->
+  <FixturesAndNews matches={matches} />
+
+  <!-- PRIORITY 3: Club Registration Pathways & Live N1F Standings -->
+  <RegistrationAndStandings />
+
+  <!-- SECONDARY LAYER: Matchday Atmosphere & Cultural Experiences -->
+  <MatchdayCultureSecondary />
+</BaseLayout>

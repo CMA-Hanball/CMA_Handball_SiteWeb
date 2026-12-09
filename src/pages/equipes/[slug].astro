@@ -1,0 +1,295 @@
+---
+// src/pages/equipes/[slug].astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandSlot from '../../components/BrandSlot.astro';
+import StandingsTable from '../../components/StandingsTable.astro';
+
+export async function getStaticPaths() {
+  const teams = await getCollection('equipes');
+  return teams.map((team) => ({
+    params: { slug: team.id },
+    props: { team },
+  }));
+}
+
+const { team } = Astro.props;
+const { Content } = await render(team);
+
+const allMembers = await getCollection('joueurs_staff');
+const teamMembers = allMembers.filter((m) => m.data.equipeSlug === team.id);
+
+const players = await Promise.all(
+  teamMembers
+    .filter((m) => m.data.role === 'joueur')
+    .sort((a, b) => (a.data.numeroMaillot ?? 999) - (b.data.numeroMaillot ?? 999))
+    .map(async (entry) => ({ entry, rendered: await render(entry) }))
+);
+
+const staff = await Promise.all(
+  teamMembers
+    .filter((m) => m.data.role !== 'joueur')
+    .map(async (entry) => ({ entry, rendered: await render(entry) }))
+);
+
+const posteLabels: Record<string, string> = {
+  GB: 'Gardienne / Gardien',
+  ALG: 'Ailière / Ailier Gauche',
+  ARG: 'Arrière Gauche',
+  DC: 'Demi-Centre',
+  PVT: 'Pivot',
+  ARD: 'Arrière Droite / Droit',
+  ALD: 'Ailière / Ailier Droit',
+  STAFF: 'Encadrement & Staff',
+};
+
+const roleLabels: Record<string, string> = {
+  joueur: 'Joueuse / Joueur',
+  head_coach: 'Entraîneur Principal',
+  assistant_coach: 'Entraîneur Adjoint',
+  staff_medical: 'Staff Médical / Kiné',
+  dirigeant: 'Dirigeant',
+};
+---
+
+<BaseLayout
+  title={team.data.nomEquipe}
+  description={`${team.data.nomEquipe} (${team.data.categorieDivision}) — Effectif, biographies, encadrement et horaires d'entraînement au Gymnase Guy Môquet.`}
+>
+  <!-- Team Header -->
+  <section class="bg-auber-blue text-white py-12 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href="/equipes"
+        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white mb-4"
+      >
+        ← Retour aux équipes
+      </a>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+            {team.data.categorieDivision}
+          </span>
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+            {team.data.nomEquipe}
+          </h1>
+        </div>
+        {team.data.tarifCotisation && (
+          <div class="bg-white/10 border border-white/15 rounded-lg px-4 py-2.5">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-300">
+              Cotisation annuelle
+            </span>
+            <span class="font-display font-extrabold text-2xl text-white">
+              {team.data.tarifCotisation}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Team Overview + Schedule -->
+  <section class="py-12 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="aspect-[16/10] rounded-lg overflow-hidden border border-hairline bg-court-surface">
+          <BrandSlot
+            src={team.data.photoOfficielleEquipe}
+            alt={`Photo officielle ${team.data.nomEquipe}`}
+            className="w-full h-full object-cover"
+            fallbackText={`[Upload Here — Photo Officielle ${team.data.nomEquipe}]`}
+            fallbackSubtext="Modifiable dans Pages CMS > Équipes & Collectifs"
+          />
+        </div>
+        <div class="prose prose-slate max-w-none prose-headings:font-display prose-headings:uppercase prose-headings:text-auber-blue">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="bg-court-surface border border-hairline rounded-lg p-6">
+          <h2 class="font-display font-extrabold text-2xl text-auber-blue uppercase mb-4">
+            Créneaux d'Entraînement
+          </h2>
+          <p class="text-xs text-ink-muted mb-4">
+            <strong class="text-ink-dark">Responsable technique :</strong> {team.data.entraineurPrincipal}
+          </p>
+          <ul class="divide-y divide-hairline">
+            {team.data.creneauxEntrainement.map((slot) => (
+              <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <div>
+                  <p class="font-display font-bold text-lg text-auber-blue uppercase">{slot.jour}</p>
+                  <p class="text-xs text-ink-muted">{slot.lieu}</p>
+                </div>
+                <span class="font-mono text-sm font-bold text-ink-dark bg-white border border-hairline px-3 py-1 rounded tabular-nums self-start sm:self-center">
+                  {slot.horaires}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-5 pt-4 border-t border-hairline">
+            <a
+              href="/rejoindre"
+              class="block w-full text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-3 rounded transition-colors"
+            >
+              S'inscrire dans ce collectif →
+            </a>
+          </div>
+        </div>
+
+        {team.data.pole === 'elite' && <StandingsTable compact={true} />}
+      </aside>
+    </div>
+  </section>
+
+  <!-- Player & Staff Roster with Bios -->
+  <section class="py-14 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+              Trombinoscope &amp; Biographies
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-auber-blue mt-1">
+              Effectif — {team.data.nomEquipe}
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-ink-muted">
+            Fiches gérées dans Pages CMS &gt; Joueuses, Joueurs &amp; Staff
+          </span>
+        </div>
+
+        {players.length > 0 ? (
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {players.map(({ entry, rendered }) => {
+              const BioContent = rendered.Content;
+              return (
+                <article class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial flex flex-col">
+                  <div class="aspect-[4/3] bg-court-surface relative overflow-hidden">
+                    <BrandSlot
+                      src={entry.data.photoPortrait}
+                      alt={`Portrait ${entry.data.nomComplet}`}
+                      className="w-full h-full object-cover object-top"
+                      fallbackText={`[Portrait — ${entry.data.nomComplet}]`}
+                      fallbackSubtext="Upload dans Pages CMS"
+                    />
+                    {entry.data.numeroMaillot !== undefined && (
+                      <div class="absolute top-3 left-3 bg-auber-blue text-white font-display font-extrabold text-2xl leading-none px-3 py-1.5 rounded shadow tabular-nums">
+                        #{entry.data.numeroMaillot}
+                      </div>
+                    )}
+                    {entry.data.capitaine && (
+                      <span class="absolute top-3 right-3 bg-auber-red text-white font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
+                        Capitaine
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="p-5 flex flex-col flex-grow">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-auber-red">
+                      {posteLabels[entry.data.poste] || entry.data.poste}
+                    </span>
+                    <h3 class="font-display font-extrabold text-2xl text-auber-blue mt-0.5">
+                      {entry.data.nomComplet}
+                    </h3>
+
+                    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted font-sans">
+                      {entry.data.anneeArriveeClub && (
+                        <span>Au club depuis <strong class="text-ink-dark">{entry.data.anneeArriveeClub}</strong></span>
+                      )}
+                      {entry.data.clubPrecedent && (
+                        <span>• {entry.data.clubPrecedent}</span>
+                      )}
+                    </div>
+
+                    {(entry.data.matchsJoues !== undefined ||
+                      entry.data.butsMarques !== undefined ||
+                      entry.data.arrets !== undefined) && (
+                      <div class="mt-4 grid grid-cols-3 gap-2 text-center bg-court-surface border border-hairline rounded p-2.5 tabular-nums">
+                        <div>
+                          <span class="block font-mono font-bold text-base text-auber-blue">
+                            {entry.data.matchsJoues ?? '—'}
+                          </span>
+                          <span class="block text-[10px] font-mono uppercase text-ink-muted">Matchs</span>
+                        </div>
+                        {entry.data.poste === 'GB' ? (
+                          <div class="col-span-2">
+                            <span class="block font-mono font-bold text-base text-auber-red">
+                              {entry.data.arrets ?? '—'}
+                            </span>
+                            <span class="block text-[10px] font-mono uppercase text-ink-muted">Arrêts</span>
+                          </div>
+                        ) : (
+                          <div class="col-span-2">
+                            <span class="block font-mono font-bold text-base text-auber-red">
+                              {entry.data.butsMarques ?? '—'}
+                            </span>
+                            <span class="block text-[10px] font-mono uppercase text-ink-muted">Buts</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    <div class="mt-4 pt-3 border-t border-hairline prose prose-sm prose-slate max-w-none text-xs leading-relaxed flex-grow">
+                      <BioContent />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="bg-white border border-dashed border-slate-300 rounded-lg p-8 text-center">
+            <p class="font-display font-bold text-xl text-auber-blue uppercase">
+              Effectif en cours de publication
+            </p>
+            <p class="text-sm text-ink-muted mt-1 max-w-lg mx-auto">
+              Les fiches joueuses et joueurs de ce collectif peuvent être ajoutées directement depuis
+              <strong> Pages CMS &gt; Joueuses, Joueurs &amp; Staff</strong> en sélectionnant cette équipe.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {staff.length > 0 && (
+        <div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue uppercase mb-6">
+            Staff Technique &amp; Encadrement
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {staff.map(({ entry, rendered }) => {
+              const StaffBio = rendered.Content;
+              return (
+                <article class="bg-white border border-hairline rounded-lg p-5 shadow-editorial flex flex-col sm:flex-row gap-5">
+                  <div class="w-full sm:w-32 h-32 rounded-lg overflow-hidden bg-court-surface shrink-0 border border-hairline">
+                    <BrandSlot
+                      src={entry.data.photoPortrait}
+                      alt={entry.data.nomComplet}
+                      className="w-full h-full object-cover"
+                      fallbackText="Photo Staff"
+                    />
+                  </div>
+                  <div class="flex-grow">
+                    <span class="font-mono text-[11px] font-bold uppercase text-auber-red">
+                      {roleLabels[entry.data.role] || entry.data.role}
+                    </span>
+                    <h4 class="font-display font-extrabold text-2xl text-auber-blue mt-0.5">
+                      {entry.data.nomComplet}
+                    </h4>
+                    {entry.data.clubPrecedent && (
+                      <p class="text-xs text-ink-muted mt-0.5">{entry.data.clubPrecedent}</p>
+                    )}
+                    <div class="mt-3 prose prose-sm prose-slate max-w-none text-xs leading-relaxed">
+                      <StaffBio />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

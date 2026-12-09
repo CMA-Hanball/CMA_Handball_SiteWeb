@@ -1,0 +1,698 @@
+# ==============================================================================
+# .pages.yml — Interface d'Administration Sans Code du CMA Handball
+# Plateforme : Pages CMS (https://app.pagescms.org)
+# ==============================================================================
+# Tout membre invité (bénévole, dirigeant, chargé de communication) peut :
+#   - Changer le logo / blason officiel et les liens HelloAsso en 1 clic
+#   - Ajouter, modifier ou supprimer des fiches joueuses/joueurs & staff
+#   - Publier des actualités, événements matchday, albums photos et communiqués
+#   - Téléverser des photos et documents PDF/ZIP sans jamais toucher au code
+# ==============================================================================
+
+media:
+  - name: uploads
+    label: "Photos & Médias"
+    input: public/images/uploads
+    output: /images/uploads
+    categories: [image]
+    rename: safe
+
+  - name: brand
+    label: "Logos & Blasons"
+    input: public/images/brand
+    output: /images/brand
+    categories: [image]
+    rename: safe
+
+  - name: archives
+    label: "Archives 1945"
+    input: public/images/archives
+    output: /images/archives
+    categories: [image]
+    rename: safe
+
+  - name: partners
+    label: "Logos Partenaires"
+    input: public/images/partners
+    output: /images/partners
+    categories: [image]
+    rename: safe
+
+  - name: documents
+    label: "Documents & Kits Presse"
+    input: public/documents
+    output: /documents
+    categories: [document, compressed]
+    rename: safe
+
+content:
+  # ----------------------------------------------------------------------------
+  # 1. IDENTITÉ VISUELLE, LOGOS & LIENS DU CLUB (SINGLETON)
+  # ----------------------------------------------------------------------------
+  - name: config_identite
+    label: "Identité Visuelle, Logos & Liens"
+    description: "Changez le logo / blason du club, l'image d'accueil, les liens HelloAsso et le Kit Presse sans toucher au code."
+    type: file
+    path: src/content/config_identite/general.json
+    format: json
+    fields:
+      - name: clubName
+        label: "Nom Officiel du Club"
+        type: string
+        required: true
+        default: "Club Municipal d'Aubervilliers de Handball"
+      - name: clubShortName
+        label: "Nom Court (En-tête)"
+        type: string
+        required: true
+        default: "CMA Handball"
+      - name: tagline
+        label: "Slogan / Mention Sous le Titre"
+        type: string
+        default: "Aubervilliers • Depuis 1945"
+      - name: logoPrincipalActif
+        label: "Nouveau Logo / Blason Officiel [Upload Here]"
+        type: image
+        description: "Téléversez ici le nouveau logo (PNG transparent ou SVG) lors du changement d'identité. Laissez vide pour continuer d'afficher automatiquement le blason actuel."
+        options:
+          media: brand
+      - name: blasonBlancActif
+        label: "Variante Blason Blanc (Sur fond bleu nuit) [Optionnel]"
+        type: image
+        description: "Optionnel : version monochrome blanche pour les bandeaux sombres. Si vide, le blason principal s'affiche dans un médaillon blanc net."
+        options:
+          media: brand
+      - name: blasonTemporaire1945
+        label: "Blason Actuel de Secours"
+        type: image
+        description: "Blason affiché automatiquement si le champ « Nouveau Logo » est vide. Ne pas supprimer tant que le nouveau logo n'est pas en place."
+        default: "/images/brand/crest-1945-temp.jpg"
+        options:
+          media: brand
+      - name: faviconActif
+        label: "Icône d'Onglet Navigateur (Favicon 512x512) [Optionnel]"
+        type: image
+        options:
+          media: brand
+      - name: afficheHeroDefaut
+        label: "Photo d'Arrière-Plan Bannière Accueil"
+        type: image
+        description: "Photo grand format affichée en fond de la bannière principale d'accueil."
+        options:
+          media: brand
+      - name: kitPresseArchiveZip
+        label: "Archive Kit Presse & Logos (.ZIP) [Upload Here]"
+        type: file
+        description: "Fichier ZIP téléchargeable par les journalistes dans l'Espace Presse."
+        options:
+          media: documents
+      - name: dossierSponsoringPdf
+        label: "Dossier de Sponsoring & Partenariat (.PDF) [Upload Here]"
+        type: file
+        description: "Plaquette PDF téléchargeable par les entreprises partenaires."
+        options:
+          media: documents
+      - name: helloAssoBilletterieUrl
+        label: "Lien Principal Billetterie HelloAsso"
+        type: string
+        description: "URL publique de la boutique billetterie HelloAsso du club."
+      - name: helloAssoBilletterieWidgetUrl
+        label: "URL Widget Intégré Billetterie HelloAsso (iframe)"
+        type: string
+        description: "Lien se terminant par /widget fourni par HelloAsso pour la page Billetterie."
+      - name: helloAssoAdhesionUrl
+        label: "Lien Principal Inscriptions / Adhésions HelloAsso"
+        type: string
+      - name: helloAssoAdhesionWidgetUrl
+        label: "URL Widget Intégré Adhésions HelloAsso (iframe)"
+        type: string
+      - name: brevoFormActionUrl
+        label: "URL Formulaire Newsletter Brevo (Optionnel)"
+        type: string
+        description: "URL d'inscription fournie par votre compte Brevo pour la newsletter."
+      - name: codeCouleurPrimaire
+        label: "Couleur Primaire (Bleu Aubervilliers Hex)"
+        type: string
+        default: "#1D2B64"
+      - name: codeCouleurAccent
+        label: "Couleur Accent (Rouge Sportif Hex)"
+        type: string
+        default: "#E11D48"
+
+  # ----------------------------------------------------------------------------
+  # 2. ACTUALITÉS & VIE DU CLUB
+  # ----------------------------------------------------------------------------
+  - name: actualites
+    label: "Actualités & Vie du Club"
+    description: "Ajoutez, modifiez ou supprimez les comptes-rendus de matchs, annonces et actualités du club."
+    type: collection
+    path: src/content/actualites
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [titre, categorie, datePublication, estPublie]
+      primary: titre
+      sort: [datePublication]
+      default:
+        sort: datePublication
+        order: desc
+    fields:
+      - name: titre
+        label: "Titre de l'Article"
+        type: string
+        required: true
+      - name: datePublication
+        label: "Date de Publication"
+        type: date
+        required: true
+      - name: estPublie
+        label: "Publier sur le Site"
+        type: boolean
+        default: true
+        description: "Décochez pour garder l'article en brouillon."
+      - name: categorie
+        label: "Catégorie"
+        type: select
+        required: true
+        default: "n1f"
+        options:
+          values:
+            - { label: "Nationale 1 Féminine", value: "n1f" }
+            - { label: "Filière Jeunes", value: "jeunes" }
+            - { label: "Vie du Club & Citoyenneté", value: "club" }
+            - { label: "Événements & Soirs de Match", value: "evenements" }
+      - name: imageCouverture
+        label: "Photo de Couverture"
+        type: image
+        options:
+          media: uploads
+      - name: legendeImage
+        label: "Légende / Crédit Photo"
+        type: string
+      - name: auteur
+        label: "Auteur / Rédaction"
+        type: string
+        default: "Rédaction CMA Handball"
+      - name: resume
+        label: "Résumé Court (Affiché sur la page d'accueil)"
+        type: text
+        required: true
+      - name: epingleAccueil
+        label: "Mettre en Une sur l'Accueil"
+        type: boolean
+        default: false
+      - name: body
+        label: "Texte Intégral de l'Article"
+        type: rich-text
+        required: true
+        options:
+          media: uploads
+
+  # ----------------------------------------------------------------------------
+  # 3. MATCHS & BILLETTERIE N1F (SURCHARGES DU FLUX FFHANDBALL)
+  # ----------------------------------------------------------------------------
+  - name: matchs
+    label: "Matchs & Billetterie N1F"
+    description: "Ajoutez un lien HelloAsso, une affiche, un blason adverse ou une consigne spectateurs sur un match."
+    type: collection
+    path: src/content/matchs
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [adversaire, dateHeure, matchADomicile, isFeatured]
+      primary: idMatch
+    fields:
+      - name: idMatch
+        label: "Identifiant du Match (ex: j14-cma-stade-francais)"
+        type: string
+        required: true
+        description: "Doit correspondre à l'identifiant du match dans le calendrier pour le surcharger, ou crée un nouveau match."
+      - name: journee
+        label: "Numéro de Journée"
+        type: number
+      - name: division
+        label: "Compétition / Division"
+        type: select
+        default: "Nationale 1 Féminine"
+        options:
+          values:
+            - "Nationale 1 Féminine"
+            - "Séniors Compétition"
+            - "Filière Jeunes"
+            - "Coupe de France"
+      - name: adversaire
+        label: "Nom du Club Adversaire"
+        type: string
+        required: true
+      - name: logoAdversaire
+        label: "Blason / Logo de l'Adversaire"
+        type: image
+        options:
+          media: uploads
+      - name: dateHeure
+        label: "Date et Heure du Coup d'Envoi (AAAA-MM-JJTHH:MM)"
+        type: date
+        required: true
+        options:
+          time: true
+      - name: matchADomicile
+        label: "Match à Domicile (Gymnase Guy Môquet)"
+        type: boolean
+        default: true
+      - name: lieuPersonnalise
+        label: "Lieu / Gymnase (Optionnel)"
+        type: string
+        description: "Laissez vide pour « Gymnase Guy Môquet, Aubervilliers »."
+      - name: isFeatured
+        label: "Mettre en Avant sur la Bannière Accueil"
+        type: boolean
+        default: false
+      - name: urlHelloAssoBilletterie
+        label: "Lien Billetterie HelloAsso"
+        type: string
+        description: "Collez l'URL directe de la billetterie HelloAsso de ce match."
+      - name: afficheMatch
+        label: "Visuel / Affiche Officielle du Match"
+        type: image
+        options:
+          media: uploads
+      - name: scoreAubervilliers
+        label: "Score Final CMA (Laisser vide si match à venir)"
+        type: number
+      - name: scoreAdversaire
+        label: "Score Final Adversaire (Laisser vide si match à venir)"
+        type: number
+      - name: noteReportAnnulation
+        label: "Consigne Spectateurs / Animation / Report"
+        type: string
+        description: "Ex : Ouverture des portes à 19h30 • Fanfare CRR 93 à la mi-temps."
+
+  # ----------------------------------------------------------------------------
+  # 4. ÉQUIPES & COLLECTIFS
+  # ----------------------------------------------------------------------------
+  - name: equipes
+    label: "Équipes & Collectifs"
+    description: "Gérez les collectifs (N1F, Séniors, Jeunes, École de Hand, Handfit) et leurs horaires d'entraînement."
+    type: collection
+    path: src/content/equipes
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [nomEquipe, categorieDivision, pole, ordreAffichage]
+      primary: nomEquipe
+      sort: [ordreAffichage]
+    fields:
+      - name: nomEquipe
+        label: "Nom Officiel de l'Équipe"
+        type: string
+        required: true
+      - name: categorieDivision
+        label: "Division / Niveau de Compétition"
+        type: string
+        required: true
+      - name: pole
+        label: "Pôle Sportif"
+        type: select
+        required: true
+        options:
+          values:
+            - { label: "Élite Féminine (N1F)", value: "elite" }
+            - { label: "Pôle Séniors", value: "seniors" }
+            - { label: "Filière Jeunes Compétition", value: "jeunes" }
+            - { label: "École de Hand & Premiers Pas", value: "ecole" }
+            - { label: "Loisir & Handfit Santé", value: "loisir" }
+      - name: entraineurPrincipal
+        label: "Entraîneur Responsable"
+        type: string
+        required: true
+      - name: photoOfficielleEquipe
+        label: "Photo Officielle de l'Équipe [Upload Here]"
+        type: image
+        options:
+          media: uploads
+      - name: ordreAffichage
+        label: "Ordre d'Affichage"
+        type: number
+        default: 10
+      - name: tarifCotisation
+        label: "Tarif Licence Annuelle (Affiché sur Rejoindre)"
+        type: string
+      - name: creneauxEntrainement
+        label: "Créneaux d'Entraînement"
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.jour} — {fields.horaires}"
+        fields:
+          - name: jour
+            label: "Jour de la semaine"
+            type: string
+            required: true
+          - name: horaires
+            label: "Tranche Horaire (ex: 19h30 - 21h00)"
+            type: string
+            required: true
+          - name: lieu
+            label: "Salle / Gymnase"
+            type: string
+            default: "Gymnase Guy Môquet, Aubervilliers"
+      - name: body
+        label: "Présentation du Collectif & Objectifs de la Saison"
+        type: rich-text
+        options:
+          media: uploads
+
+  # ----------------------------------------------------------------------------
+  # 5. JOUEUSES, JOUEURS & STAFF (BIOS COMPLÈTES)
+  # ----------------------------------------------------------------------------
+  - name: joueurs_staff
+    label: "Joueuses, Joueurs & Staff (Bios)"
+    description: "Ajoutez, modifiez ou supprimez facilement les portraits, postes, numéros de maillot et biographies."
+    type: collection
+    path: src/content/joueurs_staff
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [nomComplet, numeroMaillot, poste, equipeSlug, role]
+      primary: nomComplet
+      sort: [numeroMaillot, nomComplet]
+    fields:
+      - name: nomComplet
+        label: "Prénom et Nom"
+        type: string
+        required: true
+      - name: role
+        label: "Rôle au sein du Club"
+        type: select
+        required: true
+        default: "joueur"
+        options:
+          values:
+            - { label: "Joueuse / Joueur", value: "joueur" }
+            - { label: "Entraîneur Principal", value: "head_coach" }
+            - { label: "Entraîneur Adjoint / Préparateur", value: "assistant_coach" }
+            - { label: "Staff Médical / Kiné", value: "staff_medical" }
+            - { label: "Dirigeant / Accompagnateur", value: "dirigeant" }
+      - name: equipeSlug
+        label: "Équipe de Rattachement"
+        type: select
+        required: true
+        default: "nationale-1-feminine"
+        options:
+          values:
+            - { label: "Nationale 1 Féminine (N1F)", value: "nationale-1-feminine" }
+            - { label: "Séniors Masculins", value: "seniors-masculins" }
+            - { label: "Séniors Féminines 2", value: "seniors-feminines-2" }
+            - { label: "Filière Jeunes (U18 / U15 / U13)", value: "filiere-jeunes" }
+            - { label: "École de Hand (U11 / BabyHand)", value: "ecole-de-hand" }
+            - { label: "Loisir & Handfit", value: "loisir-handfit" }
+      - name: numeroMaillot
+        label: "Numéro de Maillot"
+        type: number
+      - name: poste
+        label: "Poste de Jeu"
+        type: select
+        default: "DC"
+        options:
+          values:
+            - { label: "Gardienne / Gardien (GB)", value: "GB" }
+            - { label: "Ailière / Ailier Gauche (ALG)", value: "ALG" }
+            - { label: "Arrière Gauche (ARG)", value: "ARG" }
+            - { label: "Demi-Centre (DC)", value: "DC" }
+            - { label: "Pivot (PVT)", value: "PVT" }
+            - { label: "Arrière Droite / Droit (ARD)", value: "ARD" }
+            - { label: "Ailière / Ailier Droit (ALD)", value: "ALD" }
+            - { label: "Staff / Encadrement", value: "STAFF" }
+      - name: capitaine
+        label: "Capitaine de l'Équipe"
+        type: boolean
+        default: false
+      - name: anneeArriveeClub
+        label: "Année d'Arrivée au CMA Handball"
+        type: number
+      - name: clubPrecedent
+        label: "Club Précédent / Formation"
+        type: string
+      - name: photoPortrait
+        label: "Photo Portrait Officielle [Upload Here]"
+        type: image
+        description: "Portrait vertical recommandé (format 3:4). Laissez vide pour afficher le blason en attente."
+        options:
+          media: uploads
+      - name: matchsJoues
+        label: "[Optionnel] Matchs Joués (Saison)"
+        type: number
+      - name: butsMarques
+        label: "[Optionnel] Buts Marqués (Saison)"
+        type: number
+      - name: arrets
+        label: "[Optionnel] Arrêts Effectués (Gardiennes)"
+        type: number
+      - name: body
+        label: "Biographie & Parcours Sportif"
+        type: rich-text
+        description: "Rédigez la bio de la joueuse, du joueur ou du membre du staff."
+
+  # ----------------------------------------------------------------------------
+  # 6. ÉVÉNEMENTS & ANIMATIONS SOIRS DE MATCH
+  # ----------------------------------------------------------------------------
+  - name: evenements
+    label: "Événements & Animations Matchday"
+    description: "Annoncez les fanfares (CRR 93), troupes de danse (Indans'cité), tournois et rendez-vous du club."
+    type: collection
+    path: src/content/evenements
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [titreEvenement, dateEvenement, partenaireCulturel]
+      primary: titreEvenement
+      sort: [dateEvenement]
+    fields:
+      - name: titreEvenement
+        label: "Titre de l'Événement / Animation"
+        type: string
+        required: true
+      - name: dateEvenement
+        label: "Date de l'Événement"
+        type: date
+        required: true
+      - name: horaire
+        label: "Horaire (ex: 19h30 — Mi-temps N1F)"
+        type: string
+      - name: lieu
+        label: "Lieu"
+        type: string
+        default: "Gymnase Guy Môquet, Aubervilliers"
+      - name: partenaireCulturel
+        label: "Partenaire / Collectif Associé"
+        type: select
+        default: "Fanfare CRR 93"
+        options:
+          values:
+            - "Fanfare CRR 93"
+            - "Troupe Indans'cité"
+            - "Speaker & Ambiance Populaire"
+            - "Tournoi & Vie du Club"
+            - "Autre"
+      - name: photoIllustration
+        label: "Photo ou Affiche de l'Animation [Upload Here]"
+        type: image
+        options:
+          media: uploads
+      - name: resume
+        label: "Résumé Court"
+        type: text
+        required: true
+      - name: body
+        label: "Programme Détaillé"
+        type: rich-text
+
+  # ----------------------------------------------------------------------------
+  # 7. FRISE HISTORIQUE (1945 – AUJOURD'HUI)
+  # ----------------------------------------------------------------------------
+  - name: timeline
+    label: "Frise Historique (1945 – Aujourd'hui)"
+    description: "Gérez les grandes époques de la frise chronologique interactive sur la page d'accueil et la page Le Club."
+    type: collection
+    path: src/content/timeline
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [ordreAffichage, annee, titre]
+      primary: annee
+      sort: [ordreAffichage]
+    fields:
+      - name: ordreAffichage
+        label: "Ordre Chronologique (1, 2, 3...)"
+        type: number
+        required: true
+      - name: annee
+        label: "Année ou Période (ex: 1945)"
+        type: string
+        required: true
+      - name: titre
+        label: "Titre de l'Époque"
+        type: string
+        required: true
+      - name: photoArchive
+        label: "Photo d'Époque / Scan Archive [Upload Here]"
+        type: image
+        description: "Format recommandé : 1200 x 800 px (Noir & Blanc ou Couleur). Laissez vide pour afficher l'emplacement dédié."
+        options:
+          media: archives
+      - name: legendePhoto
+        label: "Légende / Crédit Archive"
+        type: string
+      - name: legendeHistorique
+        label: "Récit Historique de l'Époque"
+        type: text
+        required: true
+
+  # ----------------------------------------------------------------------------
+  # 8. GALERIE PHOTOS & ALBUMS MÉDIAS
+  # ----------------------------------------------------------------------------
+  - name: galerie
+    label: "Galerie Photos & Albums"
+    description: "Créez et enrichissez les albums photos (Matchs N1F, Jeunes, Supporters, Archives)."
+    type: collection
+    path: src/content/galerie
+    format: json
+    filename: "{year}-{month}-{primary}.json"
+    view:
+      fields: [titreAlbum, categorie, dateEvenement]
+      primary: titreAlbum
+      sort: [dateEvenement]
+    fields:
+      - name: titreAlbum
+        label: "Titre de l'Album Photo"
+        type: string
+        required: true
+      - name: categorie
+        label: "Catégorie"
+        type: select
+        required: true
+        default: "Matchs N1F"
+        options:
+          values:
+            - "Matchs N1F"
+            - "Jeunes & Formation"
+            - "Événements & Supporters"
+            - "Archives Historiques"
+      - name: dateEvenement
+        label: "Date de Prise de Vue"
+        type: date
+        required: true
+      - name: creditPhotographe
+        label: "Crédit Photographe"
+        type: string
+        default: "CMA Handball"
+      - name: photos
+        label: "Photos de l'Album"
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.legende}"
+        fields:
+          - name: image
+            label: "Image"
+            type: image
+            required: true
+            options:
+              media: uploads
+          - name: legende
+            label: "Légende de la Photo"
+            type: string
+
+  # ----------------------------------------------------------------------------
+  # 9. PARTENAIRES & SPONSORS
+  # ----------------------------------------------------------------------------
+  - name: partenaires
+    label: "Partenaires & Sponsors"
+    description: "Administrez le mur des partenaires institutionnels, officiels et fournisseurs locaux."
+    type: collection
+    path: src/content/partenaires
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [nom, categoriePartenaire, ordreAffichage]
+      primary: nom
+      sort: [ordreAffichage]
+    fields:
+      - name: nom
+        label: "Nom de l'Entreprise ou Institution"
+        type: string
+        required: true
+      - name: categoriePartenaire
+        label: "Niveau de Partenariat"
+        type: select
+        required: true
+        default: "officiel"
+        options:
+          values:
+            - { label: "Partenaire Institutionnel (Ville, Département, Région, ANS)", value: "institutionnel" }
+            - { label: "Partenaire Majeur & Officiel", value: "officiel" }
+            - { label: "Fournisseur & Soutien Local", value: "fournisseur" }
+      - name: logoFichier
+        label: "Logo du Partenaire (SVG ou PNG transparent) [Upload Here]"
+        type: image
+        options:
+          media: partners
+      - name: siteWebUrl
+        label: "Lien vers leur Site Internet"
+        type: string
+      - name: descriptionCourte
+        label: "Mention Courte (Optionnel)"
+        type: string
+      - name: ordreAffichage
+        label: "Ordre d'Affichage (1 en premier)"
+        type: number
+        default: 10
+
+  # ----------------------------------------------------------------------------
+  # 10. ESPACE PRESSE & COMMUNIQUÉS
+  # ----------------------------------------------------------------------------
+  - name: presse
+    label: "Espace Presse & Communiqués"
+    description: "Publiez les communiqués officiels et mettez à disposition les documents téléchargeables."
+    type: collection
+    path: src/content/presse
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [titreDocument, typeDocument, datePublication]
+      primary: titreDocument
+      sort: [datePublication]
+    fields:
+      - name: titreDocument
+        label: "Titre du Communiqué ou Document"
+        type: string
+        required: true
+      - name: typeDocument
+        label: "Catégorie"
+        type: select
+        required: true
+        default: "Communiqué de Presse"
+        options:
+          values:
+            - "Communiqué de Presse"
+            - "Kit Média & Logos Officiels"
+            - "Dossier de Partenariat"
+            - "Photos HD Équipe"
+      - name: datePublication
+        label: "Date de Publication"
+        type: date
+        required: true
+      - name: fichierUpload
+        label: "Fichier Téléchargeable (PDF / ZIP) [Upload Here]"
+        type: file
+        options:
+          media: documents
+      - name: contactPresseReferent
+        label: "Contact Presse Référent"
+        type: string
+        default: "presse@aubervilliershandball.fr"
+      - name: body
+        label: "Contenu du Communiqué"
+        type: rich-text

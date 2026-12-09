@@ -1,0 +1,430 @@
+---
+// src/pages/partenaires-presse.astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import { getBrandConfig, resolveClubLogo } from '../utils/branding';
+import { formatShortDateFr } from '../utils/fixtures';
+
+const brand = getBrandConfig();
+const { src: activeLogoSrc } = resolveClubLogo('primary');
+
+const partners = (await getCollection('partenaires')).sort(
+  (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
+);
+const institutionnels = partners.filter((p) => p.data.categoriePartenaire === 'institutionnel');
+const officiels = partners.filter((p) => p.data.categoriePartenaire === 'officiel');
+const fournisseurs = partners.filter((p) => p.data.categoriePartenaire === 'fournisseur');
+
+const pressDocs = await Promise.all(
+  (await getCollection('presse'))
+    .sort((a, b) => b.data.datePublication.getTime() - a.data.datePublication.getTime())
+    .map(async (entry) => ({ entry, rendered: await render(entry) }))
+);
+
+const swatches = [
+  { name: 'Bleu Aubervilliers (Primaire)', hex: brand.codeCouleurPrimaire, textClass: 'text-white' },
+  { name: 'Bleu Nuit Profond', hex: '#141D54', textClass: 'text-white' },
+  { name: 'Rouge Sportif (Accent)', hex: brand.codeCouleurAccent, textClass: 'text-white' },
+  { name: 'Surface Parquet Clair', hex: '#F4F6FA', textClass: 'text-ink-dark' },
+];
+---
+
+<BaseLayout
+  title="Partenaires & Espace Presse"
+  description="Soutiens institutionnels, entreprises mécènes, dossier de sponsoring, kit média officiel, charte graphique et accréditations presse du CMA Handball."
+>
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+        Mécénat, Institutions &amp; Médias
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+        Partenaires &amp; Espace Presse
+      </h1>
+      <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
+        Soutenez le sport féminin de haut niveau et la formation jeunesse à Aubervilliers, ou
+        accédez à nos ressources médias officielles et demandes d'accréditation.
+      </p>
+    </div>
+  </section>
+
+  <!-- PART 1: PARTNERS -->
+  <section class="py-14 bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Tier 1: Institutional -->
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red">
+          Collectivités &amp; Institutions
+        </span>
+        <h2 class="font-display font-extrabold text-3xl text-auber-blue uppercase mt-1 mb-6">
+          Partenaires Institutionnels
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {institutionnels.map((p) => (
+            <div class="border border-hairline rounded-lg p-5 bg-court-surface flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-3">
+                {p.data.logoFichier ? (
+                  <img src={p.data.logoFichier} alt={p.data.nom} class="h-10 w-auto object-contain" loading="lazy" />
+                ) : (
+                  <h3 class="font-display font-extrabold text-xl text-auber-blue uppercase">{p.data.nom}</h3>
+                )}
+              </div>
+              {p.data.descriptionCourte && (
+                <p class="text-xs text-ink-muted leading-relaxed">{p.data.descriptionCourte}</p>
+              )}
+              {p.data.siteWebUrl && (
+                <a
+                  href={p.data.siteWebUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] font-semibold text-auber-blue hover:text-auber-red underline"
+                >
+                  Site officiel ↗
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tier 2 & 3: Corporate / Local Sponsors -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="border border-hairline rounded-lg p-6 bg-white">
+          <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+            Partenaires Majeurs &amp; Officiels
+          </h3>
+          {officiels.length > 0 ? (
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              {officiels.map((p) => (
+                <a
+                  href={p.data.siteWebUrl || '#'}
+                  target={p.data.siteWebUrl ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  class="p-4 border border-hairline rounded bg-court-surface text-center font-display font-bold text-auber-blue"
+                >
+                  {p.data.logoFichier ? (
+                    <img src={p.data.logoFichier} alt={p.data.nom} class="h-10 mx-auto object-contain" />
+                  ) : (
+                    p.data.nom
+                  )}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-3 text-sm text-ink-muted">
+              Rejoignez le Club Partenaires du CMA Handball et associez votre entreprise au rayonnement
+              de notre équipe Nationale 1 Féminine en Île-de-France.{' '}
+              <em class="text-ink-muted/80">(Ajout en 1 clic dans Pages CMS &gt; Partenaires &amp; Sponsors.)</em>
+            </p>
+          )}
+        </div>
+
+        <div class="border border-hairline rounded-lg p-6 bg-white">
+          <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+            Fournisseurs &amp; Soutiens Locaux
+          </h3>
+          {fournisseurs.length > 0 ? (
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              {fournisseurs.map((p) => (
+                <div class="p-4 border border-hairline rounded bg-court-surface text-center font-display font-bold text-auber-blue">
+                  {p.data.nom}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-3 text-sm text-ink-muted">
+              Commerçants d'Aubervilliers, équipementiers et partenaires santé : soutenez nos équipes
+              jeunes et l'École de Hand.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <!-- Sponsorship Prospectus CTA -->
+      <div class="bg-auber-blue text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold">
+            Mécénat Déductible à 60% (Association d'Intérêt Général)
+          </span>
+          <h3 class="font-display font-extrabold text-3xl uppercase mt-1">
+            Devenir Partenaire du CMA Handball
+          </h3>
+          <p class="text-sm text-slate-200 mt-1.5">
+            Visibilité maillot N1F, panneautique au Gymnase Guy Môquet, mécénat École de Hand et
+            soirées entreprises.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          {brand.dossierSponsoringPdf ? (
+            <a
+              href={brand.dossierSponsoringPdf}
+              download
+              class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-5 py-3 rounded shadow transition-colors"
+            >
+              Télécharger le Dossier Sponsoring (PDF)
+            </a>
+          ) : (
+            <span class="border border-dashed border-white/40 bg-white/10 text-slate-200 font-mono text-xs px-4 py-3 rounded">
+              [Upload Here — Dossier Sponsoring PDF dans Pages CMS]
+            </span>
+          )}
+          <a
+            href="mailto:contact@aubervilliershandball.fr?subject=Demande%20de%20Partenariat%20CMA%20Handball"
+            class="border border-white/40 hover:border-white text-white font-display uppercase tracking-wider font-bold text-sm px-5 py-3 rounded transition-colors"
+          >
+            Nous contacter
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: PRESS & MEDIA KIT -->
+  <section id="espace-presse" class="py-14 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+          Journalistes, Photographes &amp; Diffuseurs
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-auber-blue uppercase mt-1">
+          Espace Presse &amp; Kit Média
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Media Assets & Palette -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white border border-hairline rounded-lg p-6 shadow-editorial space-y-5">
+            <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+              Identité Visuelle &amp; Blason Officiel
+            </h3>
+            <div class="flex flex-col sm:flex-row items-center gap-6 bg-court-surface border border-hairline rounded-lg p-5">
+              <BrandLogo variant="primary" sizeClass="h-24 w-24" showBadgeOnDark={false} />
+              <div class="space-y-2 text-center sm:text-left">
+                <p class="font-display font-bold text-lg text-auber-blue uppercase">
+                  Blason Officiel Actif
+                </p>
+                <p class="text-xs text-ink-muted">
+                  Se met automatiquement à jour lors du déploiement du nouveau logo dans Pages CMS.
+                </p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                  <a
+                    href={activeLogoSrc}
+                    download
+                    class="bg-auber-blue hover:bg-auber-navy-dark text-white font-display uppercase tracking-wider font-bold text-xs px-3.5 py-2 rounded transition-colors"
+                  >
+                    Télécharger le Blason
+                  </a>
+                  {brand.kitPresseArchiveZip ? (
+                    <a
+                      href={brand.kitPresseArchiveZip}
+                      download
+                      class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-bold text-xs px-3.5 py-2 rounded transition-colors"
+                    >
+                      Pack Logos &amp; Kit Média (.ZIP)
+                    </a>
+                  ) : (
+                    <span class="border border-dashed border-slate-300 text-ink-muted font-mono text-[11px] px-3 py-2 rounded">
+                      [Upload Here — Pack Kit Média .ZIP]
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <!-- Palette Swatches -->
+            <div>
+              <p class="font-mono text-xs font-bold uppercase text-ink-muted mb-2.5">
+                Palette Officielle (Cliquez pour copier le code Hex)
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                {swatches.map((s) => (
+                  <button
+                    type="button"
+                    data-copy-hex={s.hex}
+                    class={`copy-hex-btn rounded-md p-3 text-left border border-hairline transition-transform active:scale-95 ${s.textClass}`}
+                    style={`background-color: ${s.hex};`}
+                  >
+                    <span class="block font-mono text-xs font-bold">{s.hex}</span>
+                    <span class="block text-[11px] opacity-90 mt-0.5">{s.name}</span>
+                  </button>
+                ))}
+              </div>
+              <p id="hex-copied-msg" class="text-xs font-mono text-emerald-700 mt-2 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Official Press Releases -->
+          <div class="bg-white border border-hairline rounded-lg p-6 shadow-editorial space-y-4">
+            <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+              Communiqués &amp; Documents Presse
+            </h3>
+            <div class="divide-y divide-hairline">
+              {pressDocs.map(({ entry, rendered }) => {
+                const DocBody = rendered.Content;
+                return (
+                  <article class="py-4 first:pt-0 last:pb-0 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-mono text-[11px] font-bold uppercase text-auber-red">
+                        {entry.data.typeDocument}
+                      </span>
+                      <time class="font-mono text-xs text-ink-muted">
+                        {formatShortDateFr(entry.data.datePublication)}
+                      </time>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-auber-blue">
+                      {entry.data.titreDocument}
+                    </h4>
+                    <div class="prose prose-sm prose-slate max-w-none text-xs">
+                      <DocBody />
+                    </div>
+                    {entry.data.fichierUpload && (
+                      <a
+                        href={entry.data.fichierUpload}
+                        download
+                        class="inline-block text-xs font-mono font-bold text-auber-blue hover:text-auber-red underline"
+                      >
+                        Télécharger la pièce jointe →
+                      </a>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <!-- Press Accreditation Request Form -->
+        <div class="lg:col-span-6">
+          <div class="bg-white border border-hairline rounded-lg p-6 sm:p-8 shadow-editorial">
+            <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+              Demande d'Accréditation Presse
+            </h3>
+            <p class="text-sm text-ink-muted mt-1">
+              Journalistes, photographes et vidéastes souhaitant couvrir un match au Gymnase Guy
+              Môquet (délai recommandé : 48h avant le coup d'envoi).
+            </p>
+
+            <form id="accreditation-form" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="press-name" class="block text-xs font-semibold text-ink-dark mb-1">
+                    Nom et Prénom *
+                  </label>
+                  <input
+                    id="press-name"
+                    name="name"
+                    type="text"
+                    required
+                    class="w-full rounded border border-hairline px-3.5 py-2.5 text-sm focus:border-auber-blue focus:ring-1 focus:ring-auber-blue outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="press-media" class="block text-xs font-semibold text-ink-dark mb-1">
+                    Média / Rédaction *
+                  </label>
+                  <input
+                    id="press-media"
+                    name="media"
+                    type="text"
+                    required
+                    class="w-full rounded border border-hairline px-3.5 py-2.5 text-sm focus:border-auber-blue focus:ring-1 focus:ring-auber-blue outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="press-email" class="block text-xs font-semibold text-ink-dark mb-1">
+                    E-mail Professionnel *
+                  </label>
+                  <input
+                    id="press-email"
+                    name="email"
+                    type="email"
+                    required
+                    class="w-full rounded border border-hairline px-3.5 py-2.5 text-sm focus:border-auber-blue focus:ring-1 focus:ring-auber-blue outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="press-role" class="block text-xs font-semibold text-ink-dark mb-1">
+                    Fonction
+                  </label>
+                  <select
+                    id="press-role"
+                    name="role"
+                    class="w-full rounded border border-hairline px-3.5 py-2.5 text-sm bg-white focus:border-auber-blue focus:ring-1 focus:ring-auber-blue outline-none"
+                  >
+                    <option>Journaliste Rédacteur</option>
+                    <option>Photographe Bord de Terrain</option>
+                    <option>Caméraman / Diffuseur</option>
+                    <option>Radio / Podcast</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="press-match" class="block text-xs font-semibold text-ink-dark mb-1">
+                  Match concerné &amp; besoins spécifiques
+                </label>
+                <textarea
+                  id="press-match"
+                  name="message"
+                  rows="4"
+                  placeholder="Ex : N1F CMA vs Stade Français (19 décembre) — Demande accès bord de terrain et zone mixte."
+                  class="w-full rounded border border-hairline px-3.5 py-2.5 text-sm focus:border-auber-blue focus:ring-1 focus:ring-auber-blue outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-auber-blue hover:bg-auber-navy-dark text-white font-display uppercase tracking-wider font-extrabold text-sm px-5 py-3 rounded transition-colors"
+              >
+                Envoyer la demande d'accréditation →
+              </button>
+              <p class="text-[11px] text-ink-muted">
+                Ou écrivez directement à{' '}
+                <a href="mailto:presse@aubervilliershandball.fr" class="text-auber-blue underline font-semibold">
+                  presse@aubervilliershandball.fr
+                </a>.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const hexMsg = document.getElementById('hex-copied-msg');
+  document.querySelectorAll<HTMLButtonElement>('.copy-hex-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.getAttribute('data-copy-hex');
+      if (!hex) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+        if (hexMsg) {
+          hexMsg.textContent = `Code couleur ${hex} copié dans le presse-papiers.`;
+          hexMsg.classList.remove('hidden');
+        }
+      } catch {
+        // Clipboard unavailable
+      }
+    });
+  });
+
+  const form = document.getElementById('accreditation-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent(
+      `[Accréditation Presse CMA] ${data.get('media') || ''} — ${data.get('name') || ''}`
+    );
+    const body = encodeURIComponent(
+      `Nom : ${data.get('name')}\nMédia : ${data.get('media')}\nFonction : ${data.get('role')}\nEmail : ${data.get('email')}\n\nMessage :\n${data.get('message')}`
+    );
+    window.location.href = `mailto:presse@aubervilliershandball.fr?subject=${subject}&body=${body}`;
+  });
+</script>

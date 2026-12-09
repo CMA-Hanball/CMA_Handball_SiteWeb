@@ -1,0 +1,44 @@
+name: Synchronisation Quotidienne FFHandball
+
+on:
+  schedule:
+    # Exécution chaque nuit à 03:00 UTC (04:00 CET)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-ffhb:
+    name: Extraction Classements & Matchs N1F Poule 2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Initialisation Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Exécution du script de synchronisation FFHandball
+        env:
+          FFHB_API_KEY: ${{ secrets.FFHB_API_KEY }}
+        run: npm run sync:ffhb
+
+      - name: Commit et Push des données mises à jour
+        run: |
+          git config --local user.name "CMA Handball Data Bot"
+          git config --local user.email "bot@aubervilliershandball.fr"
+          git add src/data/ffhb-standings.json src/data/ffhb-matches.json
+          if git diff --quiet --cached; then
+            echo "Aucune mise à jour de classement ou de score détectée."
+          else
+            git commit -m "chore(data): mise à jour auto classements et calendriers FFHandball"
+            git push origin main
+          fi

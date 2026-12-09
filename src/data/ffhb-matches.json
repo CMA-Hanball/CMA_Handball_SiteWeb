@@ -1,0 +1,112 @@
+{
+  "lastUpdated": "2026-12-09T03:00:00.000Z",
+  "season": "2026-2027",
+  "competitionId": "32608",
+  "pouleId": "191235",
+  "data": [
+    {
+      "id": "j08-cma-alfortville",
+      "journee": 8,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "equipeExterieur": "US ALFORTVILLE HANDBALL",
+      "isAubervilliersHome": true,
+      "scoreDomicile": 31,
+      "scoreExterieur": 26,
+      "statut": "FINISHED",
+      "dateIso": "2026-11-14T20:30:00+01:00",
+      "lieu": "Gymnase Guy Môquet, Aubervilliers"
+    },
+    {
+      "id": "j09-rouen-cma",
+      "journee": 9,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "ROUEN HANDBALL",
+      "equipeExterieur": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "isAubervilliersHome": false,
+      "scoreDomicile": 24,
+      "scoreExterieur": 29,
+      "statut": "FINISHED",
+      "dateIso": "2026-11-21T20:00:00+01:00",
+      "lieu": "Kindarena Annexe, Rouen"
+    },
+    {
+      "id": "j10-cma-noisy",
+      "journee": 10,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "equipeExterieur": "ENTENTE NOISY-LE-GRAND / GAGNY 2",
+      "isAubervilliersHome": true,
+      "scoreDomicile": 33,
+      "scoreExterieur": 25,
+      "statut": "FINISHED",
+      "dateIso": "2026-12-05T20:30:00+01:00",
+      "lieu": "Gymnase Guy Môquet, Aubervilliers"
+    },
+    {
+      "id": "j11-cma-stade-francais",
+      "journee": 11,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "equipeExterieur": "STADE FRANÇAIS PARIS HANDBALL",
+      "isAubervilliersHome": true,
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "statut": "SCHEDULED",
+      "dateIso": "2026-12-19T20:30:00+01:00",
+      "lieu": "Gymnase Guy Môquet, Aubervilliers"
+    },
+    {
+      "id": "j12-stella-cma",
+      "journee": 12,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "STELLA SAINT-MAUR HANDBALL 2",
+      "equipeExterieur": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "isAubervilliersHome": false,
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "statut": "SCHEDULED",
+      "dateIso": "2027-01-16T20:00:00+01:00",
+      "lieu": "Gymnase Brossolette, Saint-Maur-des-Fossés"
+    },
+    {
+      "id": "j13-cma-acbb",
+      "journee": 13,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "equipeExterieur": "ACBB HANDBALL BOULOGNE",
+      "isAubervilliersHome": true,
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "statut": "SCHEDULED",
+      "dateIso": "2027-01-30T20:30:00+01:00",
+      "lieu": "Gymnase Guy Môquet, Aubervilliers"
+    },
+    {
+      "id": "j14-conflans-cma",
+      "journee": 14,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "HBC CONFLANS",
+      "equipeExterieur": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "isAubervilliersHome": false,
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "statut": "SCHEDULED",
+      "dateIso": "2027-02-13T20:30:00+01:00",
+      "lieu": "Gymnase Bérégovoy, Conflans-Sainte-Honorine"
+    },
+    {
+      "id": "j15-cma-colombes",
+      "journee": 15,
+      "division": "Nationale 1 Féminine",
+      "equipeDomicile": "CLUB MUNICIPAL D'AUBERVILLIERS",
+      "equipeExterieur": "COLOMBES HANDBALL",
+      "isAubervilliersHome": true,
+      "scoreDomicile": null,
+      "scoreExterieur": null,
+      "statut": "SCHEDULED",
+      "dateIso": "2027-02-27T20:30:00+01:00",
+      "lieu": "Gymnase Guy Môquet, Aubervilliers"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+---
+// src/components/NextHomeMatchHero.astro
+// Priority 1 — Next N1F Home Match Hero Banner with live countdown,
+// HelloAsso ticketing CTA, and single-match calendar deep-links.
+import BrandLogo from './BrandLogo.astro';
+import { getBrandConfig } from '../utils/branding';
+import {
+  formatDateFr,
+  formatTimeFr,
+  type UnifiedMatch,
+} from '../utils/fixtures';
+import {
+  buildGoogleCalendarUrl,
+  buildSingleMatchIcsDataUri,
+} from '../utils/calendar';
+
+interface Props {
+  match?: UnifiedMatch;
+}
+
+const { match } = Astro.props;
+const brand = getBrandConfig();
+const googleCalUrl = match ? buildGoogleCalendarUrl(match) : '#';
+const icsDataUri = match ? buildSingleMatchIcsDataUri(match) : '#';
+const opponentInitials = match
+  ? match.adversaire
+      .split(/\s+/)
+      .filter((w) => w.length > 2)
+      .slice(0, 3)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase()
+  : 'ADV';
+---
+
+<section class="relative bg-auber-navy-dark text-white overflow-hidden border-b border-white/10">
+  <!-- Background Matchday Photography + Aubervilliers Navy Scrim -->
+  <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+    <img
+      src={brand.afficheHeroDefaut}
+      alt=""
+      class="w-full h-full object-cover object-center opacity-30 scale-[1.01]"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#141D54]/95 via-[#1D2B64]/88 to-[#141D54]/82"></div>
+    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#141D54] to-transparent"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left Editorial Statement -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/15 px-3 py-1.5 rounded text-xs font-mono uppercase tracking-wider text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-auber-red animate-pulse" aria-hidden="true"></span>
+          <span>Nationale 1 Féminine • Poule 2 • Depuis 1945</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-[4.25rem] uppercase leading-[0.95] tracking-tight text-white">
+          Fierté Populaire &amp;<br />
+          <span class="text-auber-red">Haute Performance</span>
+        </h1>
+
+        <p class="font-sans text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+          Club Municipal d'Aubervilliers de Handball — du parquet de Nationale 1 Féminine à l'École
+          de Hand, un bastion sportif et citoyen au <strong class="text-white">Gymnase Guy Môquet</strong>.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={match?.ticketUrl || '/billetterie'}
+            target={match?.ticketUrl ? '_blank' : undefined}
+            rel={match?.ticketUrl ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-base px-6 py-3.5 rounded shadow-lg transition-all duration-150 hover:-translate-y-0.5"
+          >
+            <span>Réserver ma place — HelloAsso</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/rejoindre"
+            class="inline-flex items-center gap-2 border border-white/40 hover:border-white hover:bg-white/10 text-white font-display uppercase tracking-wider font-bold text-base px-5 py-3.5 rounded transition-colors"
+          >
+            Rejoindre le Club
+          </a>
+        </div>
+
+        <!-- Quick Municipal Facts -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg">
+          <div>
+            <p class="font-display font-extrabold text-3xl text-white leading-none tabular-nums">1945</p>
+            <p class="text-[11px] font-sans text-slate-300 mt-1">Fondation municipale</p>
+          </div>
+          <div>
+            <p class="font-display font-extrabold text-3xl text-white leading-none tabular-nums">N1F</p>
+            <p class="text-[11px] font-sans text-slate-300 mt-1">Équipe fanion Poule 2</p>
+          </div>
+          <div>
+            <p class="font-display font-extrabold text-3xl text-white leading-none">Guy Môquet</p>
+            <p class="text-[11px] font-sans text-slate-300 mt-1">Métro 12 • Aubervilliers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Priority 1 Matchday Card -->
+      {match && (
+        <div class="lg:col-span-6">
+          <div class="bg-white text-ink-dark rounded-xl border border-hairline shadow-2xl overflow-hidden">
+            <!-- Card Header Strip -->
+            <div class="bg-auber-blue text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-auber-red">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-auber-red animate-pulse" aria-hidden="true"></span>
+                <span class="font-display font-extrabold uppercase tracking-wider text-sm">
+                  Prochain Match à Domicile
+                </span>
+              </div>
+              <span class="font-mono text-xs text-slate-200 uppercase">
+                {match.division}{match.journee ? ` • J${match.journee}` : ''}
+              </span>
+            </div>
+
+            <div class="p-6 space-y-6">
+              <!-- Club vs Opponent Crest Lockup -->
+              <div class="grid grid-cols-11 items-center gap-2 text-center">
+                <div class="col-span-4 flex flex-col items-center">
+                  <BrandLogo
+                    variant="primary"
+                    sizeClass="h-20 w-20 sm:h-24 sm:w-24"
+                    showBadgeOnDark={false}
+                  />
+                  <p class="font-display font-extrabold text-lg sm:text-xl text-auber-blue uppercase leading-tight mt-2.5">
+                    CMA Aubervilliers
+                  </p>
+                  <span class="text-[11px] font-mono text-ink-muted uppercase">Domicile</span>
+                </div>
+
+                <div class="col-span-3 flex flex-col items-center justify-center">
+                  <span class="font-display font-extrabold text-3xl sm:text-4xl text-auber-red tracking-tight">
+                    VS
+                  </span>
+                  <span class="mt-1 px-2 py-0.5 rounded bg-court-surface border border-hairline font-mono text-[11px] font-bold text-auber-blue">
+                    {formatTimeFr(match.dateIso)}
+                  </span>
+                </div>
+
+                <div class="col-span-4 flex flex-col items-center">
+                  {match.logoAdversaire ? (
+                    <img
+                      src={match.logoAdversaire}
+                      alt={`Blason ${match.adversaire}`}
+                      class="h-20 w-20 sm:h-24 sm:w-24 object-contain"
+                      loading="eager"
+                    />
+                  ) : (
+                    <div class="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-court-surface border-2 border-hairline flex items-center justify-center font-display font-extrabold text-2xl text-auber-blue">
+                      {opponentInitials}
+                    </div>
+                  )}
+                  <p class="font-display font-extrabold text-lg sm:text-xl text-ink-dark uppercase leading-tight mt-2.5">
+                    {match.adversaire}
+                  </p>
+                  <span class="text-[11px] font-mono text-ink-muted uppercase">Visiteur</span>
+                </div>
+              </div>
+
+              <!-- Date, Time & Venue Bar -->
+              <div class="bg-court-surface border border-hairline rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 font-sans font-semibold text-ink-dark capitalize">
+                  <svg class="w-4 h-4 text-auber-red shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>{formatDateFr(match.dateIso)} — {formatTimeFr(match.dateIso)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 font-sans text-ink-muted">
+                  <svg class="w-4 h-4 text-auber-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span class="font-medium">{match.lieu}</span>
+                </div>
+              </div>
+
+              <!-- Live Tabular Countdown -->
+              <div
+                id="next-match-countdown"
+                data-kickoff={match.dateIso}
+                class="grid grid-cols-4 gap-2 text-center"
+                aria-label="Compte à rebours avant le coup d'envoi"
+              >
+                {[
+                  { id: 'cd-days', label: 'Jours' },
+                  { id: 'cd-hours', label: 'Heures' },
+                  { id: 'cd-mins', label: 'Min' },
+                  { id: 'cd-secs', label: 'Sec' },
+                ].map((unit) => (
+                  <div class="bg-auber-blue/5 border border-auber-blue/15 rounded-md py-2.5 px-1">
+                    <span
+                      id={unit.id}
+                      class="block font-mono font-bold text-2xl sm:text-3xl text-auber-blue tabular-nums leading-none"
+                    >
+                      --
+                    </span>
+                    <span class="block mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                      {unit.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {match.notes && (
+                <p class="text-xs font-sans text-ink-muted bg-rose-50/70 border border-rose-200/70 rounded px-3.5 py-2.5">
+                  <strong class="text-auber-red font-semibold">Soir de match :</strong> {match.notes}
+                </p>
+              )}
+
+              <!-- Action Row -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+                <a
+                  href={match.ticketUrl || '/billetterie'}
+                  target={match.ticketUrl ? '_blank' : undefined}
+                  rel={match.ticketUrl ? 'noopener noreferrer' : undefined}
+                  class="flex-1 text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-3 rounded shadow-sm transition-colors"
+                >
+                  Réserver ma place — HelloAsso
+                </a>
+                <div class="flex items-center gap-2">
+                  <a
+                    href={googleCalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 sm:flex-none text-center border border-hairline hover:border-auber-blue text-auber-blue font-display uppercase tracking-wider font-bold text-xs px-3.5 py-3 rounded transition-colors"
+                    title="Ajouter ce match à Google Calendar"
+                  >
+                    + Google Agenda
+                  </a>
+                  <a
+                    href={icsDataUri}
+                    download={`${match.id}.ics`}
+                    class="flex-1 sm:flex-none text-center border border-hairline hover:border-auber-blue text-auber-blue font-display uppercase tracking-wider font-bold text-xs px-3.5 py-3 rounded transition-colors"
+                    title="Ajouter ce match à Apple Calendar ou Outlook"
+                  >
+                    + iCal
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const container = document.getElementById('next-match-countdown');
+  if (container) {
+    const kickoffStr = container.getAttribute('data-kickoff');
+    const targetMs = kickoffStr ? new Date(kickoffStr).getTime() : NaN;
+    const elDays = document.getElementById('cd-days');
+    const elHours = document.getElementById('cd-hours');
+    const elMins = document.getElementById('cd-mins');
+    const elSecs = document.getElementById('cd-secs');
+
+    const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
+
+    const updateCountdown = () => {
+      if (Number.isNaN(targetMs)) return;
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        if (elDays) elDays.textContent = '00';
+        if (elHours) elHours.textContent = '00';
+        if (elMins) elMins.textContent = '00';
+        if (elSecs) elSecs.textContent = '00';
+        return;
+      }
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      if (elDays) elDays.textContent = pad(days);
+      if (elHours) elHours.textContent = pad(hours);
+      if (elMins) elMins.textContent = pad(mins);
+      if (elSecs) elSecs.textContent = pad(secs);
+    };
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+</script>

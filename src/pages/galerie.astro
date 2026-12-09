@@ -1,0 +1,179 @@
+---
+// src/pages/galerie.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatShortDateFr } from '../utils/fixtures';
+
+const albums = (await getCollection('galerie')).sort(
+  (a, b) => b.data.dateEvenement.getTime() - a.data.dateEvenement.getTime()
+);
+---
+
+<BaseLayout
+  title="Galerie Photos & Archives"
+  description="Albums photos des matchs de Nationale 1 Féminine, de la filière jeunes, des supporters et des archives historiques du CMA Handball."
+>
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+        Médiathèque du Club • Gérée sur Pages CMS
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+        Galerie Photos &amp; Archives
+      </h1>
+      <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
+        Revivez les soirées N1F au Gymnase Guy Môquet, les tournois jeunes et l'ambiance des
+        tribunes. Chaque album peut être enrichi directement par les bénévoles dans Pages CMS.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Category Filter -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les albums photos">
+        {['Tous', 'Matchs N1F', 'Jeunes & Formation', 'Événements & Supporters', 'Archives Historiques'].map(
+          (cat, i) => (
+            <button
+              type="button"
+              data-gal-filter={cat}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              class={`gal-filter-btn px-4 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors ${
+                i === 0
+                  ? 'bg-auber-blue text-white border-auber-blue'
+                  : 'bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue'
+              }`}
+            >
+              {cat}
+            </button>
+          )
+        )}
+      </div>
+
+      <!-- Albums -->
+      <div class="space-y-10">
+        {albums.map((album) => (
+          <section
+            class="gal-album bg-white border border-hairline rounded-xl p-6 sm:p-8 shadow-editorial"
+            data-category={album.data.categorie}
+          >
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-hairline mb-6">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase text-auber-red">
+                  {album.data.categorie} • {formatShortDateFr(album.data.dateEvenement)}
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue uppercase mt-0.5">
+                  {album.data.titreAlbum}
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-ink-muted">
+                Crédit : {album.data.creditPhotographe}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {album.data.photos.map((photo) => (
+                <figure class="group border border-hairline rounded-lg overflow-hidden bg-court-surface">
+                  <button
+                    type="button"
+                    data-lightbox-src={photo.image}
+                    data-lightbox-caption={photo.legende || album.data.titreAlbum}
+                    class="lightbox-trigger block w-full aspect-[16/10] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-auber-red"
+                  >
+                    <img
+                      src={photo.image}
+                      alt={photo.legende || album.data.titreAlbum}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </button>
+                  {photo.legende && (
+                    <figcaption class="px-3.5 py-2.5 text-xs text-ink-muted">
+                      {photo.legende}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- Youth Image Rights Notice -->
+      <div class="bg-white border border-hairline rounded-lg p-5 text-xs text-ink-muted">
+        <strong class="text-auber-blue">Protection &amp; Droit à l'image des mineurs (RGPD) :</strong>{' '}
+        Conformément à la réglementation associative, toute photographie présentant des licenciés
+        mineurs est publiée uniquement après recueil de l'autorisation parentale. Pour toute demande
+        de retrait immédiat :{' '}
+        <a href="mailto:contact@aubervilliershandball.fr" class="text-auber-red underline font-semibold">
+          contact@aubervilliershandball.fr
+        </a>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Native Accessible Lightbox Dialog -->
+  <dialog
+    id="photo-lightbox"
+    class="backdrop:bg-slate-950/85 bg-transparent p-4 max-w-5xl w-full rounded-lg focus:outline-none"
+  >
+    <div class="bg-auber-navy-dark text-white rounded-lg overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <p id="lightbox-caption" class="text-xs font-sans text-slate-200 truncate pr-4"></p>
+        <button
+          id="lightbox-close"
+          type="button"
+          class="font-mono text-xs uppercase bg-white/10 hover:bg-auber-red px-3 py-1 rounded text-white transition-colors"
+        >
+          Fermer ✕
+        </button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[78vh]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain" />
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.gal-filter-btn');
+  const albums = document.querySelectorAll<HTMLElement>('.gal-album');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-gal-filter') || 'Tous';
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        b.className = active
+          ? 'gal-filter-btn px-4 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-auber-blue text-white border-auber-blue'
+          : 'gal-filter-btn px-4 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue';
+      });
+      albums.forEach((a) => {
+        a.style.display = cat === 'Tous' || a.getAttribute('data-category') === cat ? '' : 'none';
+      });
+    });
+  });
+
+  const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll<HTMLButtonElement>('.lightbox-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!dialog || !lbImg) return;
+      const src = trigger.getAttribute('data-lightbox-src') || '';
+      const caption = trigger.getAttribute('data-lightbox-caption') || '';
+      lbImg.src = src;
+      lbImg.alt = caption;
+      if (lbCaption) lbCaption.textContent = caption;
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

@@ -1,0 +1,127 @@
+---
+// src/components/StandingsTable.astro
+import standingsPayload from '../data/ffhb-standings.json';
+import { formatShortDateFr } from '../utils/fixtures';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const rows = standingsPayload.data || [];
+const lastUpdatedLabel = standingsPayload.lastUpdated
+  ? formatShortDateFr(standingsPayload.lastUpdated)
+  : 'Synchronisation auto';
+---
+
+<div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
+  <div class="px-5 py-4 bg-auber-blue text-white flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-rose-300 font-semibold block">
+        Officiel FFHandball • Poule {standingsPayload.pouleId}
+      </span>
+      <h3 class="font-display text-2xl font-extrabold uppercase tracking-wide text-white leading-tight mt-0.5">
+        Classement Nationale 1 Féminine
+      </h3>
+    </div>
+    <span class="font-mono text-[11px] bg-white/10 border border-white/15 px-2.5 py-1 rounded text-slate-200">
+      Saison {standingsPayload.season || '2026–2027'}
+    </span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse text-sm">
+      <thead>
+        <tr class="bg-court-surface border-b border-hairline font-display uppercase text-xs tracking-wider text-ink-muted">
+          <th scope="col" class="py-2.5 pl-4 pr-2 w-10">Pl</th>
+          <th scope="col" class="py-2.5 px-2">Équipe</th>
+          <th scope="col" class="py-2.5 px-2 text-center font-bold text-ink-dark">Pts</th>
+          <th scope="col" class="py-2.5 px-2 text-center">J</th>
+          {!compact && <th scope="col" class="py-2.5 px-2 text-center hidden sm:table-cell">G</th>}
+          {!compact && <th scope="col" class="py-2.5 px-2 text-center hidden sm:table-cell">N</th>}
+          {!compact && <th scope="col" class="py-2.5 px-2 text-center hidden sm:table-cell">P</th>}
+          <th scope="col" class="py-2.5 pl-2 pr-4 text-center">Diff</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-hairline font-sans tabular-nums">
+        {rows.map((row, idx) => (
+          <tr
+            class={
+              row.isAubervilliers
+                ? 'bg-auber-blue/[0.08] font-bold text-auber-blue border-l-4 border-l-auber-blue'
+                : idx % 2 === 1
+                  ? 'bg-court-surface/60 hover:bg-court-surface transition-colors'
+                  : 'bg-white hover:bg-court-surface/50 transition-colors'
+            }
+          >
+            <td class="py-2.5 pl-4 pr-2 font-mono text-xs font-bold">
+              <span
+                class={`inline-flex items-center justify-center w-6 h-6 rounded ${
+                  row.rang === 1
+                    ? 'bg-auber-red text-white'
+                    : row.isAubervilliers
+                      ? 'bg-auber-blue text-white'
+                      : 'text-ink-muted'
+                }`}
+              >
+                {row.rang}
+              </span>
+            </td>
+            <td class="py-2.5 px-2 text-xs sm:text-sm leading-snug">
+              {row.equipe}
+              {row.isAubervilliers && (
+                <span class="ml-1.5 inline-block text-[10px] font-mono uppercase bg-auber-blue text-white px-1.5 py-0.5 rounded align-middle">
+                  CMA
+                </span>
+              )}
+            </td>
+            <td class="py-2.5 px-2 text-center font-mono font-extrabold text-sm">
+              {row.points}
+            </td>
+            <td class="py-2.5 px-2 text-center font-mono text-xs text-ink-muted">
+              {row.joues}
+            </td>
+            {!compact && (
+              <td class="py-2.5 px-2 text-center font-mono text-xs text-ink-muted hidden sm:table-cell">
+                {row.gagnes}
+              </td>
+            )}
+            {!compact && (
+              <td class="py-2.5 px-2 text-center font-mono text-xs text-ink-muted hidden sm:table-cell">
+                {row.nuls}
+              </td>
+            )}
+            {!compact && (
+              <td class="py-2.5 px-2 text-center font-mono text-xs text-ink-muted hidden sm:table-cell">
+                {row.perdus}
+              </td>
+            )}
+            <td
+              class={`py-2.5 pl-2 pr-4 text-center font-mono text-xs font-semibold ${
+                row.differentiel > 0
+                  ? 'text-emerald-700'
+                  : row.differentiel < 0
+                    ? 'text-rose-700'
+                    : 'text-ink-muted'
+              }`}
+            >
+              {row.differentiel > 0 ? `+${row.differentiel}` : row.differentiel}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="px-5 py-3 bg-court-surface border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
+    <span>Sync auto FFHandball : {lastUpdatedLabel}</span>
+    <a
+      href={`https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-${standingsPayload.competitionId}/poule-${standingsPayload.pouleId}/classements/`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-auber-blue hover:text-auber-red font-semibold underline"
+    >
+      Fiche officielle FFHB ↗
+    </a>
+  </div>
+</div>

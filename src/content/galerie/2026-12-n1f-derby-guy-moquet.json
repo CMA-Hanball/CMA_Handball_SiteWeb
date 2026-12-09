@@ -1,0 +1,16 @@
+{
+  "titreAlbum": "Nationale 1 Féminine — Soirée de Derby à Guy Môquet",
+  "categorie": "Matchs N1F",
+  "dateEvenement": "2026-12-05",
+  "creditPhotographe": "Cellule Communication CMA Handball",
+  "photos": [
+    {
+      "image": "/images/uploads/n1f-match-action.jpg",
+      "legende": "Suspension à 9 mètres devant le bloc adverse au Gymnase Guy Môquet."
+    },
+    {
+      "image": "/images/uploads/ambiance-guy-moquet.jpg",
+      "legende": "La fanfare partenaire et les tribunes d'Aubervilliers pendant la mi-temps."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+---
+// src/components/Header.astro
+import BrandLogo from './BrandLogo.astro';
+import { getBrandConfig } from '../utils/branding';
+
+const brand = getBrandConfig();
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Accueil', href: '/' },
+  { label: 'Équipes', href: '/equipes' },
+  { label: 'Calendrier', href: '/calendrier' },
+  { label: 'Actualités', href: '/actualites' },
+  { label: 'Le Club', href: '/club' },
+  { label: 'Galerie', href: '/galerie' },
+  { label: 'Partenaires & Presse', href: '/partenaires-presse' },
+  { label: 'Contact', href: '/contact' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 bg-auber-blue text-white border-b border-white/10 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 gap-4">
+      <!-- Brand Identity -->
+      <a
+        href="/"
+        class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-auber-red rounded-md py-1"
+      >
+        <BrandLogo variant="on-dark" sizeClass="h-12 w-12 sm:h-13 sm:w-13" />
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-2xl tracking-wide uppercase leading-none text-white group-hover:text-slate-200 transition-colors">
+            {brand.clubShortName}
+          </span>
+          <span class="font-sans text-[11px] font-semibold tracking-wider uppercase text-slate-300 mt-0.5">
+            {brand.tagline}
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigation principale" class="hidden xl:flex items-center gap-5">
+        {navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`font-display uppercase tracking-wider text-sm font-bold py-2 border-b-2 transition-colors ${
+                active
+                  ? 'text-white border-auber-red'
+                  : 'text-slate-200 border-transparent hover:text-white hover:border-white/50'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Desktop CTA Buttons -->
+      <div class="hidden sm:flex items-center gap-2.5">
+        <a
+          href="/billetterie"
+          class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded shadow-sm transition-all duration-150 hover:-translate-y-0.5"
+        >
+          Billetterie N1F
+        </a>
+        <a
+          href="/rejoindre"
+          class="border border-white/35 hover:border-white hover:bg-white/10 text-white font-display uppercase tracking-wider font-bold text-sm px-3.5 py-2 rounded transition-colors"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu de navigation"
+        class="xl:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-auber-red"
+      >
+        <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden xl:hidden bg-auber-navy-dark border-t border-white/10">
+    <nav aria-label="Navigation mobile" class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class={`block px-3 py-2.5 rounded font-display uppercase tracking-wider text-base font-bold transition-colors ${
+              active
+                ? 'bg-white/10 text-white border-l-4 border-auber-red'
+                : 'text-slate-200 hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <div class="pt-4 mt-3 border-t border-white/10 grid grid-cols-2 gap-3">
+        <a
+          href="/billetterie"
+          class="text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded"
+        >
+          Billetterie N1F
+        </a>
+        <a
+          href="/rejoindre"
+          class="text-center border border-white/40 hover:border-white text-white font-display uppercase tracking-wider font-bold text-sm px-4 py-2.5 rounded"
+        >
+          Rejoindre
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+    mobileMenu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>

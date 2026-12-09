@@ -1,0 +1,19 @@
+{
+  "clubName": "Club Municipal d'Aubervilliers de Handball",
+  "clubShortName": "CMA Handball",
+  "tagline": "Aubervilliers • Depuis 1945",
+  "logoPrincipalActif": "",
+  "blasonBlancActif": "",
+  "blasonTemporaire1945": "/images/brand/crest-1945-temp.jpg",
+  "faviconActif": "",
+  "afficheHeroDefaut": "/images/brand/hero-matchday-default.jpg",
+  "kitPresseArchiveZip": "",
+  "dossierSponsoringPdf": "",
+  "helloAssoBilletterieUrl": "https://www.helloasso.com/associations/cma-handball/evenements",
+  "helloAssoBilletterieWidgetUrl": "https://www.helloasso.com/associations/cma-handball/evenements/championnat-nationale-1-feminine/widget",
+  "helloAssoAdhesionUrl": "https://www.helloasso.com/associations/cma-handball/adhesions/saison-2026-2027",
+  "helloAssoAdhesionWidgetUrl": "https://www.helloasso.com/associations/cma-handball/adhesions/saison-2026-2027/widget",
+  "brevoFormActionUrl": "",
+  "codeCouleurPrimaire": "#1D2B64",
+  "codeCouleurAccent": "#E11D48"
+}

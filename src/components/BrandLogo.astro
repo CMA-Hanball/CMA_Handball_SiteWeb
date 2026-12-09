@@ -1,0 +1,36 @@
+---
+// src/components/BrandLogo.astro
+// Dynamic logo/crest renderer: switches automatically when a volunteer uploads a
+// new logo in Pages CMS ("Identité Visuelle, Logos & Liens"), and falls back
+// gracefully to the current temporary crest without ever breaking layout.
+import { getBrandConfig, resolveClubLogo, TEMP_CREST_FALLBACK } from '../utils/branding';
+
+interface Props {
+  variant?: 'primary' | 'on-dark';
+  sizeClass?: string;
+  badgeClass?: string;
+  showBadgeOnDark?: boolean;
+}
+
+const {
+  variant = 'primary',
+  sizeClass = 'h-12 w-12',
+  badgeClass = 'rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-white/20',
+  showBadgeOnDark = true,
+} = Astro.props;
+
+const brand = getBrandConfig();
+const { src, needsLightBadge } = resolveClubLogo(variant);
+const wrapInBadge = variant === 'on-dark' && needsLightBadge && showBadgeOnDark;
+---
+
+<div class={`inline-flex items-center justify-center shrink-0 overflow-hidden ${sizeClass} ${wrapInBadge ? badgeClass : ''}`}>
+  <img
+    src={src}
+    alt={`Blason officiel ${brand.clubShortName}`}
+    class="h-full w-full object-contain"
+    loading="eager"
+    decoding="async"
+    onerror={`if (this.dataset.fallbackApplied) return; this.dataset.fallbackApplied = '1'; this.src = '${TEMP_CREST_FALLBACK}';`}
+  />
+</div>

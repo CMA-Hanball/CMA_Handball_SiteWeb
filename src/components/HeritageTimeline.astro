@@ -1,0 +1,164 @@
+---
+// src/components/HeritageTimeline.astro
+// 1945-to-Present Scroll-Driven Heritage Timeline backed by src/content/timeline/*.json
+import { getCollection } from 'astro:content';
+import BrandSlot from './BrandSlot.astro';
+
+const eras = (await getCollection('timeline')).sort(
+  (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
+);
+---
+
+<section
+  id="histoire-1945"
+  class="py-16 lg:py-24 bg-court-surface border-b border-hairline relative overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+      <div class="max-w-2xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+          Patrimoine Municipal • 1945 → Aujourd'hui
+        </span>
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-auber-blue mt-1 leading-none">
+          Huit Décennies de Handball à Aubervilliers
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+          Né au lendemain de la Libération, le CMA Handball relie mémoire ouvrière, formation de la
+          jeunesse du 93 et ambition nationale en N1F.
+        </p>
+      </div>
+      <a
+        href="/club"
+        class="inline-flex items-center gap-1.5 font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors shrink-0"
+      >
+        Découvrir toute l'histoire du club →
+      </a>
+    </div>
+
+    <!-- Scroll-Driven Vertical Timeline Rail -->
+    <div id="heritage-timeline-track" class="relative">
+      <!-- Track Background Rail -->
+      <div
+        class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-hairline rounded-full"
+        aria-hidden="true"
+      >
+        <div
+          id="heritage-rail-progress"
+          class="w-full bg-gradient-to-b from-auber-blue via-auber-red to-auber-blue rounded-full transition-all duration-150"
+          style="height: 20%;"
+        ></div>
+      </div>
+
+      <ol class="space-y-10 md:space-y-12 relative">
+        {eras.map((era, index) => {
+          const isEven = index % 2 === 0;
+          return (
+            <li
+              class="timeline-card relative grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+              data-era-index={index}
+            >
+              <!-- Center Milestone Marker (Desktop) -->
+              <div
+                class="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 w-11 h-11 rounded-full bg-white border-4 border-auber-blue items-center justify-center font-mono text-xs font-bold text-auber-blue shadow-sm"
+                aria-hidden="true"
+              >
+                0{index + 1}
+              </div>
+
+              <!-- Era Media Frame -->
+              <div
+                class={`md:col-span-5 ${
+                  isEven ? 'md:col-start-1 md:pr-6' : 'md:col-start-8 md:pl-6 md:order-2'
+                }`}
+              >
+                <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial aspect-[16/10] relative group">
+                  <BrandSlot
+                    src={era.data.photoArchive}
+                    alt={era.data.legendePhoto || `${era.data.annee} — ${era.data.titre}`}
+                    className={`w-full h-full object-cover transition-all duration-500 ${
+                      index < eras.length - 1 ? 'grayscale group-hover:grayscale-0' : ''
+                    }`}
+                    fallbackText={`[Upload Here — Photo Archive ${era.data.annee}]`}
+                    fallbackSubtext="Dimensions recommandées : 1200 × 800 px (via Pages CMS)"
+                  />
+                  <span class="absolute top-3 left-3 bg-auber-blue/95 text-white font-mono text-xs font-bold px-2.5 py-1 rounded shadow">
+                    {era.data.annee}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Era Narrative Card -->
+              <div
+                class={`md:col-span-5 ${
+                  isEven ? 'md:col-start-8 md:pl-6' : 'md:col-start-1 md:pr-6 md:order-1'
+                }`}
+              >
+                <div class="bg-white border border-hairline rounded-lg p-6 shadow-editorial hover:shadow-card-hover transition-shadow">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="font-mono text-xs font-bold text-auber-red uppercase tracking-wider">
+                      Époque 0{index + 1} • {era.data.annee}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue leading-tight">
+                    {era.data.titre}
+                  </h3>
+                  <p class="mt-3 text-sm text-ink-muted leading-relaxed">
+                    {era.data.legendeHistorique}
+                  </p>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('.timeline-card');
+  const track = document.getElementById('heritage-timeline-track');
+  const progressBar = document.getElementById('heritage-rail-progress');
+
+  if ('IntersectionObserver' in window && cards.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-active');
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((card) => observer.observe(card));
+  } else {
+    cards.forEach((card) => card.classList.add('is-active'));
+  }
+
+  if (track && progressBar) {
+    let ticking = false;
+    const updateRail = () => {
+      const rect = track.getBoundingClientRect();
+      const viewportH = window.innerHeight || 800;
+      const total = rect.height;
+      const scrolled = Math.min(Math.max(viewportH * 0.55 - rect.top, 0), total);
+      const pct = total > 0 ? Math.max(12, Math.min(100, (scrolled / total) * 100)) : 20;
+      progressBar.style.height = `${pct.toFixed(1)}%`;
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateRail);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateRail();
+  }
+</script>

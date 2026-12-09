@@ -1,0 +1,92 @@
+---
+// src/pages/billetterie.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HelloAssoWidget from '../components/HelloAssoWidget.astro';
+import { getBrandConfig } from '../utils/branding';
+import { getUnifiedFixtures, pickNextHomeMatch, formatDateFr, formatTimeFr } from '../utils/fixtures';
+
+const brand = getBrandConfig();
+const matches = await getUnifiedFixtures();
+const nextHome = pickNextHomeMatch(matches);
+
+const tarifs = [
+  { label: 'Plein Tarif (Adulte)', price: '5 €', note: 'Accès tribune libre — Match N1F' },
+  { label: 'Tarif Réduit & Étudiants', price: '3 €', note: 'Sur présentation justificatif' },
+  { label: 'Licenciés CMA & Moins de 12 ans', price: 'Gratuit', note: 'Sur présentation licence ou pièce d’identité' },
+];
+---
+
+<BaseLayout
+  title="Billetterie N1F"
+  description="Réservez vos billets en ligne sur HelloAsso pour les matchs à domicile de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet (Aubervilliers)."
+>
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+        Gymnase Guy Môquet • 0% Commission HelloAsso
+      </span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
+        Billetterie Nationale 1 Féminine
+      </h1>
+      {nextHome && (
+        <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
+          Prochaine rencontre à domicile : <strong class="text-white">CMA Handball vs {nextHome.adversaire}</strong> —{' '}
+          <span class="capitalize">{formatDateFr(nextHome.dateIso)}</span> à {formatTimeFr(nextHome.dateIso)}.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="py-12 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Pricing Transparency Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {tarifs.map((t) => (
+          <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-xl text-auber-blue uppercase">{t.label}</h2>
+              <p class="text-xs text-ink-muted mt-1">{t.note}</p>
+            </div>
+            <span class="font-display font-extrabold text-3xl text-auber-red tabular-nums shrink-0">
+              {t.price}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Sandboxed HelloAsso Ticketing Widget -->
+      <div id="billetterie-n1f">
+        <HelloAssoWidget
+          title="Billetterie HelloAsso — CMA Handball N1F"
+          widgetUrl={brand.helloAssoBilletterieWidgetUrl}
+          directUrl={nextHome?.ticketUrl || brand.helloAssoBilletterieUrl}
+          height={740}
+        />
+      </div>
+
+      <!-- Spectator Access Guidelines -->
+      <div class="bg-white border border-hairline rounded-lg p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="space-y-2">
+          <h2 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+            Accès Gymnase Guy Môquet
+          </h2>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            <strong class="text-ink-dark">Adresse :</strong> 33 Rue Waldeck Rochet, 93300 Aubervilliers.<br />
+            <strong class="text-ink-dark">Métro Ligne 12 :</strong> Station Mairie d'Aubervilliers (Sortie 2, 6 min à pied).<br />
+            <strong class="text-ink-dark">Bus 173 :</strong> Arrêt Balzac / Guy Môquet ou Schaeffer.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h2 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+            Infos Pratiques Soir de Match
+          </h2>
+          <ul class="text-sm text-ink-muted space-y-1.5 list-disc pl-5">
+            <li>Ouverture des portes 45 à 60 minutes avant le coup d'envoi N1F.</li>
+            <li>Accès PMR (Personnes à Mobilité Réduite) de plain-pied côté entrée principale.</li>
+            <li>Buvette associative et espace familles ouverts avant le match et à la mi-temps.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

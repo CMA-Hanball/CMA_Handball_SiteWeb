@@ -1,0 +1,177 @@
+---
+// src/components/Footer.astro
+import { getCollection } from 'astro:content';
+import BrandLogo from './BrandLogo.astro';
+import { getBrandConfig } from '../utils/branding';
+
+const brand = getBrandConfig();
+const allPartners = (await getCollection('partenaires')).sort(
+  (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
+);
+const institutionalPartners = allPartners.filter(
+  (p) => p.data.categoriePartenaire === 'institutionnel'
+);
+---
+
+<footer class="bg-auber-navy-dark text-white pt-16 pb-10 border-t-4 border-auber-red">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Institutional Partner Wall -->
+    <div class="pb-12 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase text-auber-red tracking-widest font-semibold block">
+            Soutiens Publics & Fédéraux
+          </span>
+          <h2 class="font-display text-2xl font-bold text-white tracking-wide mt-0.5">
+            Partenaires Institutionnels
+          </h2>
+        </div>
+        <a
+          href="/partenaires-presse"
+          class="text-xs font-display uppercase tracking-wider font-bold text-slate-300 hover:text-white transition-colors"
+        >
+          Tous nos partenaires & devenir mécène →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        {institutionalPartners.map((partner) => {
+          const Tag = partner.data.siteWebUrl ? 'a' : 'div';
+          return (
+            <Tag
+              href={partner.data.siteWebUrl}
+              target={partner.data.siteWebUrl ? '_blank' : undefined}
+              rel={partner.data.siteWebUrl ? 'noopener noreferrer' : undefined}
+              class="group bg-white/5 hover:bg-white/10 border border-white/10 rounded-md px-3 py-4 flex flex-col items-center justify-center text-center min-h-[76px] transition-colors"
+            >
+              {partner.data.logoFichier ? (
+                <img
+                  src={partner.data.logoFichier}
+                  alt={partner.data.nom}
+                  class="max-h-9 max-w-full object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <span class="font-display font-bold text-sm tracking-wide uppercase text-slate-200 group-hover:text-white leading-tight">
+                  {partner.data.nom}
+                </span>
+              )}
+            </Tag>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Main Info Columns -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 py-12 border-b border-white/10 text-sm text-slate-300">
+      <!-- Club Legal Identity -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <BrandLogo variant="on-dark" sizeClass="h-12 w-12" />
+          <div>
+            <p class="font-display font-extrabold text-xl uppercase text-white leading-none">
+              {brand.clubShortName}
+            </p>
+            <p class="text-xs text-slate-400 mt-0.5">Fondé en 1945</p>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-300">
+          {brand.clubName} — Association Loi 1901 affiliée à la Fédération Française de Handball
+          (Ligue Île-de-France, Comité de Seine-Saint-Denis 93).
+        </p>
+        <dl class="text-[11px] font-mono text-slate-400 space-y-1">
+          <div>RNA : <span class="text-slate-200">W931009336</span></div>
+          <div>SIRET : <span class="text-slate-200">534 148 473 00018</span></div>
+          <div>Affiliation FFHB : <span class="text-slate-200">5893008</span></div>
+        </dl>
+      </div>
+
+      <!-- Home Venue -->
+      <div class="space-y-3">
+        <h3 class="font-display uppercase text-white font-bold text-lg tracking-wide">
+          Gymnase & Accès
+        </h3>
+        <address class="not-italic text-xs leading-relaxed space-y-1.5 text-slate-300">
+          <p class="font-semibold text-white">Gymnase Guy Môquet</p>
+          <p>33 Rue Waldeck Rochet<br />93300 Aubervilliers, France</p>
+          <p class="pt-1 text-slate-400">
+            <strong class="text-slate-200">Métro 12 :</strong> Mairie d'Aubervilliers<br />
+            <strong class="text-slate-200">Bus 173 :</strong> Arrêt Balzac / Guy Môquet
+          </p>
+        </address>
+        <a
+          href="/contact#acces-gymnase"
+          class="inline-block text-xs font-display uppercase tracking-wider font-bold text-auber-red hover:text-white transition-colors"
+        >
+          Plan d'accès & infos pratiques →
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <div class="space-y-3">
+        <h3 class="font-display uppercase text-white font-bold text-lg tracking-wide">
+          Navigation Rapide
+        </h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="/billetterie" class="hover:text-white transition-colors">Billetterie N1F (HelloAsso)</a></li>
+          <li><a href="/calendrier" class="hover:text-white transition-colors">Calendrier & Résultats 2026–2027</a></li>
+          <li><a href="/equipes" class="hover:text-white transition-colors">Équipes, Effectifs & Horaires</a></li>
+          <li><a href="/rejoindre" class="hover:text-white transition-colors">Inscriptions & Licences</a></li>
+          <li><a href="/club" class="hover:text-white transition-colors">Histoire du Club (Depuis 1945)</a></li>
+          <li><a href="/galerie" class="hover:text-white transition-colors">Galerie Photos & Archives</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors">Contact & Newsletter</a></li>
+        </ul>
+      </div>
+
+      <!-- Press & Volunteer Admin -->
+      <div class="space-y-3">
+        <h3 class="font-display uppercase text-white font-bold text-lg tracking-wide">
+          Presse & Médias
+        </h3>
+        <p class="text-xs leading-relaxed text-slate-300">
+          Accréditations presse, demandes d'interviews N1F, communiqués et éléments graphiques officiels.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          {brand.kitPresseArchiveZip ? (
+            <a
+              href={brand.kitPresseArchiveZip}
+              download
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-display uppercase tracking-wider text-xs font-bold px-3.5 py-2 rounded border border-white/20 transition-colors"
+            >
+              Kit Presse (.ZIP)
+            </a>
+          ) : (
+            <a
+              href="/partenaires-presse#espace-presse"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-display uppercase tracking-wider text-xs font-bold px-3.5 py-2 rounded border border-white/20 transition-colors"
+            >
+              Espace Presse & Kit Média
+            </a>
+          )}
+        </div>
+        <p class="text-[11px] text-slate-400 pt-2">
+          Contact presse : <a href="mailto:presse@aubervilliershandball.fr" class="text-slate-200 underline hover:text-white">presse@aubervilliershandball.fr</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+      <p>
+        © {new Date().getFullYear()} {brand.clubName}. Tous droits réservés.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/contact#mentions-legales" class="hover:text-white transition-colors">Mentions légales & RGPD</a>
+        <a
+          href="https://app.pagescms.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+          title="Accès réservé aux bénévoles éditeurs du club"
+        >
+          Espace Bénévoles (Pages CMS)
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

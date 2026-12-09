@@ -1,0 +1,264 @@
+---
+// src/components/FixturesAndNews.astro
+// Priority 2 — Filterable Match Calendar + 3-Column Editorial News Grid
+import { getCollection } from 'astro:content';
+import BrandSlot from './BrandSlot.astro';
+import {
+  formatShortDateFr,
+  formatTimeFr,
+  type UnifiedMatch,
+} from '../utils/fixtures';
+
+interface Props {
+  matches: UnifiedMatch[];
+}
+
+const { matches } = Astro.props;
+
+const latestNews = (await getCollection('actualites'))
+  .filter((a) => a.data.estPublie)
+  .sort((a, b) => {
+    if (a.data.epingleAccueil !== b.data.epingleAccueil) {
+      return a.data.epingleAccueil ? -1 : 1;
+    }
+    return b.data.datePublication.getTime() - a.data.datePublication.getTime();
+  })
+  .slice(0, 3);
+
+const categoryLabels: Record<string, string> = {
+  n1f: 'Nationale 1 Féminine',
+  jeunes: 'Filière Jeunes',
+  club: 'Vie du Club',
+  evenements: 'Soirs de Match',
+};
+
+// Show recent finished + upcoming fixtures (up to 7 rows on homepage)
+const displayedMatches = matches.slice(0, 7);
+---
+
+<section class="py-16 lg:py-20 bg-white border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <!-- Part A: Filterable Match Calendar -->
+    <div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+            Saison 2026–2027 • FFHandball
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-auber-blue mt-1">
+            Calendrier &amp; Résultats
+          </h2>
+        </div>
+
+        <!-- Client-side Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrer les matchs">
+          {[
+            { id: 'all', label: 'Tous les matchs' },
+            { id: 'n1f', label: 'Nationale 1 Féminine' },
+            { id: 'home', label: 'À Guy Môquet' },
+            { id: 'jeunes', label: 'Filière Jeunes' },
+          ].map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              data-fixture-filter={tab.id}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              class={`fixture-tab px-3.5 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors ${
+                i === 0
+                  ? 'bg-auber-blue text-white border-auber-blue'
+                  : 'bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="border border-hairline rounded-lg overflow-hidden bg-white shadow-editorial">
+        <div class="divide-y divide-hairline" id="home-fixtures-list">
+          {displayedMatches.map((m) => {
+            const cmaScore = m.isAubervilliersHome ? m.scoreDomicile : m.scoreExterieur;
+            const oppScore = m.isAubervilliersHome ? m.scoreExterieur : m.scoreDomicile;
+            const isWin =
+              m.statut === 'FINISHED' && cmaScore !== null && oppScore !== null && cmaScore > oppScore;
+            const divisionKey = m.division.toLowerCase().includes('nationale 1')
+              ? 'n1f'
+              : m.division.toLowerCase().includes('jeunes')
+                ? 'jeunes'
+                : 'other';
+
+            return (
+              <div
+                class="fixture-row px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-court-surface/70 transition-colors"
+                data-division={divisionKey}
+                data-home={m.isAubervilliersHome ? 'true' : 'false'}
+              >
+                <div class="flex flex-wrap items-center gap-3 md:w-52 shrink-0">
+                  <span class="font-mono text-xs font-bold text-auber-blue bg-auber-blue/10 px-2 py-0.5 rounded">
+                    {m.journee ? `J${String(m.journee).padStart(2, '0')}` : 'MATCH'}
+                  </span>
+                  <div class="text-xs font-mono text-ink-muted tabular-nums">
+                    <span class="font-semibold text-ink-dark">{formatShortDateFr(m.dateIso)}</span>
+                    <span class="ml-1.5">{formatTimeFr(m.dateIso)}</span>
+                  </div>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span
+                      class={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded ${
+                        m.isAubervilliersHome
+                          ? 'bg-auber-red/10 text-auber-red'
+                          : 'bg-slate-100 text-ink-muted'
+                      }`}
+                    >
+                      {m.isAubervilliersHome ? 'Domicile' : 'Extérieur'}
+                    </span>
+                    <span class="text-[11px] font-sans text-ink-muted">{m.division}</span>
+                  </div>
+                  <p class="font-display font-bold text-lg sm:text-xl text-ink-dark uppercase tracking-wide mt-1 truncate">
+                    <span class={m.isAubervilliersHome ? 'text-auber-blue' : ''}>
+                      {m.equipeDomicile}
+                    </span>
+                    <span class="text-ink-muted mx-2 text-sm">vs</span>
+                    <span class={!m.isAubervilliersHome ? 'text-auber-blue' : ''}>
+                      {m.equipeExterieur}
+                    </span>
+                  </p>
+                  <p class="text-xs text-ink-muted mt-0.5">{m.lieu}</p>
+                </div>
+
+                <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
+                  {m.statut === 'FINISHED' && m.scoreDomicile !== null && m.scoreExterieur !== null ? (
+                    <div
+                      class={`px-3 py-1.5 rounded font-mono font-bold text-sm tabular-nums border ${
+                        isWin
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-court-surface text-ink-dark border-hairline'
+                      }`}
+                    >
+                      {m.scoreDomicile} – {m.scoreExterieur}
+                    </div>
+                  ) : m.ticketUrl ? (
+                    <a
+                      href={m.ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-bold text-xs px-3.5 py-2 rounded transition-colors"
+                    >
+                      Billetterie →
+                    </a>
+                  ) : (
+                    <span class="font-mono text-xs text-ink-muted uppercase">À venir</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div class="bg-court-surface px-6 py-3 border-t border-hairline flex items-center justify-between">
+          <span class="text-xs text-ink-muted">
+            Flux automatisé FFHandball enrichi par les bénévoles du club
+          </span>
+          <a
+            href="/calendrier"
+            class="font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors"
+          >
+            Voir tout le calendrier →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: 3-Column Editorial News Grid -->
+    <div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+            Éditorial &amp; Comptes-Rendus
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-auber-blue mt-1">
+            Actualités &amp; Vie du Club
+          </h2>
+        </div>
+        <a
+          href="/actualites"
+          class="font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors"
+        >
+          Toutes les actualités →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {latestNews.map((article) => (
+          <article class="group bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial hover:shadow-card-hover transition-all duration-200 flex flex-col">
+            <a href={`/actualites/${article.id}`} class="block aspect-[16/10] bg-court-surface overflow-hidden relative">
+              <BrandSlot
+                src={article.data.imageCouverture}
+                alt={article.data.titre}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                fallbackText="[Photo Couverture Article]"
+              />
+              <span class="absolute top-3 left-3 bg-auber-blue text-white font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                {categoryLabels[article.data.categorie] || article.data.categorie}
+              </span>
+            </a>
+            <div class="p-5 flex flex-col flex-grow">
+              <time
+                datetime={article.data.datePublication.toISOString()}
+                class="font-mono text-[11px] text-ink-muted uppercase"
+              >
+                {formatShortDateFr(article.data.datePublication)}
+              </time>
+              <h3 class="font-display font-extrabold text-xl text-auber-blue group-hover:text-auber-red transition-colors leading-snug mt-1.5">
+                <a href={`/actualites/${article.id}`}>{article.data.titre}</a>
+              </h3>
+              <p class="mt-2.5 text-sm text-ink-muted leading-relaxed line-clamp-3 flex-grow">
+                {article.data.resume}
+              </p>
+              <div class="mt-4 pt-3 border-t border-hairline">
+                <a
+                  href={`/actualites/${article.id}`}
+                  class="inline-flex items-center gap-1 font-display uppercase tracking-wider font-bold text-sm text-auber-blue group-hover:text-auber-red transition-colors"
+                >
+                  Lire l'article <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.fixture-tab');
+  const rows = document.querySelectorAll<HTMLElement>('.fixture-row');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-fixture-filter') || 'all';
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.className = active
+          ? 'fixture-tab px-3.5 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-auber-blue text-white border-auber-blue'
+          : 'fixture-tab px-3.5 py-2 rounded font-display uppercase tracking-wider text-xs font-bold border transition-colors bg-white text-ink-muted border-hairline hover:border-auber-blue hover:text-auber-blue';
+      });
+
+      rows.forEach((row) => {
+        const div = row.getAttribute('data-division');
+        const isHome = row.getAttribute('data-home') === 'true';
+        const show =
+          filter === 'all' ||
+          (filter === 'home' && isHome) ||
+          (filter === 'n1f' && div === 'n1f') ||
+          (filter === 'jeunes' && div === 'jeunes');
+        row.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

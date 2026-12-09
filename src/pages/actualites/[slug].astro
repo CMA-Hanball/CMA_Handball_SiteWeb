@@ -1,0 +1,113 @@
+---
+// src/pages/actualites/[slug].astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandSlot from '../../components/BrandSlot.astro';
+import { formatDateFr, formatShortDateFr } from '../../utils/fixtures';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('actualites');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const related = (await getCollection('actualites'))
+  .filter((a) => a.data.estPublie && a.id !== article.id)
+  .sort((a, b) => b.data.datePublication.getTime() - a.data.datePublication.getTime())
+  .slice(0, 2);
+
+const categoryLabels: Record<string, string> = {
+  n1f: 'Nationale 1 Féminine',
+  jeunes: 'Filière Jeunes',
+  club: 'Vie du Club',
+  evenements: 'Soirs de Match',
+};
+---
+
+<BaseLayout
+  title={article.data.titre}
+  description={article.data.resume}
+  ogImage={article.data.imageCouverture}
+>
+  <article>
+    <header class="bg-auber-blue text-white py-12 border-b-4 border-auber-red">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a
+          href="/actualites"
+          class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white mb-4"
+        >
+          ← Retour aux actualités
+        </a>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="bg-auber-red text-white font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded">
+            {categoryLabels[article.data.categorie] || article.data.categorie}
+          </span>
+          <time
+            datetime={article.data.datePublication.toISOString()}
+            class="font-mono text-xs text-slate-200 capitalize"
+          >
+            {formatDateFr(article.data.datePublication)}
+          </time>
+          <span class="font-mono text-xs text-slate-300">• {article.data.auteur}</span>
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight leading-tight">
+          {article.data.titre}
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+          {article.data.resume}
+        </p>
+      </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <figure class="rounded-lg overflow-hidden border border-hairline bg-court-surface">
+        <div class="aspect-[16/9]">
+          <BrandSlot
+            src={article.data.imageCouverture}
+            alt={article.data.titre}
+            className="w-full h-full object-cover"
+            fallbackText="[Photo d'illustration — À Téléverser]"
+          />
+        </div>
+        {article.data.legendeImage && (
+          <figcaption class="px-4 py-2.5 text-xs font-mono text-ink-muted bg-court-surface border-t border-hairline">
+            {article.data.legendeImage}
+          </figcaption>
+        )}
+      </figure>
+
+      <div class="prose prose-slate prose-lg max-w-none prose-headings:font-display prose-headings:uppercase prose-headings:text-auber-blue prose-a:text-auber-red prose-blockquote:border-l-auber-red prose-blockquote:bg-court-surface prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r">
+        <Content />
+      </div>
+
+      {related.length > 0 && (
+        <aside class="pt-10 mt-10 border-t border-hairline">
+          <h2 class="font-display font-extrabold text-2xl text-auber-blue uppercase mb-5">
+            À lire également
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {related.map((item) => (
+              <a
+                href={`/actualites/${item.id}`}
+                class="block bg-court-surface hover:bg-white border border-hairline rounded-lg p-5 transition-colors"
+              >
+                <span class="font-mono text-[11px] text-auber-red uppercase font-semibold">
+                  {formatShortDateFr(item.data.datePublication)}
+                </span>
+                <h3 class="font-display font-bold text-xl text-auber-blue mt-1 leading-snug">
+                  {item.data.titre}
+                </h3>
+                <p class="text-xs text-ink-muted mt-1.5 line-clamp-2">{item.data.resume}</p>
+              </a>
+            ))}
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>

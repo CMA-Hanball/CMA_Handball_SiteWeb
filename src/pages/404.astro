@@ -1,0 +1,37 @@
+---
+// src/pages/404.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+---
+
+<BaseLayout title="Page introuvable">
+  <section class="py-24 bg-court-surface">
+    <div class="max-w-xl mx-auto px-4 text-center space-y-6">
+      <BrandLogo variant="primary" sizeClass="h-24 w-24 mx-auto" showBadgeOnDark={false} />
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+        Erreur 404
+      </span>
+      <h1 class="font-display font-extrabold text-5xl text-auber-blue uppercase">
+        Page Introuvable
+      </h1>
+      <p class="text-sm text-ink-muted leading-relaxed">
+        La page que vous recherchez n'existe plus ou a été déplacée. Retournez à l'accueil du Club
+        Municipal d'Aubervilliers de Handball pour consulter le calendrier N1F ou la billetterie.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="bg-auber-blue hover:bg-auber-navy-dark text-white font-display uppercase tracking-wider font-bold text-sm px-5 py-3 rounded transition-colors"
+        >
+          Retour à l'accueil
+        </a>
+        <a
+          href="/calendrier"
+          class="border border-auber-blue text-auber-blue hover:bg-white font-display uppercase tracking-wider font-bold text-sm px-5 py-3 rounded transition-colors"
+        >
+          Voir le calendrier
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
