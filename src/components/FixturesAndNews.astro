@@ -6,6 +6,7 @@ import BrandSlot from './BrandSlot.astro';
 import {
   formatShortDateFr,
   formatTimeFr,
+  pickHomepageFixturesWindow,
   type UnifiedMatch,
 } from '../utils/fixtures';
 
@@ -32,8 +33,7 @@ const categoryLabels: Record<string, string> = {
   evenements: 'Soirs de Match',
 };
 
-// Show recent finished + upcoming fixtures (up to 7 rows on homepage)
-const displayedMatches = matches.slice(0, 7);
+const displayedMatches = pickHomepageFixturesWindow(matches);
 ---
 
 <section class="py-16 lg:py-20 bg-white border-b border-hairline">

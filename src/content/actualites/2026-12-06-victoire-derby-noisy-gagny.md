@@ -1,23 +1,23 @@
 ---
-titre: "Victoire autoritaire à Guy Môquet : le CMA s'offre le derby contre Noisy/Gagny (33-25)"
-datePublication: "2026-12-06"
+titre: "Victoire de caractère à Guy Môquet : le CMA renverse l'US Palaiseau (25-22)"
+datePublication: "2026-11-22"
 estPublie: true
 categorie: "n1f"
 imageCouverture: "/images/uploads/n1f-match-action.jpg"
-legendeImage: "Action offensive du collectif N1F devant un Gymnase Guy Môquet plein à craquer."
+legendeImage: "Nationale 1 Féminine au Gymnase Guy Môquet — Saison 2026–2027."
 auteur: "Rédaction CMA Handball"
-resume: "Portées par un public survolté et une défense de fer en seconde période, nos joueuses de Nationale 1 Féminine confortent leur place sur le podium de la Poule 2."
+resume: "Menées à la pause (10-14), nos joueuses de Nationale 1 Féminine ont renversé la rencontre en seconde période pour s'imposer 25-22 devant le public d'Aubervilliers."
 epingleAccueil: true
 ---
 
-Devant des tribunes combles au **Gymnase Guy Môquet**, le collectif de Nationale 1 Féminine du Club Municipal d'Aubervilliers a livré l'une de ses prestations les plus abouties de la saison en s'imposant **33 à 25** face à l'Entente Noisy-le-Grand / Gagny 2.
+Devant les tribunes du **Gymnase Guy Môquet**, le collectif de Nationale 1 Féminine du Club Municipal d'Aubervilliers a signé un succès précieux lors de la 9e journée de Poule 2 en s'imposant **25 à 22** face à l'**US Palaiseau**.
 
-### Une défense solidaire et des montées de balle éclair
+### Une seconde période renversante
 
-Après un premier quart d'heure accroché (8-8), les Albertivillariennes ont accéléré le rythme grâce à une base arrière incisive et plusieurs arrêts décisifs dans le but. À la pause, le CMA comptait déjà cinq longueurs d'avance (17-12), sous les encouragements rythmés par la fanfare du CRR 93.
+Accrochées et menées de quatre longueurs à la mi-temps (**10-14**), les Albertivillariennes ont resserré leur défense dès le retour des vestiaires, portées par les arrêts décisifs de leurs gardiennes et l'efficacité offensive du groupe pour passer un **15-8** sur les trente dernières minutes.
 
-### Cap sur le choc face au Stade Français Paris
+### Cap sur la reprise de janvier 2027
 
-Ce succès permet au CMA Handball d'atteindre les **27 points** et de consolider la deuxième place de la Poule 2 avant la réception très attendue du **Stade Français Paris Handball**, samedi 19 décembre à 20h30.
+Grâce à cette quatrième victoire de la saison (**18 points, 6e de la Poule 2**), le CMA Handball aborde la trêve hivernale en confiance avant le déplacement à **Colombelles** le **10 janvier** et deux grandes réceptions consécutives à Guy Môquet : **St Amand Handball** (16 janvier) puis le leader **Rouen Handball** (23 janvier).
 
-> La billetterie en ligne HelloAsso est d'ores et déjà ouverte : réservez vos places à l'avance pour vivre cette dernière soirée de l'année à Guy Môquet !
+> La feuille de match officielle FFHandball est consultable directement depuis notre page [Calendrier & Résultats](/calendrier).

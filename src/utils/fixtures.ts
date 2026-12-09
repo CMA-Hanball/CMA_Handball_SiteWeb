@@ -5,6 +5,7 @@ import { getBrandConfig } from './branding';
 
 export interface UnifiedMatch {
   id: string;
+  ffhbMatchId?: string;
   journee: number | null;
   division: string;
   equipeDomicile: string;
@@ -14,9 +15,13 @@ export interface UnifiedMatch {
   isAubervilliersHome: boolean;
   scoreDomicile: number | null;
   scoreExterieur: number | null;
+  scoreMiTempsDomicile?: number | null;
+  scoreMiTempsExterieur?: number | null;
   statut: 'SCHEDULED' | 'FINISHED' | 'POSTPONED';
   dateIso: string;
+  heureAConfirmer?: boolean;
   lieu: string;
+  fdmUrl?: string | null;
   ticketUrl?: string;
   afficheMatch?: string;
   notes?: string;
@@ -29,9 +34,9 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
   const overrideById = new Map(cmsOverrides.map((entry) => [entry.data.idMatch, entry.data]));
   const consumedOverrideIds = new Set<string>();
 
-  const mergedFromScraped: UnifiedMatch[] = (scrapedMatchesPayload.data || []).map((remote) => {
-    const override = overrideById.get(remote.id);
-    if (override) consumedOverrideIds.add(remote.id);
+  const mergedFromScraped: UnifiedMatch[] = (scrapedMatchesPayload.data || []).map((remote: any) => {
+    const override = overrideById.get(remote.id) || (remote.ffhbMatchId ? overrideById.get(remote.ffhbMatchId) : undefined);
+    if (override) consumedOverrideIds.add(override.idMatch);
 
     const isHome = override ? override.matchADomicile : remote.isAubervilliersHome;
     const scoreHome =
@@ -54,6 +59,7 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
 
     return {
       id: remote.id,
+      ffhbMatchId: remote.ffhbMatchId,
       journee: override?.journee ?? remote.journee ?? null,
       division: override?.division || remote.division || 'Nationale 1 Féminine',
       equipeDomicile: isHome ? "CLUB MUNICIPAL D'AUBERVILLIERS" : adversaire,
@@ -63,11 +69,15 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
       isAubervilliersHome: isHome,
       scoreDomicile: scoreHome ?? null,
       scoreExterieur: scoreAway ?? null,
+      scoreMiTempsDomicile: remote.scoreMiTempsDomicile ?? null,
+      scoreMiTempsExterieur: remote.scoreMiTempsExterieur ?? null,
       statut: hasScore ? 'FINISHED' : (remote.statut as UnifiedMatch['statut']) || 'SCHEDULED',
       dateIso: override?.dateHeure || remote.dateIso,
+      heureAConfirmer: override?.dateHeure ? false : Boolean(remote.heureAConfirmer),
       lieu:
         override?.lieuPersonnalise ||
         (isHome ? 'Gymnase Guy Môquet, Aubervilliers' : remote.lieu),
+      fdmUrl: remote.fdmUrl || null,
       ticketUrl:
         override?.urlHelloAssoBilletterie ||
         (isHome && !hasScore ? brand.helloAssoBilletterieUrl : undefined),
@@ -77,7 +87,6 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
     };
   });
 
-  // Also include extra volunteer-created matches (e.g., Youth, Senior Men, Coupe de France)
   const extraMatches: UnifiedMatch[] = cmsOverrides
     .filter((entry) => !consumedOverrideIds.has(entry.data.idMatch))
     .map((entry) => {
@@ -100,6 +109,7 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
         scoreExterieur: scoreAway,
         statut: hasScore ? 'FINISHED' : 'SCHEDULED',
         dateIso: m.dateHeure,
+        heureAConfirmer: false,
         lieu:
           m.lieuPersonnalise ||
           (isHome ? 'Gymnase Guy Môquet, Aubervilliers' : `Extérieur (${m.adversaire})`),
@@ -134,6 +144,15 @@ export function pickNextHomeMatch(matches: UnifiedMatch[]): UnifiedMatch | undef
   return matches.find((m) => m.isAubervilliersHome && m.statut === 'SCHEDULED') || matches[0];
 }
 
+/**
+ * Picks a focused homepage window: the 2 most recent completed matches + the next 5 upcoming fixtures.
+ */
+export function pickHomepageFixturesWindow(matches: UnifiedMatch[]): UnifiedMatch[] {
+  const finished = matches.filter((m) => m.statut === 'FINISHED');
+  const upcoming = matches.filter((m) => m.statut !== 'FINISHED');
+  return [...finished.slice(-2), ...upcoming.slice(0, 6)];
+}
+
 export function formatDateFr(dateInput: Date | string): string {
   const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
   if (Number.isNaN(d.getTime())) return String(dateInput);
@@ -157,7 +176,8 @@ export function formatShortDateFr(dateInput: Date | string): string {
   }).format(d);
 }
 
-export function formatTimeFr(dateInput: Date | string): string {
+export function formatTimeFr(dateInput: Date | string, unconfirmed = false): string {
+  if (unconfirmed) return 'Horaire à confirmer';
   const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
   if (Number.isNaN(d.getTime())) return '20h30';
   return new Intl.DateTimeFormat('fr-FR', {

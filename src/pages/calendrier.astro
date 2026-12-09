@@ -89,7 +89,7 @@ const matches = await getUnifiedFixtures();
                     <span class="text-xs text-ink-muted">{m.division}</span>
                   </div>
                   <time datetime={m.dateIso} class="font-mono text-xs text-ink-muted capitalize tabular-nums">
-                    {formatDateFr(m.dateIso)} • {formatTimeFr(m.dateIso)}
+                    {formatDateFr(m.dateIso)} • {formatTimeFr(m.dateIso, m.heureAConfirmer)}
                   </time>
                 </div>
 
@@ -104,17 +104,37 @@ const matches = await getUnifiedFixtures();
                         {m.equipeExterieur}
                       </span>
                     </p>
-                    <p class="text-xs text-ink-muted mt-1">{m.lieu}</p>
+                    <p class="text-xs text-ink-muted mt-1">
+                      {m.lieu}
+                      {isFinished && m.scoreMiTempsDomicile != null && m.scoreMiTempsExterieur != null && (
+                        <span class="ml-2 font-mono text-[11px] text-ink-muted">
+                          (Mi-temps : {m.scoreMiTempsDomicile}–{m.scoreMiTempsExterieur})
+                        </span>
+                      )}
+                    </p>
                     {m.notes && (
                       <p class="text-xs text-auber-red font-medium mt-1.5">{m.notes}</p>
                     )}
                   </div>
 
-                  <div class="flex items-center gap-2 shrink-0">
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
                     {isFinished ? (
-                      <span class="font-mono font-extrabold text-lg tabular-nums px-4 py-2 rounded bg-court-surface border border-hairline text-auber-blue">
-                        {m.scoreDomicile} – {m.scoreExterieur}
-                      </span>
+                      <>
+                        <span class="font-mono font-extrabold text-lg tabular-nums px-4 py-2 rounded bg-court-surface border border-hairline text-auber-blue">
+                          {m.scoreDomicile} – {m.scoreExterieur}
+                        </span>
+                        {m.fdmUrl && (
+                          <a
+                            href={m.fdmUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="border border-hairline hover:border-auber-blue text-auber-blue font-mono uppercase font-bold text-[11px] px-3 py-2 rounded transition-colors"
+                            title="Ouvrir la feuille de match officielle FFHandball (PDF)"
+                          >
+                            FDME PDF ↗
+                          </a>
+                        )}
+                      </>
                     ) : (
                       <>
                         {m.ticketUrl && (
