@@ -20,4 +20,4 @@ Avant de finaliser votre inscription sur **HelloAsso**, chaque jeune joueur ou a
 - **Filière Jeunes Compétition (U13 / U15 / U18)** : perfectionnement technique et championnats départementaux & régionaux.
 - **Section Loisir & Handfit** : reprise d'activité physique, cardio-training ludique et convivialité sans contrainte de compétition.
 
-Rendez-vous sur notre page [Inscriptions & Licences](/rejoindre) pour consulter les créneaux et les pièces justificatives.
+Rendez-vous sur notre page [Inscriptions & Licences](../../rejoindre/) pour consulter les créneaux et les pièces justificatives.

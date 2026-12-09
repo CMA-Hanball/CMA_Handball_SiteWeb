@@ -20,4 +20,4 @@ Accrochées et menées de quatre longueurs à la mi-temps (**10-14**), les Alber
 
 Grâce à cette quatrième victoire de la saison (**18 points, 6e de la Poule 2**), le CMA Handball aborde la trêve hivernale en confiance avant le déplacement à **Colombelles** le **10 janvier** et deux grandes réceptions consécutives à Guy Môquet : **St Amand Handball** (16 janvier) puis le leader **Rouen Handball** (23 janvier).
 
-> La feuille de match officielle FFHandball est consultable directement depuis notre page [Calendrier & Résultats](/calendrier).
+> La feuille de match officielle FFHandball est consultable directement depuis notre page [Calendrier & Résultats](../../calendrier/).

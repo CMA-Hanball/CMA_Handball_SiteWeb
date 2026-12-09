@@ -4,6 +4,7 @@
 // new logo in Pages CMS ("Identité Visuelle, Logos & Liens"), and falls back
 // gracefully to the current temporary crest without ever breaking layout.
 import { getBrandConfig, resolveClubLogo, TEMP_CREST_FALLBACK } from '../utils/branding';
+import { withBase } from '../utils/paths';
 
 interface Props {
   variant?: 'primary' | 'on-dark';
@@ -21,16 +22,18 @@ const {
 
 const brand = getBrandConfig();
 const { src, needsLightBadge } = resolveClubLogo(variant);
+const resolvedSrc = withBase(src);
+const resolvedFallback = withBase(TEMP_CREST_FALLBACK);
 const wrapInBadge = variant === 'on-dark' && needsLightBadge && showBadgeOnDark;
 ---
 
 <div class={`inline-flex items-center justify-center shrink-0 overflow-hidden ${sizeClass} ${wrapInBadge ? badgeClass : ''}`}>
   <img
-    src={src}
+    src={resolvedSrc}
     alt={`Blason officiel ${brand.clubShortName}`}
     class="h-full w-full object-contain"
     loading="eager"
     decoding="async"
-    onerror={`if (this.dataset.fallbackApplied) return; this.dataset.fallbackApplied = '1'; this.src = '${TEMP_CREST_FALLBACK}';`}
+    onerror={`if (this.dataset.fallbackApplied) return; this.dataset.fallbackApplied = '1'; this.src = '${resolvedFallback}';`}
   />
 </div>

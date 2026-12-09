@@ -60,8 +60,8 @@ An inline `onerror` handler guarantees fallback to `/images/brand/crest-1945-tem
 
 ### GitHub Repository Settings
 1. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Once DNS records propagate, set **Custom domain** to `aubervilliershandball.fr` (matching `public/CNAME`) and enable **Enforce HTTPS**.
-3. *(Optional Preview Before DNS Cutover)*: If previewing at `https://cma-hanball.github.io/CMA_Handball_SiteWeb/` prior to DNS cutover, temporarily remove `public/CNAME` and set `base: '/CMA_Handball_SiteWeb'` in `astro.config.mjs`.
+2. **Team Preview URL (active by default)**: `https://cma-hanball.github.io/CMA_Handball_SiteWeb/`.
+3. **Production Cutover to `aubervilliershandball.fr`**: Once OVHcloud DNS propagates, add `public/CNAME` containing `aubervilliershandball.fr`, set `CUSTOM_DOMAIN=true` in `.github/workflows/deploy.yml` (or change the default in `astro.config.mjs`), and enable **Enforce HTTPS** under **Settings → Pages**.
 
 ### OVHcloud DNS Zone Configuration (Strict Web / Mail Isolation)
 

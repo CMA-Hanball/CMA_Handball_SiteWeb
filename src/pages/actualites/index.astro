@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandSlot from '../../components/BrandSlot.astro';
 import { formatShortDateFr } from '../../utils/fixtures';
+import { withBase } from '../../utils/paths';
 
 const articles = (await getCollection('actualites'))
   .filter((a) => a.data.estPublie)
@@ -70,7 +71,7 @@ const categoryLabels: Record<string, string> = {
             data-category={article.data.categorie}
           >
             <a
-              href={`/actualites/${article.id}`}
+              href={withBase(`/actualites/${article.id}`)}
               class="block aspect-[16/10] bg-court-surface overflow-hidden relative"
             >
               <BrandSlot
@@ -92,14 +93,14 @@ const categoryLabels: Record<string, string> = {
                 <span>{article.data.auteur}</span>
               </div>
               <h2 class="font-display font-extrabold text-2xl text-auber-blue group-hover:text-auber-red transition-colors leading-snug mt-2">
-                <a href={`/actualites/${article.id}`}>{article.data.titre}</a>
+                <a href={withBase(`/actualites/${article.id}`)}>{article.data.titre}</a>
               </h2>
               <p class="mt-2.5 text-sm text-ink-muted leading-relaxed flex-grow">
                 {article.data.resume}
               </p>
               <div class="mt-4 pt-3 border-t border-hairline">
                 <a
-                  href={`/actualites/${article.id}`}
+                  href={withBase(`/actualites/${article.id}`)}
                   class="font-display uppercase tracking-wider font-bold text-sm text-auber-blue group-hover:text-auber-red transition-colors"
                 >
                   Lire l'article →

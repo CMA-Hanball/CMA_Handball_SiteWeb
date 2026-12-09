@@ -13,6 +13,7 @@ import {
   buildGoogleCalendarUrl,
   buildSingleMatchIcsDataUri,
 } from '../utils/calendar';
+import { withBase } from '../utils/paths';
 
 interface Props {
   match?: UnifiedMatch;
@@ -37,7 +38,7 @@ const opponentInitials = match
   <!-- Background Matchday Photography + Aubervilliers Navy Scrim -->
   <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
     <img
-      src={brand.afficheHeroDefaut}
+      src={withBase(brand.afficheHeroDefaut)}
       alt=""
       class="w-full h-full object-cover object-center opacity-30 scale-[1.01]"
       loading="eager"
@@ -68,7 +69,7 @@ const opponentInitials = match
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href={match?.ticketUrl || '/billetterie'}
+            href={match?.ticketUrl || withBase('/billetterie')}
             target={match?.ticketUrl ? '_blank' : undefined}
             rel={match?.ticketUrl ? 'noopener noreferrer' : undefined}
             class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-base px-6 py-3.5 rounded shadow-lg transition-all duration-150 hover:-translate-y-0.5"
@@ -77,7 +78,7 @@ const opponentInitials = match
             <span aria-hidden="true">→</span>
           </a>
           <a
-            href="/rejoindre"
+            href={withBase('/rejoindre')}
             class="inline-flex items-center gap-2 border border-white/40 hover:border-white hover:bg-white/10 text-white font-display uppercase tracking-wider font-bold text-base px-5 py-3.5 rounded transition-colors"
           >
             Rejoindre le Club
@@ -138,14 +139,14 @@ const opponentInitials = match
                     VS
                   </span>
                   <span class="mt-1 px-2 py-0.5 rounded bg-court-surface border border-hairline font-mono text-[11px] font-bold text-auber-blue">
-                    {formatTimeFr(match.dateIso)}
+                    {formatTimeFr(match.dateIso, match.heureAConfirmer)}
                   </span>
                 </div>
 
                 <div class="col-span-4 flex flex-col items-center">
                   {match.logoAdversaire ? (
                     <img
-                      src={match.logoAdversaire}
+                      src={withBase(match.logoAdversaire)}
                       alt={`Blason ${match.adversaire}`}
                       class="h-20 w-20 sm:h-24 sm:w-24 object-contain"
                       loading="eager"
@@ -215,7 +216,7 @@ const opponentInitials = match
               <!-- Action Row -->
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
                 <a
-                  href={match.ticketUrl || '/billetterie'}
+                  href={match.ticketUrl || withBase('/billetterie')}
                   target={match.ticketUrl ? '_blank' : undefined}
                   rel={match.ticketUrl ? 'noopener noreferrer' : undefined}
                   class="flex-1 text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-3 rounded shadow-sm transition-colors"

@@ -3,6 +3,7 @@
 // Priority 3 — Registration Pathways (HelloAsso) + Live N1F Poule 2 Standings
 import StandingsTable from './StandingsTable.astro';
 import { getBrandConfig } from '../utils/branding';
+import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
 
@@ -71,7 +72,7 @@ const pathways = [
 
               <div class="mt-4 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
-                  href="/rejoindre"
+                  href={withBase('/rejoindre')}
                   class="text-xs font-sans font-semibold text-ink-muted hover:text-auber-blue underline"
                 >
                   Pièces &amp; certificat médical

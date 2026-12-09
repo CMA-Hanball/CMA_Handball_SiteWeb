@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandSlot from '../../components/BrandSlot.astro';
+import { withBase } from '../../utils/paths';
 
 const teams = (await getCollection('equipes')).sort(
   (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
@@ -52,7 +53,7 @@ const poleMeta: Record<string, { label: string; accent: string }> = {
           return (
             <article class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial hover:shadow-card-hover transition-all flex flex-col">
               <a
-                href={`/equipes/${team.id}`}
+                href={withBase(`/equipes/${team.id}`)}
                 class="block aspect-[16/10] bg-court-surface overflow-hidden relative group"
               >
                 <BrandSlot
@@ -73,7 +74,7 @@ const poleMeta: Record<string, { label: string; accent: string }> = {
                   {team.data.categorieDivision}
                 </p>
                 <h2 class="font-display font-extrabold text-2xl text-auber-blue mt-1 leading-tight">
-                  <a href={`/equipes/${team.id}`} class="hover:text-auber-red transition-colors">
+                  <a href={withBase(`/equipes/${team.id}`)} class="hover:text-auber-red transition-colors">
                     {team.data.nomEquipe}
                   </a>
                 </h2>
@@ -104,7 +105,7 @@ const poleMeta: Record<string, { label: string; accent: string }> = {
                       : team.data.tarifCotisation || 'Gymnase Guy Môquet'}
                   </span>
                   <a
-                    href={`/equipes/${team.id}`}
+                    href={withBase(`/equipes/${team.id}`)}
                     class="font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors"
                   >
                     Voir la fiche →
@@ -128,7 +129,7 @@ const poleMeta: Record<string, { label: string; accent: string }> = {
           </p>
         </div>
         <a
-          href="/rejoindre"
+          href={withBase('/rejoindre')}
           class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-5 py-3 rounded shadow shrink-0 transition-colors"
         >
           Inscriptions &amp; Licences →

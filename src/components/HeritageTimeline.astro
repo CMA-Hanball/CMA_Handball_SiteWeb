@@ -3,6 +3,7 @@
 // 1945-to-Present Scroll-Driven Heritage Timeline backed by src/content/timeline/*.json
 import { getCollection } from 'astro:content';
 import BrandSlot from './BrandSlot.astro';
+import { withBase } from '../utils/paths';
 
 const eras = (await getCollection('timeline')).sort(
   (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
@@ -29,7 +30,7 @@ const eras = (await getCollection('timeline')).sort(
         </p>
       </div>
       <a
-        href="/club"
+        href={withBase('/club')}
         class="inline-flex items-center gap-1.5 font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors shrink-0"
       >
         Découvrir toute l'histoire du club →

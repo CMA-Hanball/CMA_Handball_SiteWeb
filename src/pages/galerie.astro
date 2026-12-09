@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatShortDateFr } from '../utils/fixtures';
+import { withBase } from '../utils/paths';
 
 const albums = (await getCollection('galerie')).sort(
   (a, b) => b.data.dateEvenement.getTime() - a.data.dateEvenement.getTime()
@@ -72,16 +73,18 @@ const albums = (await getCollection('galerie')).sort(
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {album.data.photos.map((photo) => (
+              {album.data.photos.map((photo) => {
+                const resolvedPhoto = withBase(photo.image);
+                return (
                 <figure class="group border border-hairline rounded-lg overflow-hidden bg-court-surface">
                   <button
                     type="button"
-                    data-lightbox-src={photo.image}
+                    data-lightbox-src={resolvedPhoto}
                     data-lightbox-caption={photo.legende || album.data.titreAlbum}
                     class="lightbox-trigger block w-full aspect-[16/10] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-auber-red"
                   >
                     <img
-                      src={photo.image}
+                      src={resolvedPhoto}
                       alt={photo.legende || album.data.titreAlbum}
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
@@ -93,7 +96,7 @@ const albums = (await getCollection('galerie')).sort(
                     </figcaption>
                   )}
                 </figure>
-              ))}
+              );})}
             </div>
           </section>
         ))}

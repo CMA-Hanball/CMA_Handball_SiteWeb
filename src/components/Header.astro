@@ -2,9 +2,10 @@
 // src/components/Header.astro
 import BrandLogo from './BrandLogo.astro';
 import { getBrandConfig } from '../utils/branding';
+import { withBase, stripBase } from '../utils/paths';
 
 const brand = getBrandConfig();
-const currentPath = Astro.url.pathname;
+const currentPath = stripBase(Astro.url.pathname);
 
 const navItems = [
   { label: 'Accueil', href: '/' },
@@ -18,7 +19,7 @@ const navItems = [
 ];
 
 function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
+  if (href === '/') return currentPath === '/' || currentPath === '';
   return currentPath.startsWith(href);
 }
 ---
@@ -28,7 +29,7 @@ function isActive(href: string): boolean {
     <div class="flex items-center justify-between h-20 gap-4">
       <!-- Brand Identity -->
       <a
-        href="/"
+        href={withBase('/')}
         class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-auber-red rounded-md py-1"
       >
         <BrandLogo variant="on-dark" sizeClass="h-12 w-12 sm:h-13 sm:w-13" />
@@ -48,7 +49,7 @@ function isActive(href: string): boolean {
           const active = isActive(item.href);
           return (
             <a
-              href={item.href}
+              href={withBase(item.href)}
               aria-current={active ? 'page' : undefined}
               class={`font-display uppercase tracking-wider text-sm font-bold py-2 border-b-2 transition-colors ${
                 active
@@ -65,13 +66,13 @@ function isActive(href: string): boolean {
       <!-- Desktop CTA Buttons -->
       <div class="hidden sm:flex items-center gap-2.5">
         <a
-          href="/billetterie"
+          href={withBase('/billetterie')}
           class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded shadow-sm transition-all duration-150 hover:-translate-y-0.5"
         >
           Billetterie N1F
         </a>
         <a
-          href="/rejoindre"
+          href={withBase('/rejoindre')}
           class="border border-white/35 hover:border-white hover:bg-white/10 text-white font-display uppercase tracking-wider font-bold text-sm px-3.5 py-2 rounded transition-colors"
         >
           Rejoindre
@@ -104,7 +105,7 @@ function isActive(href: string): boolean {
         const active = isActive(item.href);
         return (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             aria-current={active ? 'page' : undefined}
             class={`block px-3 py-2.5 rounded font-display uppercase tracking-wider text-base font-bold transition-colors ${
               active
@@ -118,13 +119,13 @@ function isActive(href: string): boolean {
       })}
       <div class="pt-4 mt-3 border-t border-white/10 grid grid-cols-2 gap-3">
         <a
-          href="/billetterie"
+          href={withBase('/billetterie')}
           class="text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded"
         >
           Billetterie N1F
         </a>
         <a
-          href="/rejoindre"
+          href={withBase('/rejoindre')}
           class="text-center border border-white/40 hover:border-white text-white font-display uppercase tracking-wider font-bold text-sm px-4 py-2.5 rounded"
         >
           Rejoindre

@@ -4,6 +4,7 @@
 import { getCollection } from 'astro:content';
 import BrandSlot from './BrandSlot.astro';
 import { formatShortDateFr } from '../utils/fixtures';
+import { withBase } from '../utils/paths';
 
 const events = (await getCollection('evenements'))
   .sort((a, b) => a.data.dateEvenement.getTime() - b.data.dateEvenement.getTime())
@@ -27,7 +28,7 @@ const events = (await getCollection('evenements'))
         </p>
       </div>
       <a
-        href="/galerie"
+        href={withBase('/galerie')}
         class="font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors shrink-0"
       >
         Voir la galerie photos →

@@ -5,9 +5,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import { getBrandConfig, resolveClubLogo } from '../utils/branding';
 import { formatShortDateFr } from '../utils/fixtures';
+import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
-const { src: activeLogoSrc } = resolveClubLogo('primary');
+const { src: rawLogoSrc } = resolveClubLogo('primary');
+const activeLogoSrc = withBase(rawLogoSrc);
 
 const partners = (await getCollection('partenaires')).sort(
   (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
@@ -65,7 +67,7 @@ const swatches = [
             <div class="border border-hairline rounded-lg p-5 bg-court-surface flex flex-col justify-between gap-3">
               <div class="flex items-center justify-between gap-3">
                 {p.data.logoFichier ? (
-                  <img src={p.data.logoFichier} alt={p.data.nom} class="h-10 w-auto object-contain" loading="lazy" />
+                  <img src={withBase(p.data.logoFichier)} alt={p.data.nom} class="h-10 w-auto object-contain" loading="lazy" />
                 ) : (
                   <h3 class="font-display font-extrabold text-xl text-auber-blue uppercase">{p.data.nom}</h3>
                 )}
@@ -104,7 +106,7 @@ const swatches = [
                   class="p-4 border border-hairline rounded bg-court-surface text-center font-display font-bold text-auber-blue"
                 >
                   {p.data.logoFichier ? (
-                    <img src={p.data.logoFichier} alt={p.data.nom} class="h-10 mx-auto object-contain" />
+                    <img src={withBase(p.data.logoFichier)} alt={p.data.nom} class="h-10 mx-auto object-contain" />
                   ) : (
                     p.data.nom
                   )}
@@ -158,7 +160,7 @@ const swatches = [
         <div class="flex flex-wrap gap-3 shrink-0">
           {brand.dossierSponsoringPdf ? (
             <a
-              href={brand.dossierSponsoringPdf}
+              href={withBase(brand.dossierSponsoringPdf)}
               download
               class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-5 py-3 rounded shadow transition-colors"
             >
@@ -218,7 +220,7 @@ const swatches = [
                   </a>
                   {brand.kitPresseArchiveZip ? (
                     <a
-                      href={brand.kitPresseArchiveZip}
+                      href={withBase(brand.kitPresseArchiveZip)}
                       download
                       class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-bold text-xs px-3.5 py-2 rounded transition-colors"
                     >
@@ -281,7 +283,7 @@ const swatches = [
                     </div>
                     {entry.data.fichierUpload && (
                       <a
-                        href={entry.data.fichierUpload}
+                        href={withBase(entry.data.fichierUpload)}
                         download
                         class="inline-block text-xs font-mono font-bold text-auber-blue hover:text-auber-red underline"
                       >

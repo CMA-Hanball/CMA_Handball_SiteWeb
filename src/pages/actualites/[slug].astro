@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandSlot from '../../components/BrandSlot.astro';
 import { formatDateFr, formatShortDateFr } from '../../utils/fixtures';
+import { withBase } from '../../utils/paths';
 
 export async function getStaticPaths() {
   const articles = await getCollection('actualites');
@@ -38,7 +39,7 @@ const categoryLabels: Record<string, string> = {
     <header class="bg-auber-blue text-white py-12 border-b-4 border-auber-red">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <a
-          href="/actualites"
+          href={withBase('/actualites')}
           class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white mb-4"
         >
           ← Retour aux actualités
@@ -93,7 +94,7 @@ const categoryLabels: Record<string, string> = {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {related.map((item) => (
               <a
-                href={`/actualites/${item.id}`}
+                href={withBase(`/actualites/${item.id}`)}
                 class="block bg-court-surface hover:bg-white border border-hairline rounded-lg p-5 transition-colors"
               >
                 <span class="font-mono text-[11px] text-auber-red uppercase font-semibold">

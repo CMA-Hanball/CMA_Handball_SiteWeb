@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import BrandLogo from './BrandLogo.astro';
 import { getBrandConfig } from '../utils/branding';
+import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
 const allPartners = (await getCollection('partenaires')).sort(
@@ -27,7 +28,7 @@ const institutionalPartners = allPartners.filter(
           </h2>
         </div>
         <a
-          href="/partenaires-presse"
+          href={withBase('/partenaires-presse')}
           class="text-xs font-display uppercase tracking-wider font-bold text-slate-300 hover:text-white transition-colors"
         >
           Tous nos partenaires & devenir mécène →
@@ -46,7 +47,7 @@ const institutionalPartners = allPartners.filter(
             >
               {partner.data.logoFichier ? (
                 <img
-                  src={partner.data.logoFichier}
+                  src={withBase(partner.data.logoFichier)}
                   alt={partner.data.nom}
                   class="max-h-9 max-w-full object-contain"
                   loading="lazy"
@@ -100,7 +101,7 @@ const institutionalPartners = allPartners.filter(
           </p>
         </address>
         <a
-          href="/contact#acces-gymnase"
+          href={withBase('/contact#acces-gymnase')}
           class="inline-block text-xs font-display uppercase tracking-wider font-bold text-auber-red hover:text-white transition-colors"
         >
           Plan d'accès & infos pratiques →
@@ -113,13 +114,13 @@ const institutionalPartners = allPartners.filter(
           Navigation Rapide
         </h3>
         <ul class="space-y-2 text-xs">
-          <li><a href="/billetterie" class="hover:text-white transition-colors">Billetterie N1F (HelloAsso)</a></li>
-          <li><a href="/calendrier" class="hover:text-white transition-colors">Calendrier & Résultats 2026–2027</a></li>
-          <li><a href="/equipes" class="hover:text-white transition-colors">Équipes, Effectifs & Horaires</a></li>
-          <li><a href="/rejoindre" class="hover:text-white transition-colors">Inscriptions & Licences</a></li>
-          <li><a href="/club" class="hover:text-white transition-colors">Histoire du Club (Depuis 1945)</a></li>
-          <li><a href="/galerie" class="hover:text-white transition-colors">Galerie Photos & Archives</a></li>
-          <li><a href="/contact" class="hover:text-white transition-colors">Contact & Newsletter</a></li>
+          <li><a href={withBase('/billetterie')} class="hover:text-white transition-colors">Billetterie Gratuite N1F (HelloAsso)</a></li>
+          <li><a href={withBase('/calendrier')} class="hover:text-white transition-colors">Calendrier & Résultats 2026–2027</a></li>
+          <li><a href={withBase('/equipes')} class="hover:text-white transition-colors">Équipes, Effectifs & Horaires</a></li>
+          <li><a href={withBase('/rejoindre')} class="hover:text-white transition-colors">Inscriptions & Licences</a></li>
+          <li><a href={withBase('/club')} class="hover:text-white transition-colors">Histoire du Club (Depuis 1945)</a></li>
+          <li><a href={withBase('/galerie')} class="hover:text-white transition-colors">Galerie Photos & Archives</a></li>
+          <li><a href={withBase('/contact')} class="hover:text-white transition-colors">Contact & Newsletter</a></li>
         </ul>
       </div>
 
@@ -134,7 +135,7 @@ const institutionalPartners = allPartners.filter(
         <div class="flex flex-wrap gap-2 pt-1">
           {brand.kitPresseArchiveZip ? (
             <a
-              href={brand.kitPresseArchiveZip}
+              href={withBase(brand.kitPresseArchiveZip)}
               download
               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-display uppercase tracking-wider text-xs font-bold px-3.5 py-2 rounded border border-white/20 transition-colors"
             >
@@ -142,7 +143,7 @@ const institutionalPartners = allPartners.filter(
             </a>
           ) : (
             <a
-              href="/partenaires-presse#espace-presse"
+              href={withBase('/partenaires-presse#espace-presse')}
               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-display uppercase tracking-wider text-xs font-bold px-3.5 py-2 rounded border border-white/20 transition-colors"
             >
               Espace Presse & Kit Média
@@ -161,7 +162,7 @@ const institutionalPartners = allPartners.filter(
         © {new Date().getFullYear()} {brand.clubName}. Tous droits réservés.
       </p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a href="/contact#mentions-legales" class="hover:text-white transition-colors">Mentions légales & RGPD</a>
+        <a href={withBase('/contact#mentions-legales')} class="hover:text-white transition-colors">Mentions légales & RGPD</a>
         <a
           href="https://app.pagescms.org"
           target="_blank"

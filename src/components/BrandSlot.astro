@@ -2,6 +2,8 @@
 // src/components/BrandSlot.astro
 // Renders CMS media assets when provided, or a clean, editorial dashed placeholder
 // slot indicating where volunteers can upload imagery via Pages CMS.
+import { withBase } from '../utils/paths';
+
 interface Props {
   src?: string | null;
   alt: string;
@@ -22,11 +24,12 @@ const {
 
 const trimmed = typeof src === 'string' ? src.trim() : '';
 const hasValidSrc = trimmed.length > 0 && !trimmed.startsWith('[');
+const resolvedSrc = hasValidSrc ? withBase(trimmed) : '';
 ---
 
 {hasValidSrc ? (
   <img
-    src={trimmed}
+    src={resolvedSrc}
     alt={alt}
     class={className}
     loading="lazy"
