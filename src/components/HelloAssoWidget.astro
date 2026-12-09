@@ -6,9 +6,16 @@ interface Props {
   directUrl: string;
   title: string;
   height?: number;
+  badgeLabel?: string;
 }
 
-const { widgetUrl, directUrl, title, height = 720 } = Astro.props;
+const {
+  widgetUrl,
+  directUrl,
+  title,
+  height = 720,
+  badgeLabel = 'Paiement sécurisé 0% commission — HelloAsso',
+} = Astro.props;
 ---
 
 <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
@@ -16,7 +23,7 @@ const { widgetUrl, directUrl, title, height = 720 } = Astro.props;
     <div class="flex items-center gap-2">
       <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
       <span class="font-display font-bold text-sm uppercase tracking-wider text-auber-blue">
-        Paiement sécurisé 0% commission — HelloAsso
+        {badgeLabel}
       </span>
     </div>
     <a

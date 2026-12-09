@@ -24,7 +24,9 @@ export function buildGoogleCalendarUrl(match: UnifiedMatch): string {
     action: 'TEMPLATE',
     text: title,
     dates: `${toUtcCalendarStamp(start)}/${toUtcCalendarStamp(end)}`,
-    location: `${match.lieu}, 33 Rue Waldeck Rochet, 93300 Aubervilliers`,
+    location: match.isAubervilliersHome
+      ? 'Gymnase Guy Môquet, 10 Rue Édouard Poisson, 93300 Aubervilliers'
+      : match.lieu,
     details,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
