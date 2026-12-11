@@ -92,8 +92,8 @@ eras.forEach((era, eraIndex) => {
 
   <!-- Full-Viewport Sticky Scrollytelling Container -->
   <div id="heritage-scrolly" class="relative">
-    <!-- Sticky Full-Screen Photo Stage (starts cleanly below the sticky navbar) -->
-    <div class="sticky top-[76px] h-[calc(100svh-76px)] w-full overflow-hidden bg-[#0D1438]">
+    <!-- Sticky Full-Screen Photo Stage (starts cleanly below the 81px sticky navbar) -->
+    <div class="sticky top-[81px] h-[calc(100svh-81px)] w-full overflow-hidden bg-[#0D1438]">
       {slides.map((slide, idx) => (
         <div
           class={`heritage-bg-slide absolute inset-0 w-full h-full ${idx === 0 ? 'is-active' : ''}`}
@@ -126,24 +126,18 @@ eras.forEach((era, eraIndex) => {
           )}
 
           <!-- Subtle Atmospheric Edge Vignette (keeps full-bleed photos vivid & unobstructed) -->
-          <div class="absolute inset-0 bg-gradient-to-t from-[#090E29]/85 via-[#090E29]/12 to-[#090E29]/35"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#090E29]/50 via-transparent to-[#090E29]/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090E29]/85 via-[#090E29]/10 to-[#090E29]/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#090E29]/45 via-transparent to-[#090E29]/15"></div>
         </div>
       ))}
 
-      <!-- Floating Top-Left Chronological HUD -->
+      <!-- Floating Top-Left Chronological Era Badge -->
       <div class="absolute top-5 left-4 sm:left-8 z-20 flex flex-wrap items-center gap-2.5 pointer-events-none">
         <span
           id="heritage-hud-year"
           class="bg-auber-red text-white font-display font-extrabold text-xl sm:text-2xl uppercase tracking-wider px-3.5 py-1 rounded shadow-lg tabular-nums"
         >
           {slides[0]?.photoYearLabel || '1945'}
-        </span>
-        <span
-          id="heritage-hud-counter"
-          class="bg-[#0D1438]/85 backdrop-blur-md border border-white/20 text-slate-100 font-mono text-xs font-semibold px-3 py-1.5 rounded tabular-nums"
-        >
-          01 / {String(slides.length).padStart(2, '0')}
         </span>
       </div>
 
@@ -204,7 +198,7 @@ eras.forEach((era, eraIndex) => {
     </div>
 
     <!-- Scrolling Foreground Story Cards Gliding Over the Full-Screen Photos -->
-    <div class="relative z-10 -mt-[calc(100svh-76px)] pointer-events-none">
+    <div class="relative z-10 -mt-[calc(100svh-81px)] pointer-events-none">
       {slides.map((slide, idx) => (
         <div
           class="heritage-step min-h-[78svh] flex items-end px-4 sm:px-8 lg:px-16 pb-12 sm:pb-14 pt-20"
@@ -218,15 +212,10 @@ eras.forEach((era, eraIndex) => {
                 idx === 0 ? 'is-active' : ''
               } ${idx % 2 === 1 ? 'md:ml-auto md:mr-36' : ''}`}
             >
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="mb-2.5">
                 <span class="font-mono text-xs font-bold uppercase tracking-widest text-rose-300">
                   Époque 0{slide.eraIndex + 1} • {slide.photoYearLabel}
                 </span>
-                {slide.totalPhotosInEra > 1 && (
-                  <span class="font-mono text-[11px] text-slate-300 bg-white/10 px-2 py-0.5 rounded">
-                    Photo {slide.photoNumInEra} / {slide.totalPhotosInEra}
-                  </span>
-                )}
               </div>
 
               <h3 class="font-display font-extrabold text-3xl sm:text-4xl uppercase text-white leading-none tracking-tight">
@@ -280,7 +269,6 @@ eras.forEach((era, eraIndex) => {
   const bgSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-bg-slide]'));
   const eraDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-dot]'));
   const hudYear = document.getElementById('heritage-hud-year');
-  const hudCounter = document.getElementById('heritage-hud-counter');
   const bottomBar = document.getElementById('heritage-bottom-progress');
 
   let activeIndex = 0;
@@ -306,9 +294,6 @@ eras.forEach((era, eraIndex) => {
     const yearLabel = activeStep?.getAttribute('data-year') || '';
 
     if (hudYear && yearLabel) hudYear.textContent = yearLabel;
-    if (hudCounter) {
-      hudCounter.textContent = `${String(nextIdx + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
-    }
     if (bottomBar && steps.length > 0) {
       bottomBar.style.width = `${(((nextIdx + 1) / steps.length) * 100).toFixed(1)}%`;
     }

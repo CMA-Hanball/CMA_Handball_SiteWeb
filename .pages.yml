@@ -563,6 +563,7 @@ content:
             default: "center 25%"
             options:
               values:
+                - { label: "Tout en haut (têtes proches du bord)", value: "center 0%" }
                 - { label: "Haut / Visages (recommandé groupes)", value: "center 20%" }
                 - { label: "Équilibré (défaut)", value: "center 30%" }
                 - { label: "Centré", value: "center center" }
