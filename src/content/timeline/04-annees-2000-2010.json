@@ -1,21 +1,21 @@
 {
   "ordreAffichage": 4,
   "annee": "Années 1990 – 2000",
-  "titre": "L'Ère de la Couleur & L'Ancrage à Aubervilliers",
+  "titre": "L'Épopée des Montées & L'Âme de Guy Môquet",
   "photoArchive": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
-  "legendePhoto": "Transmission sur le bord du parquet et essor des collectifs féminins",
-  "legendeHistorique": "Au tournant des années 1990 et 2000, les archives passent à la couleur. Éducateurs, entraîneurs et bénévoles consolident la filière de formation au Gymnase Guy Môquet et préparent l'accession vers le niveau national.",
+  "legendePhoto": "« Quand on rentre à Guy Môquet, ça respire le hand ! » Un gymnase vibrant, redouté des visiteurs et chargé de souvenirs de montées.",
+  "legendeHistorique": "C'est une aventure gravée dans l'histoire du club : trois montées en trois saisons d'affilée — Prénationale, Nationale 2, puis Nationale 1 — soit quatre accessions en cinq ans ! Une dynamique hors norme forgée par un collectif qui a grandi ensemble pendant plus de dix ans.",
   "photos": [
     {
       "image": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
-      "anneePrecise": "Années 1990 – 2000",
-      "legende": "« AUBERVILLIERS » dans le dos, regard tourné vers le parquet : des générations d'éducateurs et d'entraîneurs transmettent la passion du jeu.",
+      "anneePrecise": "Années 1990 – 2000 • L'Âme de Guy Môquet",
+      "legende": "« Quand on rentre à Guy Môquet, ça respire le hand ! » Un gymnase à taille humaine, incandescent, redouté des visiteurs et chargé de souvenirs de montées.",
       "cadrage": "center 35%"
     },
     {
       "image": "/images/archives/1990s-equipe-feminine-couleur.jpg",
-      "anneePrecise": "Années 2000",
-      "legende": "Un collectif féminin rayonnant sur le parquet : la filière albertivillarienne franchit un cap et affirme ses ambitions nationales.",
+      "anneePrecise": "Années 2000 • L'Esprit Guerrier & Les Déplacements",
+      "legende": "Des week-ends en autocar aux quatre coins de la France, des fous rires sur la route et une règle d'or à domicile : à Aubervilliers, on est combattantes, on ne perd pas chez nous et on ne se laisse jamais faire !",
       "cadrage": "center 30%"
     }
   ]

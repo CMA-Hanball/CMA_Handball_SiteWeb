@@ -1,27 +1,27 @@
 {
   "ordreAffichage": 5,
   "annee": "Aujourd'hui",
-  "titre": "L'Élan Nationale 1 Féminine & La Formation",
+  "titre": "Un Petit Club qui est Grand",
   "photoArchive": "/images/uploads/n1f-equipe-celebration-wide.jpg",
-  "legendePhoto": "Nationale 1 Féminine au Gymnase Guy Môquet — Saison 2026–2027",
-  "legendeHistorique": "Porté par son équipe fanion en Nationale 1 Féminine (Poule 2), le CMA Handball fait vibrer le parquet bleu du Gymnase Guy Môquet et rassemble toutes les générations autour d'un handball populaire, engagé et formateur.",
+  "legendePhoto": "Des jeunes qui chantent pour les séniors, des séniors qui encouragent l'école de hand : ici, on est tous frères et sœurs de sport.",
+  "legendeHistorique": "Au fil des générations, les anciens jeunes du club ont repris le flambeau. Des talents passés par Aubervilliers ont atteint le plus haut niveau national et les équipes de France, et notre nom est aujourd'hui connu et respecté dans tout l'Hexagone.",
   "photos": [
     {
       "image": "/images/uploads/n1f-temps-mort-huddle.jpg",
-      "anneePrecise": "Saison 2026–2027 • Temps Mort N1F",
-      "legende": "Concentration maximale au temps mort sur le parquet bleu du Gymnase Guy Môquet : la rigueur tactique et la cohésion du collectif N1F.",
+      "anneePrecise": "Aujourd'hui • La Solidarité en Héritage",
+      "legende": "Des jeunes qui restent chanter pour les séniors, des séniors qui encouragent l'école de hand, et un club entier qui se mobilise dès qu'un des siens a besoin de soutien : ici, on est tous frères et sœurs de sport.",
       "cadrage": "center 28%"
     },
     {
       "image": "/images/uploads/n1f-action-palaiseau-wide.jpg",
-      "anneePrecise": "Saison 2026–2027 • Envol Offensif",
-      "legende": "Envol au-dessus de la défense en Nationale 1 Féminine (Poule 2) : intensité athlétique et jeu spectaculaire devant notre public.",
+      "anneePrecise": "Saison 2026–2027 • L'Élan Nationale 1 Féminine",
+      "legende": "Porté par son équipe fanion en Nationale 1 Féminine et par sa filière de formation dès le mini-hand, le CMA continue de prouver qu'on peut être un club à taille humaine avec une ambition immense.",
       "cadrage": "center 22%"
     },
     {
       "image": "/images/uploads/n1f-equipe-celebration-wide.jpg",
-      "anneePrecise": "Aujourd'hui • Fierté Collective",
-      "legende": "La victoire célébrée ensemble devant les buts de Guy Môquet : 80 ans d'histoire municipale qui se prolongent aujourd'hui avec fierté.",
+      "anneePrecise": "La Suite Vous Appartient",
+      "legende": "Près de huit décennies de passion, de transmission, de montées et de victoires partagées — et l'histoire continue de s'écrire chaque semaine au Gymnase Guy Môquet. Joueuses, joueurs, jeunes, bénévoles ou supporters : venez écrire le prochain chapitre avec nous !",
       "cadrage": "center 25%"
     }
   ]

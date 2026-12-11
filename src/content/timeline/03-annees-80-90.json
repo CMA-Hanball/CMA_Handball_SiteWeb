@@ -1,45 +1,45 @@
 {
   "ordreAffichage": 3,
   "annee": "Années 1980",
-  "titre": "L'Énergie des Parquets & L'Essor Compétitif",
+  "titre": "Une Famille de Combattants & de Bénévoles",
   "photoArchive": "/images/archives/1980s-esprit-equipe-survetement.jpg",
-  "legendePhoto": "Collectifs féminins et séquences de match des années 1980 au CMA Handball",
-  "legendeHistorique": "Les années 1980 incarnent une décennie d'effervescence sportive : les équipes féminines s'affirment en championnats régionaux, l'intensité athlétique monte d'un cran et la bonne humeur soude les générations.",
+  "legendePhoto": "S'entraîner ensemble après les cours ou le travail, rire, se dépasser : le handball devient un lien qui dure toute une vie.",
+  "legendeHistorique": "Au CMA, on découvre souvent le mini-hand dès 4 ou 5 ans et on porte ce maillot pendant des décennies. Plus qu'une association sportive, le club devient une véritable famille où toutes les générations se connaissent, s'encouragent et vibrent ensemble.",
   "photos": [
     {
       "image": "/images/archives/1980s-esprit-equipe-survetement.jpg",
-      "anneePrecise": "Début années 1980",
-      "legende": "Esprit de bande, survêtements à bandes et ballon en cuir : la convivialité albertivillarienne au cœur de chaque entraînement.",
+      "anneePrecise": "Début années 1980 • Le Club Famille",
+      "legende": "S'entraîner le soir après les cours ou le travail, rire ensemble, se dépasser : le handball devient une hygiène de vie et un lien qui dure toute une vie.",
       "cadrage": "center 25%"
     },
     {
       "image": "/images/archives/1980s-equipe-feminine-but.jpg",
-      "anneePrecise": "Années 1980",
-      "legende": "Les collectifs féminins du CMA se multiplient et imposent leur combativité sur tous les parquets d'Île-de-France.",
+      "anneePrecise": "Années 1980 • L'Essor Féminin",
+      "legende": "Le handball féminin prend toute son ampleur et affirme la marque de fabrique d'Aubervilliers : du caractère, de la solidarité et une énergie collective qui ne lâche jamais rien sur le terrain.",
       "cadrage": "center 20%"
     },
     {
       "image": "/images/archives/1980s-collectif-feminin-maillots.jpg",
-      "anneePrecise": "Mi-années 1980",
-      "legende": "Nouveaux maillots graphiques et ambitions renouvelées : une génération féminine soudée qui écrit l'histoire du club.",
+      "anneePrecise": "Mi-années 1980 • La Colonne Vertébrale Associative",
+      "legende": "Porté par une stabilité rare et par des bénévoles infatigables qui ne comptent jamais leurs heures, le club traverse les décennies en restant fidèle à ses vertus premières et à son âme populaire.",
       "cadrage": "center 25%"
     },
     {
       "image": "/images/archives/1980s-action-tir-suspension-9.jpg",
-      "anneePrecise": "Années 1980 — Action",
-      "legende": "Tir en suspension numéro 9 : un jeu engagé, spectaculaire et porté vers l'avant qui fait vibrer les tribunes.",
+      "anneePrecise": "Années 1980 • L'Audace sur le Parquet",
+      "legende": "Un jeu engagé, physique et spectaculaire : face aux plus grands clubs franciliens, Aubervilliers impose son tempérament de combattants et son moral de vainqueur.",
       "cadrage": "center 25%"
     },
     {
       "image": "/images/archives/1980s-action-tireuse-2.jpg",
-      "anneePrecise": "Années 1980 — Détermination",
-      "legende": "Regard fixé sur la lucarne, bras armé : l'exigence technique et la détermination des joueuses du CMA.",
+      "anneePrecise": "Années 1980 • L'École de la Vie",
+      "legende": "Apprendre le handball, mais aussi transmettre une éducation et des repères : sur le parquet comme en dehors, le club forge des personnalités solides et solidaires.",
       "cadrage": "center 20%"
     },
     {
       "image": "/images/archives/1980s-action-attaque-salle.jpg",
-      "anneePrecise": "Fin années 1980",
-      "legende": "Duel aérien en plein cœur de la défense : le handball albertivillarien cultive l'audace et le dépassement de soi.",
+      "anneePrecise": "Fin années 1980 • Un Nom qui Résonne",
+      "legende": "Sans gros moyens financiers mais riche de sa passion collective, le CMA bâtit patiemment sa réputation de club formateur respecté bien au-delà de la Seine-Saint-Denis.",
       "cadrage": "center 25%"
     }
   ]

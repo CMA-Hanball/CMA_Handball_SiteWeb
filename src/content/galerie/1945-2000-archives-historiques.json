@@ -1,60 +1,60 @@
 {
   "titreAlbum": "Archives Historiques du CMA Handball (1945 – Années 2000)",
   "categorie": "Archives Historiques",
-  "dateEvenement": "1945-09-01",
+  "dateEvenement": "1948-09-01",
   "creditPhotographe": "Archives du Club Municipal d'Aubervilliers",
   "photos": [
     {
       "image": "/images/archives/1945-pionniers-cma.jpg",
-      "legende": "1945–1949 : Les pionniers du Club Municipal d'Aubervilliers en maillots « CMA »."
+      "legende": "1945–1948 : De l'élan d'après-guerre à l'unification des clubs d'Aubervilliers au sein du CMA."
     },
     {
       "image": "/images/archives/1950s-terrain-exterieur.jpg",
-      "legende": "Années 1950 : Équipe du CMA devant les buts extérieurs rayés."
+      "legende": "Années 1950 : Les championnats inter-écoles autour du stade Léo Lagrange forgent l'esprit collectif."
     },
     {
       "image": "/images/archives/1960s-equipe-gymnase.jpg",
-      "legende": "Années 1960 : Les premiers collectifs en gymnase à Aubervilliers."
+      "legende": "1969 : La passerelle entre les collèges, l'ASU et le CMA lance une véritable pépinière de jeunes."
     },
     {
       "image": "/images/archives/1970s-pionnieres-feminines.jpg",
-      "legende": "Années 1970 : Les pionnières du handball féminin au CMA Aubervilliers."
+      "legende": "Années 1970 : Naissance d'une école de formation où l'on grandit ensemble des jeunes aux séniors."
     },
     {
       "image": "/images/archives/1970s-collectif-cma-blason.jpg",
-      "legende": "Fin années 1970 : Collectif masculin sous le blason C.M.A. Aubervilliers."
+      "legende": "Fin années 1970 : Les générations formées au CMA bousculent la hiérarchie du 93."
     },
     {
       "image": "/images/archives/1980s-esprit-equipe-survetement.jpg",
-      "legende": "Début années 1980 : Convivialité et esprit de groupe autour du ballon en cuir."
+      "legende": "Début années 1980 : Le club famille — camaraderie, rires et fidélité au maillot sur des décennies."
     },
     {
       "image": "/images/archives/1980s-equipe-feminine-but.jpg",
-      "legende": "Années 1980 : Équipe féminine du CMA posant devant le but."
+      "legende": "Années 1980 : L'essor du handball féminin — caractère, solidarité et mental de combattantes."
     },
     {
       "image": "/images/archives/1980s-collectif-feminin-maillots.jpg",
-      "legende": "Mi-années 1980 : Collectif féminin en maillots graphiques."
+      "legende": "Mi-années 1980 : La colonne vertébrale associative, portée par des bénévoles infatigables."
     },
     {
       "image": "/images/archives/1980s-action-tir-suspension-9.jpg",
-      "legende": "Années 1980 : Action de tir en suspension numéro 9."
+      "legende": "Années 1980 : Un jeu engagé, physique et spectaculaire qui forge un moral de vainqueur."
     },
     {
       "image": "/images/archives/1980s-action-tireuse-2.jpg",
-      "legende": "Années 1980 : Armé du tir numéro 2 en compétition."
+      "legende": "Années 1980 : Former sur le terrain et éduquer en dehors — la fierté d'un club formateur."
     },
     {
       "image": "/images/archives/1980s-action-attaque-salle.jpg",
-      "legende": "Fin années 1980 : Engagement offensif aérien en gymnase."
+      "legende": "Fin années 1980 : Sans gros moyens mais riche de sa passion, Aubervilliers se fait un nom."
     },
     {
       "image": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
-      "legende": "Années 1990–2000 : Entraîneur « Aubervilliers » face au parquet — l'arrivée de la couleur."
+      "legende": "Années 1990–2000 : « Quand on rentre à Guy Môquet, ça respire le hand ! »"
     },
     {
       "image": "/images/archives/1990s-equipe-feminine-couleur.jpg",
-      "legende": "Années 2000 : Équipe féminine du CMA Handball sur le parquet."
+      "legende": "Années 2000 : Trois montées en trois saisons (Prénationale, N2, N1) — quatre accessions en cinq ans !"
     }
   ]
 }

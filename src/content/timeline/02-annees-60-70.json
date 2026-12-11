@@ -1,27 +1,27 @@
 {
   "ordreAffichage": 2,
   "annee": "Années 1960 – 1970",
-  "titre": "L'Enracinement en Salle & Les Pionnières",
+  "titre": "La Filière des Écoles & L'Esprit de Bande",
   "photoArchive": "/images/archives/1960s-equipe-gymnase.jpg",
-  "legendePhoto": "Les premiers collectifs en gymnase et la naissance des équipes féminines du CMA",
-  "legendeHistorique": "Le passage au handball à sept en gymnase marque un tournant décisif. À Aubervilliers, le club structure ses équipes masculines et ouvre la voie aux premières pionnières du handball féminin en Seine-Saint-Denis.",
+  "legendePhoto": "Un t-shirt, un ballon et l'envie de jouer ensemble : des cours d'EPS jusqu'aux gymnases, toute une génération rejoint le CMA.",
+  "legendeHistorique": "À la fin des années 1960, un tournant décisif s'opère : la passerelle entre les collèges, les lycées et le CMA transforme le club en véritable pépinière. Chaque jeudi, des bandes de trente à quarante jeunes découvrent le ballon et tombent amoureux du handball.",
   "photos": [
     {
       "image": "/images/archives/1960s-equipe-gymnase.jpg",
-      "anneePrecise": "Années 1960",
-      "legende": "L'entrée en salle : les collectifs du CMA posent devant les filets du gymnase, soudés par l'exigence et la camaraderie.",
+      "anneePrecise": "1969 • L'Élan Scolaire",
+      "legende": "Un t-shirt, un ballon et l'envie de jouer ensemble : des cours d'EPS jusqu'aux gymnases de la ville, toute une génération rejoint les rangs du CMA.",
       "cadrage": "center 22%"
     },
     {
       "image": "/images/archives/1970s-pionnieres-feminines.jpg",
-      "anneePrecise": "Années 1970",
-      "legende": "Les pionnières du handball féminin au CMA Aubervilliers : déjà l'ADN collectif qui mènera le club vers le haut niveau national.",
+      "anneePrecise": "Années 1970 • Naissance d'une École",
+      "legende": "Inspiré par les grands modèles formateurs du handball francilien, le club bâtit bien plus que des équipes : un état d'esprit où l'on grandit ensemble des catégories jeunes jusqu'aux séniors, soudés par la camaraderie et l'exigence.",
       "cadrage": "center 25%"
     },
     {
       "image": "/images/archives/1970s-collectif-cma-blason.jpg",
-      "anneePrecise": "Fin des années 1970",
-      "legende": "Sous le blason historique « C.M.A. Aubervilliers », la formation locale alimente toutes les catégories du club.",
+      "anneePrecise": "Fin années 1970 • La Génération qui Change Tout",
+      "legende": "Les collectifs formés à Aubervilliers bousculent la hiérarchie en Seine-Saint-Denis. Des cadets aux juniors, le CMA rivalise avec les places fortes du 93, remporte les grands derbys locaux et s'impose comme un nom qui compte.",
       "cadrage": "center 25%"
     }
   ]

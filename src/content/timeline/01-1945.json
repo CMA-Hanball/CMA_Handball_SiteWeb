@@ -1,21 +1,21 @@
 {
   "ordreAffichage": 1,
   "annee": "1945 – Années 1950",
-  "titre": "Les Origines & La Fondation Municipale",
+  "titre": "L'Union Sportive d'Aubervilliers",
   "photoArchive": "/images/archives/1945-pionniers-cma.jpg",
-  "legendePhoto": "Les pionniers du Club Municipal d'Aubervilliers en maillots « CMA » (fin des années 1940)",
-  "legendeHistorique": "Au lendemain de la Libération, la Ville d'Aubervilliers fonde le Club Municipal d'Aubervilliers pour ouvrir le sport à toute la jeunesse ouvrière. Le handball s'installe sur les cours d'école et terrains extérieurs de la Plaine.",
+  "legendePhoto": "De quelques centaines d'adhérents réunis par une même énergie populaire naît un club municipal ouvert à toute la ville.",
+  "legendeHistorique": "Au lendemain de la Libération, toute la jeunesse d'Aubervilliers se précipite vers le sport. En 1948, les clubs locaux décident d'unir leurs forces pour mutualiser leurs installations et leurs ambitions : le Club Municipal d'Aubervilliers est né.",
   "photos": [
     {
       "image": "/images/archives/1945-pionniers-cma.jpg",
-      "anneePrecise": "1945 – 1949",
-      "legende": "Les pionniers du CMA : maillots brodés « CMA », terrains en plein air et naissance d'une tradition populaire à Aubervilliers.",
+      "anneePrecise": "1945 – 1948 • La Naissance",
+      "legende": "De quelques centaines d'adhérents réunis par une même énergie populaire naît un club municipal ouvert à toute la ville.",
       "cadrage": "center 18%"
     },
     {
       "image": "/images/archives/1950s-terrain-exterieur.jpg",
-      "anneePrecise": "Années 1950",
-      "legende": "Devant les buts extérieurs rayés noir et blanc, une nouvelle génération forge l'esprit collectif du handball albertivillarien.",
+      "anneePrecise": "Années 1950 • Les Racines",
+      "legende": "Autour du stade Léo Lagrange et de sa piste de 250 mètres, les championnats inter-écoles rassemblent toute la jeunesse albertivillarienne. Sur les terrains extérieurs, le club pose ses fondations : solidarité, accès au sport pour tous et goût de l'effort collectif.",
       "cadrage": "center 22%"
     }
   ]
