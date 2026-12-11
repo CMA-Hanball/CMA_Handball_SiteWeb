@@ -1,165 +1,318 @@
 ---
 // src/components/HeritageTimeline.astro
-// 1945-to-Present Scroll-Driven Heritage Timeline backed by src/content/timeline/*.json
+// Full-viewport, movement-oriented chronological scrollytelling journey (1945 -> Aujourd'hui).
+// Supports multiple photos per era from src/content/timeline/*.json with smooth
+// crossfade + Ken Burns scale transitions and floating narrative overlays.
 import { getCollection } from 'astro:content';
-import BrandSlot from './BrandSlot.astro';
 import { withBase } from '../utils/paths';
 
 const eras = (await getCollection('timeline')).sort(
   (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
 );
+
+interface StorySlide {
+  slideIndex: number;
+  eraIndex: number;
+  eraYear: string;
+  eraTitle: string;
+  eraStory: string;
+  photoSrc: string;
+  photoYearLabel: string;
+  photoCaption: string;
+  isFirstOfEra: boolean;
+  photoNumInEra: number;
+  totalPhotosInEra: number;
+  isHistorical: boolean;
+}
+
+const slides: StorySlide[] = [];
+eras.forEach((era, eraIndex) => {
+  const eraPhotos =
+    era.data.photos && era.data.photos.length > 0
+      ? era.data.photos
+      : [
+          {
+            image: era.data.photoArchive || '',
+            anneePrecise: era.data.annee,
+            legende: era.data.legendePhoto || era.data.legendeHistorique,
+          },
+        ];
+
+  eraPhotos.forEach((photo, pIdx) => {
+    const cleanImg = (photo.image || '').trim();
+    slides.push({
+      slideIndex: slides.length,
+      eraIndex,
+      eraYear: era.data.annee,
+      eraTitle: era.data.titre,
+      eraStory: era.data.legendeHistorique,
+      photoSrc: cleanImg && !cleanImg.startsWith('[') ? withBase(cleanImg) : '',
+      photoYearLabel: photo.anneePrecise || era.data.annee,
+      photoCaption: photo.legende || era.data.legendeHistorique,
+      isFirstOfEra: pIdx === 0,
+      photoNumInEra: pIdx + 1,
+      totalPhotosInEra: eraPhotos.length,
+      isHistorical: eraIndex < eras.length - 1,
+    });
+  });
+});
 ---
 
 <section
   id="histoire-1945"
-  class="py-16 lg:py-24 bg-court-surface border-b border-hairline relative overflow-hidden"
+  class="relative bg-[#0D1438] text-white border-b border-white/10"
+  aria-label="Frise historique interactive du CMA Handball de 1945 à aujourd'hui"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Heading -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+  <!-- Intro Header Bar -->
+  <div class="relative z-20 bg-[#141D54] border-b border-white/10 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
-          Patrimoine Municipal • 1945 → Aujourd'hui
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-rose-400 block">
+          Voyage Chronologique • 1945 → Aujourd'hui
         </span>
-        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-auber-blue mt-1 leading-none">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-1 leading-none">
           Huit Décennies de Handball à Aubervilliers
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-          Né au lendemain de la Libération, le CMA Handball relie mémoire ouvrière, formation de la
-          jeunesse du 93 et ambition nationale en N1F.
+        <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Faites défiler pour traverser les époques du club en plein écran — des origines
+          municipales de 1945 jusqu'à l'énergie de la Nationale 1 Féminine aujourd'hui.
         </p>
       </div>
-      <a
-        href={withBase('/club')}
-        class="inline-flex items-center gap-1.5 font-display uppercase tracking-wider font-bold text-sm text-auber-blue hover:text-auber-red transition-colors shrink-0"
-      >
-        Découvrir toute l'histoire du club →
-      </a>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center gap-2 font-mono text-xs text-slate-300 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-auber-red animate-pulse"></span>
+          <span>Défilez pour explorer ↓</span>
+        </span>
+      </div>
     </div>
+  </div>
 
-    <!-- Scroll-Driven Vertical Timeline Rail -->
-    <div id="heritage-timeline-track" class="relative">
-      <!-- Track Background Rail -->
-      <div
-        class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-hairline rounded-full"
-        aria-hidden="true"
-      >
+  <!-- Full-Viewport Sticky Scrollytelling Container -->
+  <div id="heritage-scrolly" class="relative">
+    <!-- Sticky Full-Screen Photo Stage -->
+    <div class="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0D1438]">
+      {slides.map((slide, idx) => (
         <div
-          id="heritage-rail-progress"
-          class="w-full bg-gradient-to-b from-auber-blue via-auber-red to-auber-blue rounded-full transition-all duration-150"
-          style="height: 20%;"
-        ></div>
+          class={`heritage-bg-slide absolute inset-0 w-full h-full ${idx === 0 ? 'is-active' : ''}`}
+          data-bg-slide={idx}
+          aria-hidden={idx === 0 ? 'false' : 'true'}
+        >
+          {slide.photoSrc ? (
+            <img
+              src={slide.photoSrc}
+              alt={`${slide.eraYear} — ${slide.eraTitle}`}
+              class={`w-full h-full object-cover object-center ${
+                slide.isHistorical ? 'contrast-[1.06] saturate-[0.82]' : 'contrast-[1.04]'
+              }`}
+              loading={idx <= 1 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          ) : (
+            <div class="w-full h-full bg-gradient-to-br from-[#141D54] via-[#1D2B64] to-[#0B112B] flex items-center justify-center p-8">
+              <div class="max-w-lg w-full border-2 border-dashed border-white/25 rounded-2xl p-10 text-center bg-white/[0.03] backdrop-blur-sm">
+                <span class="font-display font-extrabold text-6xl sm:text-7xl text-white/15 block">
+                  {slide.eraYear}
+                </span>
+                <p class="mt-3 font-mono text-xs uppercase tracking-widest text-rose-300 font-bold">
+                  [Upload Here — Photo Archive {slide.eraYear}]
+                </p>
+                <p class="mt-1.5 text-xs text-slate-300">
+                  Ajoutez une ou plusieurs photos pour cette époque dans Pages CMS &gt; Frise Historique
+                </p>
+              </div>
+            </div>
+          )}
+
+          <!-- Atmospheric Cinematic Vignette & Contrast Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090E29]/90 via-[#0D1438]/35 to-[#090E29]/60"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#090E29]/75 via-transparent to-[#090E29]/30"></div>
+        </div>
+      ))}
+
+      <!-- Floating Top-Left Chronological HUD -->
+      <div class="absolute top-24 left-4 sm:left-8 z-20 flex flex-wrap items-center gap-2.5 pointer-events-none">
+        <span
+          id="heritage-hud-year"
+          class="bg-auber-red text-white font-display font-extrabold text-xl sm:text-2xl uppercase tracking-wider px-3.5 py-1 rounded shadow-lg tabular-nums"
+        >
+          {slides[0]?.eraYear || '1945'}
+        </span>
+        <span
+          id="heritage-hud-counter"
+          class="bg-[#0D1438]/80 backdrop-blur-md border border-white/20 text-slate-200 font-mono text-xs font-semibold px-3 py-1.5 rounded tabular-nums"
+        >
+          01 / {String(slides.length).padStart(2, '0')}
+        </span>
       </div>
 
-      <ol class="space-y-10 md:space-y-12 relative">
-        {eras.map((era, index) => {
-          const isEven = index % 2 === 0;
+      <!-- Right-Side Interactive Era Jump Rail (Desktop) -->
+      <nav
+        aria-label="Navigation rapide par époque"
+        class="hidden md:flex flex-col gap-2.5 absolute right-6 top-1/2 -translate-y-1/2 z-30"
+      >
+        {eras.map((era, eIdx) => {
+          const targetSlide = slides.find((s) => s.eraIndex === eIdx)?.slideIndex ?? 0;
           return (
-            <li
-              class="timeline-card relative grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
-              data-era-index={index}
+            <button
+              type="button"
+              data-jump-slide={targetSlide}
+              data-era-dot={eIdx}
+              class={`heritage-era-dot group flex items-center justify-end gap-2.5 text-right focus:outline-none ${
+                eIdx === 0 ? 'is-active' : ''
+              }`}
+              title={`${era.data.annee} — ${era.data.titre}`}
             >
-              <!-- Center Milestone Marker (Desktop) -->
-              <div
-                class="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 w-11 h-11 rounded-full bg-white border-4 border-auber-blue items-center justify-center font-mono text-xs font-bold text-auber-blue shadow-sm"
-                aria-hidden="true"
-              >
-                0{index + 1}
-              </div>
-
-              <!-- Era Media Frame -->
-              <div
-                class={`md:col-span-5 ${
-                  isEven ? 'md:col-start-1 md:pr-6' : 'md:col-start-8 md:pl-6 md:order-2'
-                }`}
-              >
-                <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial aspect-[16/10] relative group">
-                  <BrandSlot
-                    src={era.data.photoArchive}
-                    alt={era.data.legendePhoto || `${era.data.annee} — ${era.data.titre}`}
-                    className={`w-full h-full object-cover transition-all duration-500 ${
-                      index < eras.length - 1 ? 'grayscale group-hover:grayscale-0' : ''
-                    }`}
-                    fallbackText={`[Upload Here — Photo Archive ${era.data.annee}]`}
-                    fallbackSubtext="Dimensions recommandées : 1200 × 800 px (via Pages CMS)"
-                  />
-                  <span class="absolute top-3 left-3 bg-auber-blue/95 text-white font-mono text-xs font-bold px-2.5 py-1 rounded shadow">
-                    {era.data.annee}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Era Narrative Card -->
-              <div
-                class={`md:col-span-5 ${
-                  isEven ? 'md:col-start-8 md:pl-6' : 'md:col-start-1 md:pr-6 md:order-1'
-                }`}
-              >
-                <div class="bg-white border border-hairline rounded-lg p-6 shadow-editorial hover:shadow-card-hover transition-shadow">
-                  <div class="flex items-center gap-2 mb-2">
-                    <span class="font-mono text-xs font-bold text-auber-red uppercase tracking-wider">
-                      Époque 0{index + 1} • {era.data.annee}
-                    </span>
-                  </div>
-                  <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue leading-tight">
-                    {era.data.titre}
-                  </h3>
-                  <p class="mt-3 text-sm text-ink-muted leading-relaxed">
-                    {era.data.legendeHistorique}
-                  </p>
-                </div>
-              </div>
-            </li>
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#0D1438]/80 backdrop-blur text-slate-200 opacity-75 group-hover:opacity-100 transition-opacity">
+                {era.data.annee}
+              </span>
+              <span class="dot-pill block w-2.5 h-2.5 rounded-full bg-white/40 ring-2 ring-transparent transition-all duration-300 group-hover:bg-white"></span>
+            </button>
           );
         })}
-      </ol>
+      </nav>
+
+      <!-- Bottom Full-Width Scroll Progress Bar -->
+      <div class="absolute bottom-0 inset-x-0 h-1 bg-white/15 z-20" aria-hidden="true">
+        <div
+          id="heritage-bottom-progress"
+          class="h-full bg-gradient-to-r from-auber-red via-rose-400 to-white transition-all duration-300"
+          style={`width: ${(100 / Math.max(slides.length, 1)).toFixed(1)}%;`}
+        ></div>
+      </div>
+    </div>
+
+    <!-- Scrolling Foreground Story Cards Gliding Over the Full-Screen Photos -->
+    <div class="relative z-10 -mt-[100svh] pointer-events-none">
+      {slides.map((slide, idx) => (
+        <div
+          class="heritage-step min-h-[92svh] flex items-end md:items-center px-4 sm:px-8 lg:px-16 pb-16 pt-28 md:py-24"
+          data-story-step={idx}
+          data-era-idx={slide.eraIndex}
+          data-year={slide.photoYearLabel}
+        >
+          <div class="max-w-7xl mx-auto w-full">
+            <article
+              class={`heritage-step-card pointer-events-auto max-w-xl bg-[#0D1438]/78 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl ${
+                idx === 0 ? 'is-active' : ''
+              } ${idx % 2 === 1 ? 'md:ml-auto md:mr-28' : ''}`}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-rose-400">
+                  Époque 0{slide.eraIndex + 1} • {slide.photoYearLabel}
+                </span>
+                {slide.totalPhotosInEra > 1 && (
+                  <span class="font-mono text-[11px] text-slate-300 bg-white/10 px-2 py-0.5 rounded">
+                    Photo {slide.photoNumInEra} / {slide.totalPhotosInEra}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="font-display font-extrabold text-3xl sm:text-4xl uppercase text-white leading-none tracking-tight">
+                {slide.eraTitle}
+              </h3>
+
+              <p class="mt-3.5 text-sm sm:text-base text-slate-100 leading-relaxed">
+                {slide.isFirstOfEra ? slide.eraStory : slide.photoCaption}
+              </p>
+
+              {slide.isFirstOfEra && slide.photoCaption && slide.photoCaption !== slide.eraStory && (
+                <p class="mt-3 pt-3 border-t border-white/15 font-mono text-xs text-slate-300">
+                  {slide.photoCaption}
+                </p>
+              )}
+
+              {idx === slides.length - 1 && (
+                <div class="mt-5 pt-4 border-t border-white/15">
+                  <a
+                    href={withBase('/club')}
+                    class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-xs px-4 py-2.5 rounded transition-colors"
+                  >
+                    Découvrir le projet associatif &amp; le bureau →
+                  </a>
+                </div>
+              )}
+            </article>
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>
 
-<script>
-  const cards = document.querySelectorAll<HTMLElement>('.timeline-card');
-  const track = document.getElementById('heritage-timeline-track');
-  const progressBar = document.getElementById('heritage-rail-progress');
+<style>
+  .heritage-era-dot.is-active .dot-pill {
+    background-color: #e11d48;
+    transform: scale(1.45);
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.35);
+  }
+</style>
 
-  if ('IntersectionObserver' in window && cards.length > 0) {
+<script>
+  const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-story-step]'));
+  const bgSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-bg-slide]'));
+  const eraDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-dot]'));
+  const hudYear = document.getElementById('heritage-hud-year');
+  const hudCounter = document.getElementById('heritage-hud-counter');
+  const bottomBar = document.getElementById('heritage-bottom-progress');
+
+  let activeIndex = 0;
+
+  function activateSlide(nextIdx: number) {
+    if (nextIdx === activeIndex && bgSlides[nextIdx]?.classList.contains('is-active')) return;
+    const prevIdx = activeIndex;
+    activeIndex = nextIdx;
+
+    bgSlides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === nextIdx);
+      slide.classList.toggle('is-exiting', i === prevIdx && i !== nextIdx);
+      slide.setAttribute('aria-hidden', i === nextIdx ? 'false' : 'true');
+    });
+
+    steps.forEach((step, i) => {
+      const card = step.querySelector('.heritage-step-card');
+      card?.classList.toggle('is-active', i === nextIdx);
+    });
+
+    const activeStep = steps[nextIdx];
+    const eraIdx = Number(activeStep?.getAttribute('data-era-idx') || 0);
+    const yearLabel = activeStep?.getAttribute('data-year') || '';
+
+    if (hudYear && yearLabel) hudYear.textContent = yearLabel;
+    if (hudCounter) {
+      hudCounter.textContent = `${String(nextIdx + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
+    }
+    if (bottomBar && steps.length > 0) {
+      bottomBar.style.width = `${(((nextIdx + 1) / steps.length) * 100).toFixed(1)}%`;
+    }
+
+    eraDots.forEach((dot) => {
+      dot.classList.toggle('is-active', Number(dot.getAttribute('data-era-dot')) === eraIdx);
+    });
+  }
+
+  if ('IntersectionObserver' in window && steps.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-active');
+            const idx = Number(entry.target.getAttribute('data-story-step'));
+            if (!Number.isNaN(idx)) activateSlide(idx);
           }
         });
       },
-      { threshold: 0.2 }
+      {
+        rootMargin: '-35% 0px -35% 0px',
+        threshold: 0.05,
+      }
     );
-    cards.forEach((card) => observer.observe(card));
-  } else {
-    cards.forEach((card) => card.classList.add('is-active'));
+    steps.forEach((step) => observer.observe(step));
   }
 
-  if (track && progressBar) {
-    let ticking = false;
-    const updateRail = () => {
-      const rect = track.getBoundingClientRect();
-      const viewportH = window.innerHeight || 800;
-      const total = rect.height;
-      const scrolled = Math.min(Math.max(viewportH * 0.55 - rect.top, 0), total);
-      const pct = total > 0 ? Math.max(12, Math.min(100, (scrolled / total) * 100)) : 20;
-      progressBar.style.height = `${pct.toFixed(1)}%`;
-      ticking = false;
-    };
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateRail);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-    updateRail();
-  }
+  eraDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const targetIdx = Number(dot.getAttribute('data-jump-slide'));
+      const targetEl = steps[targetIdx];
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 </script>

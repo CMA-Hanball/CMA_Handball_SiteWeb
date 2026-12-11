@@ -5,7 +5,6 @@ pole: "loisir"
 entraineurPrincipal: "Animateur Certifié Handfit FFHB"
 photoOfficielleEquipe: ""
 ordreAffichage: 5
-tarifCotisation: "140 € / saison"
 creneauxEntrainement:
   - jour: "Lundi"
     horaires: "18h30 – 19h45"

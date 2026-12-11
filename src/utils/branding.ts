@@ -3,6 +3,7 @@ import rawBrandConfig from '../content/config_identite/general.json';
 
 export const TEMP_CREST_FALLBACK = '/images/brand/crest-1945-temp.jpg';
 export const DEFAULT_HERO_FALLBACK = '/images/brand/hero-matchday-default.jpg';
+export const DEFAULT_INSCRIPTION_EMAIL = '5893008@idf.ffhandball.net';
 
 export interface BrandConfig {
   clubName: string;
@@ -15,10 +16,9 @@ export interface BrandConfig {
   afficheHeroDefaut: string;
   kitPresseArchiveZip: string;
   dossierSponsoringPdf: string;
+  emailInscriptions: string;
   helloAssoBilletterieUrl: string;
   helloAssoBilletterieWidgetUrl: string;
-  helloAssoAdhesionUrl: string;
-  helloAssoAdhesionWidgetUrl: string;
   brevoFormActionUrl: string;
   codeCouleurPrimaire: string;
   codeCouleurAccent: string;
@@ -44,30 +44,40 @@ export function getBrandConfig(): BrandConfig {
     afficheHeroDefaut: cleanPath(cfg.afficheHeroDefaut) || DEFAULT_HERO_FALLBACK,
     kitPresseArchiveZip: cleanPath(cfg.kitPresseArchiveZip),
     dossierSponsoringPdf: cleanPath(cfg.dossierSponsoringPdf),
+    emailInscriptions: cleanPath(cfg.emailInscriptions) || DEFAULT_INSCRIPTION_EMAIL,
     helloAssoBilletterieUrl:
       cleanPath(cfg.helloAssoBilletterieUrl) ||
       'https://www.helloasso.com/associations/cma-handball/evenements',
     helloAssoBilletterieWidgetUrl:
       cleanPath(cfg.helloAssoBilletterieWidgetUrl) ||
       'https://www.helloasso.com/associations/cma-handball/evenements/championnat-nationale-1-feminine/widget',
-    helloAssoAdhesionUrl:
-      cleanPath(cfg.helloAssoAdhesionUrl) ||
-      'https://www.helloasso.com/associations/cma-handball/adhesions/saison-2026-2027',
-    helloAssoAdhesionWidgetUrl:
-      cleanPath(cfg.helloAssoAdhesionWidgetUrl) ||
-      'https://www.helloasso.com/associations/cma-handball/adhesions/saison-2026-2027/widget',
     brevoFormActionUrl: cleanPath(cfg.brevoFormActionUrl),
     codeCouleurPrimaire: cleanPath(cfg.codeCouleurPrimaire) || '#1D2B64',
     codeCouleurAccent: cleanPath(cfg.codeCouleurAccent) || '#E11D48',
   };
 }
 
-/**
- * Resolves the active crest/logo path with strict fallback protection:
- * 1. If a volunteer uploaded a custom white variant (for dark surfaces) -> use it.
- * 2. Else if a volunteer uploaded a new primary logo -> use it.
- * 3. Else -> always render the uploaded current crest (/images/brand/crest-1945-temp.jpg).
- */
+export function buildInscriptionMailto(categorie?: string): string {
+  const email = getBrandConfig().emailInscriptions;
+  const subject = categorie
+    ? `Demande d'inscription CMA Handball — ${categorie}`
+    : `Demande d'inscription — CMA Handball (Saison 2026–2027)`;
+  const body = [
+    'Bonjour,',
+    '',
+    categorie
+      ? `Je souhaite obtenir les informations et démarches d'inscription pour la section : ${categorie}.`
+      : "Je souhaite obtenir les informations et démarches pour m'inscrire (ou inscrire mon enfant) au CMA Handball.",
+    '',
+    'Nom et Prénom :',
+    'Année de naissance :',
+    'Téléphone :',
+    '',
+    'Merci et à bientôt au Gymnase Guy Môquet !',
+  ].join('\n');
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function resolveClubLogo(variant: 'primary' | 'on-dark' = 'primary'): {
   src: string;
   isCustomRebrand: boolean;

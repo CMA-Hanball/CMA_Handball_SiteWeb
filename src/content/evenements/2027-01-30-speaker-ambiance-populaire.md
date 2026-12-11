@@ -1,11 +1,11 @@
 ---
-titreEvenement: "Ambiance Populaire, Speaker & Buvette Associative"
+titreEvenement: "Ambiance Populaire, Jeunes & Buvette Associative"
 dateEvenement: "2027-01-30"
-horaire: "Dès 19h30 — Tous les soirs de match N1F"
+horaire: "Tous les soirs de match N1F à Guy Môquet"
 lieu: "Gymnase Guy Môquet, Aubervilliers"
-partenaireCulturel: "Speaker & Ambiance Populaire"
+partenaireCulturel: "Animation & Ambiance Populaire"
 photoIllustration: ""
-resume: "Animations micro, jeux concours pour l'École de Hand à la mi-temps et espace convivialité tenu par les bénévoles du club."
+resume: "Animations micro, présentation de l'École de Hand sur le parquet à la mi-temps et espace convivialité tenu par les bénévoles du club."
 ---
 
-Chaque rencontre à domicile est animée par notre speaker local et nos bénévoles pour faire de Guy Môquet un moment familial accessible à tous les quartiers d'Aubervilliers.
+Chaque rencontre à domicile est animée par nos bénévoles pour faire du Gymnase Guy Môquet un rendez-vous familial ouvert à tous les quartiers d'Aubervilliers.

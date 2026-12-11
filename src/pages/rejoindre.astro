@@ -1,8 +1,7 @@
 ---
 // src/pages/rejoindre.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HelloAssoWidget from '../components/HelloAssoWidget.astro';
-import { getBrandConfig } from '../utils/branding';
+import { buildInscriptionMailto, getBrandConfig } from '../utils/branding';
 
 const brand = getBrandConfig();
 
@@ -14,33 +13,33 @@ const steps = [
   },
   {
     num: '02',
+    title: 'Contactez le Secrétariat',
+    desc: `Envoyez un e-mail à ${brand.emailInscriptions} en précisant le nom, l’année de naissance et la catégorie souhaitée.`,
+  },
+  {
+    num: '03',
     title: 'Dossier Administratif FFHB',
     desc: 'Préparez une pièce d’identité, une photo d’identité, l’autorisation parentale (mineurs) et le questionnaire santé ou certificat médical FFHandball.',
   },
   {
-    num: '03',
-    title: 'Cotisation sur HelloAsso',
-    desc: 'Réglez votre licence en ligne en 1 ou 3 fois sans frais. Les codes Pass’Sport et aides municipales sont acceptés.',
-  },
-  {
     num: '04',
     title: 'Validation & Licence Officielle',
-    desc: 'Le secrétariat valide votre licence auprès de la FFHandball et vous recevez votre convocation officielle par e-mail.',
+    desc: 'Le club valide votre dossier auprès de la FFHandball et vous confirme votre inscription par retour d’e-mail.',
   },
 ];
 
 const categories = [
-  { name: 'École de Hand (BabyHand / U9 / U11)', years: '6 à 10 ans', fee: '130 €', schedule: 'Mercredi 14h–16h30 & Samedi 10h–12h' },
-  { name: 'Filière Jeunes (U13 / U15 / U18)', years: '11 à 17 ans', fee: '165 €', schedule: 'Mardi & Jeudi 17h30–19h45' },
-  { name: 'Séniors Compétition (Régional / Dép.)', years: '18 ans et +', fee: '210 €', schedule: 'Mardi & Vendredi 20h00–22h00' },
-  { name: 'Nationale 1 Féminine (N1F)', years: 'Collectif Élite', fee: '230 €', schedule: 'Lun, Mer, Jeu (soirs)' },
-  { name: 'Loisir & Handfit Santé', years: 'Adultes mixte', fee: '140 €', schedule: 'Lundi 18h30 & Vendredi 18h45' },
+  { name: 'École de Hand (BabyHand / U9 / U11)', years: '6 à 10 ans', schedule: 'Mercredi 14h–16h30 & Samedi 10h–12h' },
+  { name: 'Filière Jeunes (U13 / U15 / U18)', years: '11 à 17 ans', schedule: 'Mardi & Jeudi 17h30–19h45' },
+  { name: 'Séniors Compétition (Régional / Dép.)', years: '18 ans et +', schedule: 'Mardi & Vendredi 20h00–22h00' },
+  { name: 'Nationale 1 Féminine (N1F)', years: 'Collectif Élite', schedule: 'Lun, Mer, Jeu (soirs)' },
+  { name: 'Loisir & Handfit Santé', years: 'Adultes mixte', schedule: 'Lundi 18h30 & Vendredi 18h45' },
 ];
 ---
 
 <BaseLayout
   title="Inscriptions & Licences"
-  description="Rejoignez le CMA Handball pour la saison 2026–2027 : démarches FFHandball, tarifs licences, certificat médical et inscription en ligne HelloAsso."
+  description="Rejoignez le CMA Handball pour la saison 2026–2027 : démarches FFHandball, catégories, créneaux au Gymnase Guy Môquet et inscription par e-mail."
 >
   <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,9 +50,18 @@ const categories = [
         Rejoindre le CMA Handball
       </h1>
       <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
-        Filles et garçons dès 6 ans, compétiteurs confirmés ou pratiquants Handfit santé : trouvez
-        votre catégorie et finalisez votre licence en ligne sur HelloAsso.
+        Filles et garçons dès 6 ans, compétiteurs confirmés ou pratiquants Handfit santé :
+        contactez le secrétariat pour réserver votre séance d'essai et démarrer votre inscription.
       </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={buildInscriptionMailto()}
+          class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-base px-6 py-3.5 rounded shadow-lg transition-all hover:-translate-y-0.5"
+        >
+          <span>S'inscrire par e-mail ({brand.emailInscriptions})</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -62,7 +70,7 @@ const categories = [
       <!-- 4-Step Process -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {steps.map((s) => (
-          <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial">
+          <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial" data-reveal>
             <span class="font-mono text-2xl font-extrabold text-auber-red">{s.num}</span>
             <h2 class="font-display font-extrabold text-xl text-auber-blue uppercase mt-2">
               {s.title}
@@ -72,11 +80,11 @@ const categories = [
         ))}
       </div>
 
-      <!-- Categories & Pricing Table -->
-      <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
+      <!-- Categories & Schedules Table (No Prices) -->
+      <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial" data-reveal>
         <div class="px-6 py-4 bg-auber-blue text-white">
           <h2 class="font-display font-extrabold text-2xl uppercase tracking-wide">
-            Catégories, Tarifs &amp; Horaires 2026–2027
+            Catégories &amp; Créneaux 2026–2027 (Gymnase Guy Môquet)
           </h2>
         </div>
         <div class="overflow-x-auto">
@@ -86,7 +94,7 @@ const categories = [
                 <th class="py-3 px-5">Catégorie</th>
                 <th class="py-3 px-4">Âge / Profil</th>
                 <th class="py-3 px-4">Créneaux Guy Môquet</th>
-                <th class="py-3 px-5 text-right">Cotisation</th>
+                <th class="py-3 px-5 text-right">Inscription</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline">
@@ -95,7 +103,14 @@ const categories = [
                   <td class="py-3.5 px-5 font-semibold text-auber-blue">{c.name}</td>
                   <td class="py-3.5 px-4 text-xs text-ink-muted">{c.years}</td>
                   <td class="py-3.5 px-4 text-xs text-ink-dark">{c.schedule}</td>
-                  <td class="py-3.5 px-5 text-right font-mono font-bold text-auber-red tabular-nums">{c.fee}</td>
+                  <td class="py-3.5 px-5 text-right">
+                    <a
+                      href={buildInscriptionMailto(c.name)}
+                      class="inline-flex items-center gap-1 font-display uppercase tracking-wider font-bold text-xs text-auber-red hover:text-auber-blue transition-colors"
+                    >
+                      Écrire au club →
+                    </a>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -103,9 +118,42 @@ const categories = [
         </div>
       </div>
 
-      <!-- Medical Certificate & Youth Privacy Notice -->
+      <!-- Direct Email Sign-up Callout -->
+      <div class="bg-auber-navy-dark text-white rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-editorial" data-reveal>
+        <div class="max-w-2xl space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+            Secrétariat Officiel FFHandball
+          </span>
+          <h2 class="font-display font-extrabold text-3xl uppercase">
+            Démarrer Votre Inscription par E-mail
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Cliquez sur le bouton ci-contre pour ouvrir un message pré-rempli vers notre adresse
+            officielle <strong class="text-white font-mono">{brand.emailInscriptions}</strong>.
+            Notre équipe vous répondra avec la fiche de renseignements et les modalités complètes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href={buildInscriptionMailto()}
+            class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-6 py-3.5 rounded shadow transition-colors"
+          >
+            Ouvrir mon e-mail →
+          </a>
+          <button
+            type="button"
+            id="copy-inscription-email"
+            data-email={brand.emailInscriptions}
+            class="border border-white/35 hover:border-white hover:bg-white/10 text-white font-mono text-xs font-bold px-4 py-3.5 rounded transition-colors"
+          >
+            Copier l'adresse
+          </button>
+        </div>
+      </div>
+
+      <!-- Medical Certificate & Aides Notice -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white border border-hairline rounded-lg p-6">
+        <div class="bg-white border border-hairline rounded-lg p-6" data-reveal>
           <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
             Pièces Obligatoires FFHandball
           </h3>
@@ -116,29 +164,37 @@ const categories = [
             <li>Autorisation parentale &amp; droit à l'image signé pour tous les licenciés mineurs.</li>
           </ul>
         </div>
-        <div class="bg-white border border-hairline rounded-lg p-6">
+        <div class="bg-white border border-hairline rounded-lg p-6" data-reveal>
           <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
             Aides Financières &amp; Pass'Sport
           </h3>
           <p class="mt-3 text-sm text-ink-muted leading-relaxed">
-            Le CMA Handball est agréé <strong class="text-ink-dark">Pass'Sport (50 €)</strong>,
-            Labaz (Région Île-de-France), Coupons Sport ANCV et dispositifs municipaux de la Ville
-            d'Aubervilliers. Contactez le secrétariat avant paiement pour obtenir votre code de
-            réduction HelloAsso :{' '}
-            <a href="mailto:secretaire@aubervilliershandball.fr" class="text-auber-blue font-semibold underline">
-              secretaire@aubervilliershandball.fr
+            Le CMA Handball accepte le <strong class="text-ink-dark">Pass'Sport</strong>, Labaz
+            (Région Île-de-France), les Coupons Sport ANCV et les dispositifs municipaux de la Ville
+            d'Aubervilliers. Mentionnez-le directement dans votre e-mail d'inscription à{' '}
+            <a href={buildInscriptionMailto()} class="text-auber-blue font-mono font-semibold underline">
+              {brand.emailInscriptions}
             </a>.
           </p>
         </div>
       </div>
-
-      <!-- HelloAsso Membership Embed -->
-      <HelloAssoWidget
-        title="Adhésions & Licences 2026–2027 — CMA Handball"
-        widgetUrl={brand.helloAssoAdhesionWidgetUrl}
-        directUrl={brand.helloAssoAdhesionUrl}
-        height={760}
-      />
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-inscription-email');
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email');
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Adresse copiée ✓';
+      setTimeout(() => {
+        copyBtn.textContent = "Copier l'adresse";
+      }, 2500);
+    } catch {
+      // Clipboard API unavailable
+    }
+  });
+</script>

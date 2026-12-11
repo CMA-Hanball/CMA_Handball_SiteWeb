@@ -5,7 +5,6 @@ pole: "ecole"
 entraineurPrincipal: "Référent École de Hand"
 photoOfficielleEquipe: ""
 ordreAffichage: 4
-tarifCotisation: "130 € / saison"
 creneauxEntrainement:
   - jour: "Mercredi"
     horaires: "14h00 – 16h30"

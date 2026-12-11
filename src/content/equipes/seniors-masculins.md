@@ -5,7 +5,6 @@ pole: "seniors"
 entraineurPrincipal: "Direction Sportive Séniors"
 photoOfficielleEquipe: ""
 ordreAffichage: 2
-tarifCotisation: "210 € / saison"
 creneauxEntrainement:
   - jour: "Mardi"
     horaires: "20h00 – 22h00"

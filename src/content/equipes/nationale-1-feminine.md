@@ -5,7 +5,6 @@ pole: "elite"
 entraineurPrincipal: "Staff Technique N1F"
 photoOfficielleEquipe: "/images/uploads/n1f-match-action.jpg"
 ordreAffichage: 1
-tarifCotisation: "230 € / saison"
 creneauxEntrainement:
   - jour: "Lundi"
     horaires: "19h45 – 21h30"

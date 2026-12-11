@@ -1,8 +1,9 @@
 ---
 // src/components/RegistrationAndStandings.astro
-// Priority 3 — Registration Pathways (HelloAsso) + Live N1F Poule 2 Standings
+// Priority 3 — Registration Pathways (Direct Email 5893008@idf.ffhandball.net, no prices)
+// + Live FFHandball N1F Poule 2 Standings
 import StandingsTable from './StandingsTable.astro';
-import { getBrandConfig } from '../utils/branding';
+import { buildInscriptionMailto, getBrandConfig } from '../utils/branding';
 import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
@@ -12,23 +13,20 @@ const pathways = [
     badge: 'Compétition',
     title: 'Filière Compétition & Performance',
     categories: 'Nationale 1 Féminine • Séniors Féminines & Masculins',
-    price: '210 € – 230 € / saison',
     hours: 'Lun, Mar, Mer, Jeu, Ven (soirs) • Gymnase Guy Môquet',
-    cta: 'S’inscrire en Compétition',
+    cta: 'Demander une inscription',
   },
   {
     badge: 'Formation',
     title: 'École de Hand & Pôle Jeunes',
     categories: 'BabyHand • U9 • U11 • U13 • U15 • U18',
-    price: '130 € – 165 € / saison',
     hours: 'Mercredi après-midi, Mar/Jeu 17h30, Samedi matin',
-    cta: 'Inscrire un Jeune',
+    cta: 'Inscrire un jeune',
   },
   {
     badge: 'Bien-être',
     title: 'Loisir & Handfit Santé',
     categories: 'Adultes mixte • Débutants & reprise sportive',
-    price: '140 € / saison',
     hours: 'Lundi 18h30 & Vendredi 18h45 • Gymnase Guy Môquet',
     cta: 'Rejoindre le Handfit',
   },
@@ -39,7 +37,7 @@ const pathways = [
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <!-- Left: Registration Action Cards -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="lg:col-span-6 space-y-6" data-reveal>
         <div>
           <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
             Licences FFHandball 2026–2027
@@ -48,20 +46,22 @@ const pathways = [
             Rejoindre le CMA Handball
           </h2>
           <p class="mt-2 text-sm text-ink-muted leading-relaxed">
-            Inscriptions dématérialisées sans frais via HelloAsso. Pass'Sport et aides municipales
-            d'Aubervilliers acceptés.
+            Écrivez directement au secrétariat sportif (<a
+              href={buildInscriptionMailto()}
+              class="font-mono font-semibold text-auber-blue hover:text-auber-red underline"
+            >{brand.emailInscriptions}</a>) pour connaître les créneaux d'essai et les modalités de licence.
           </p>
         </div>
 
         <div class="space-y-4">
           {pathways.map((item) => (
-            <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial hover:border-auber-blue/50 transition-colors">
+            <div class="bg-white border border-hairline rounded-lg p-5 shadow-editorial hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-auber-red bg-rose-50 px-2.5 py-0.5 rounded">
                   {item.badge}
                 </span>
-                <span class="font-mono text-xs font-bold text-auber-blue tabular-nums">
-                  {item.price}
+                <span class="font-mono text-[11px] text-ink-muted">
+                  Séance d'essai gratuite
                 </span>
               </div>
               <h3 class="font-display font-extrabold text-2xl text-auber-blue mt-2 leading-tight">
@@ -75,12 +75,10 @@ const pathways = [
                   href={withBase('/rejoindre')}
                   class="text-xs font-sans font-semibold text-ink-muted hover:text-auber-blue underline"
                 >
-                  Pièces &amp; certificat médical
+                  Démarches &amp; pièces FFHB
                 </a>
                 <a
-                  href={brand.helloAssoAdhesionUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={buildInscriptionMailto(item.title)}
                   class="inline-flex items-center gap-1.5 bg-auber-blue hover:bg-auber-navy-dark text-white font-display uppercase tracking-wider font-bold text-xs px-4 py-2 rounded transition-colors"
                 >
                   {item.cta} →
@@ -92,7 +90,7 @@ const pathways = [
       </div>
 
       <!-- Right: Official Live Standings -->
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-6" data-reveal>
         <StandingsTable compact={true} />
       </div>
     </div>

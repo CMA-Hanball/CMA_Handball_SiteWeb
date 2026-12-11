@@ -5,7 +5,6 @@ pole: "jeunes"
 entraineurPrincipal: "Collectif Éducateurs Diplômés FFHB"
 photoOfficielleEquipe: ""
 ordreAffichage: 3
-tarifCotisation: "165 € / saison"
 creneauxEntrainement:
   - jour: "Mardi"
     horaires: "17h30 – 19h45"

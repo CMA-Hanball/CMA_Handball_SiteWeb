@@ -56,7 +56,6 @@ const equipes = defineCollection({
     entraineurPrincipal: z.string(),
     photoOfficielleEquipe: optionalString,
     ordreAffichage: z.number().default(10),
-    tarifCotisation: optionalString,
     creneauxEntrainement: z
       .array(
         z.object({
@@ -94,15 +93,7 @@ const evenements = defineCollection({
     dateEvenement: coerceDate,
     horaire: optionalString,
     lieu: z.string().default('Gymnase Guy Môquet, Aubervilliers'),
-    partenaireCulturel: z
-      .enum([
-        'Fanfare CRR 93',
-        "Troupe Indans'cité",
-        'Speaker & Ambiance Populaire',
-        'Tournoi & Vie du Club',
-        'Autre',
-      ])
-      .default('Fanfare CRR 93'),
+    partenaireCulturel: z.string().default('Soir de Match N1F'),
     photoIllustration: optionalString,
     resume: z.string(),
   }),
@@ -114,9 +105,18 @@ const timeline = defineCollection({
     ordreAffichage: z.number(),
     annee: z.string(),
     titre: z.string(),
+    legendeHistorique: z.string(),
     photoArchive: optionalString,
     legendePhoto: optionalString,
-    legendeHistorique: z.string(),
+    photos: z
+      .array(
+        z.object({
+          image: z.string(),
+          anneePrecise: optionalString,
+          legende: optionalString,
+        })
+      )
+      .default([]),
   }),
 });
 

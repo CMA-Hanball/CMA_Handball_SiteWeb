@@ -65,11 +65,15 @@ Le site affiche actuellement le blason temporaire officiel (`crest-1945-temp.jpg
   2. Sélectionnez le match concerné (ou créez-en un nouveau).
   3. Collez le lien de votre billetterie dans **« Lien Billetterie HelloAsso »**.
   4. Cochez **« Mettre en Avant sur la Bannière Accueil »** pour l'afficher en haut de la page d'accueil avec le compte à rebours.
-  5. Ajoutez une consigne si besoin (ex. *« Ouverture des portes 19h30 — Fanfare CRR 93 »*) et cliquez sur **Enregistrer**.
+  5. Ajoutez une consigne si besoin (ex. *« Entrée gratuite • Ouverture des portes 19h30 »*) et cliquez sur **Enregistrer**.
 
-- **Événements & Animations (Fanfare CRR 93, Indans'cité, Tournois) :**
-  1. Ouvrez **« Événements & Animations Matchday »** → **Ajouter** (ou cliquez sur un événement existant pour le modifier/supprimer).
-  2. Ajoutez la photo/affiche, la date, l'horaire, le partenaire culturel et le programme, puis enregistrez.
+- **Événements & Soirs de Match (Galas N1F, Tournois, Stages) :**
+  1. Ouvrez **« Événements & Soirs de Match »** → **Ajouter** (ou cliquez sur un événement existant pour le modifier/supprimer).
+  2. Ajoutez la photo/affiche, la date, l'horaire, le type d'événement et le programme, puis enregistrez.
+
+- **Frise Historique Plein Écran (Plusieurs Photos par Époque) :**
+  1. Ouvrez **« Frise Historique (1945 – Aujourd'hui) »** et choisissez une époque.
+  2. Ajoutez autant de photos d'archive que souhaité dans la liste **« Photos de l'Époque »** (avec année approximative et légende) : elles défileront automatiquement en plein écran avec transitions fluides au fil du scroll.
 
 ---
 

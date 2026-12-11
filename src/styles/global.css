@@ -32,30 +32,97 @@
   }
 }
 
-/* Scroll-driven timeline progressive enhancement */
-.timeline-card {
-  opacity: 0.65;
-  transform: translateY(16px);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease,
-              box-shadow 0.3s ease;
-}
-
-.timeline-card.is-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline-card {
-    opacity: 1;
-    transform: none;
-    transition: none;
+/* Kinetic Hero & Full-Viewport Heritage Scrollytelling Animations */
+@keyframes ken-burns-drift {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
   }
 }
 
-/* Angled athletic ribbon accent */
-.clip-slant {
-  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-drift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Full-bleed Scrollytelling Photo Layers */
+.heritage-bg-slide {
+  opacity: 0;
+  transform: scale(1.09);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.heritage-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.heritage-bg-slide.is-exiting {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Floating Story Step Panels */
+.heritage-step-card {
+  opacity: 0.25;
+  transform: translate3d(0, 28px, 0) scale(0.97);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heritage-step-card.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Scroll-Reveal Cards Across Sections */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-rise-in {
+    animation: none !important;
+  }
+  .heritage-bg-slide,
+  .heritage-step-card,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
