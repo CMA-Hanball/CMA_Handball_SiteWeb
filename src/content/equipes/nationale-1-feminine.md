@@ -2,7 +2,7 @@
 nomEquipe: "Nationale 1 Féminine (N1F)"
 categorieDivision: "Championnat de France — Nationale 1 Féminine (Poule 2)"
 pole: "elite"
-entraineurPrincipal: "Staff Technique N1F"
+entraineurPrincipal: "Julien Querville"
 photoOfficielleEquipe: "/images/uploads/n1f-equipe-celebration-wide.jpg"
 ordreAffichage: 1
 creneauxEntrainement:

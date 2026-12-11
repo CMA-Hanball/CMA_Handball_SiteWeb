@@ -1,12 +1,10 @@
 ---
-nomComplet: "Entraîneur Principal N1F"
+nomComplet: "Julien Querville"
 role: "head_coach"
 equipeSlug: "nationale-1-feminine"
 poste: "STAFF"
 capitaine: false
-anneeArriveeClub: 2020
-clubPrecedent: "Diplômé d'État FFHandball (DEJEPS)"
-photoPortrait: ""
+photoPortrait: "/images/uploads/staff-julien-querville.jpg"
 ---
 
-Responsable technique du collectif Nationale 1 Féminine et coordinateur de la filière performance féminine du Club Municipal d'Aubervilliers de Handball. *(Modifiez le nom, la photo et la biographie dans Pages CMS > Joueuses, Joueurs & Staff.)*
+Entraîneur principal de l'équipe fanion **Nationale 1 Féminine** du Club Municipal d'Aubervilliers de Handball (Poule 2).
