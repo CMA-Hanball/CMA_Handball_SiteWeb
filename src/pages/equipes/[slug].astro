@@ -138,47 +138,6 @@ const roleLabels: Record<string, string> = {
           </span>
         </div>
 
-        {staff.length > 0 && (
-          <div class="mb-10">
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue uppercase mb-5">
-              Staff Technique &amp; Encadrement
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {staff.map((member) => {
-                const StaffBio = member.BioContent;
-                return (
-                  <article class="bg-white border border-hairline rounded-xl p-5 shadow-editorial flex flex-col sm:flex-row items-start gap-5">
-                    <div class="w-full sm:w-40 h-52 sm:h-40 rounded-lg overflow-hidden bg-court-surface shrink-0 border border-hairline">
-                      <BrandSlot
-                        src={member.photoPortrait}
-                        alt={member.nomComplet}
-                        className="w-full h-full object-cover object-[center_20%]"
-                        fallbackText="Photo Staff"
-                      />
-                    </div>
-                    <div class="flex-grow">
-                      <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-auber-red">
-                        {roleLabels[member.role] || member.role}
-                      </span>
-                      <h4 class="font-display font-extrabold text-3xl text-auber-blue mt-0.5 leading-tight">
-                        {member.nomComplet}
-                      </h4>
-                      {member.clubPrecedent && (
-                        <p class="text-xs text-ink-muted mt-0.5">{member.clubPrecedent}</p>
-                      )}
-                      {StaffBio && (
-                        <div class="mt-3 prose prose-sm prose-slate max-w-none text-sm leading-relaxed">
-                          <StaffBio />
-                        </div>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
         {players.length > 0 ? (
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {players.map((member) => {
@@ -282,6 +241,47 @@ const roleLabels: Record<string, string> = {
           </div>
         )}
       </div>
+
+      {staff.length > 0 && (
+        <div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-auber-blue uppercase mb-6">
+            Staff Technique &amp; Encadrement
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {staff.map((member) => {
+              const StaffBio = member.BioContent;
+              return (
+                <article class="bg-white border border-hairline rounded-xl p-5 shadow-editorial flex flex-col sm:flex-row items-start gap-5">
+                  <div class="w-full sm:w-40 h-52 sm:h-40 rounded-lg overflow-hidden bg-court-surface shrink-0 border border-hairline">
+                    <BrandSlot
+                      src={member.photoPortrait}
+                      alt={member.nomComplet}
+                      className="w-full h-full object-cover object-[center_20%]"
+                      fallbackText="Photo Staff"
+                    />
+                  </div>
+                  <div class="flex-grow">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-auber-red">
+                      {roleLabels[member.role] || member.role}
+                    </span>
+                    <h4 class="font-display font-extrabold text-3xl text-auber-blue mt-0.5 leading-tight">
+                      {member.nomComplet}
+                    </h4>
+                    {member.clubPrecedent && (
+                      <p class="text-xs text-ink-muted mt-0.5">{member.clubPrecedent}</p>
+                    )}
+                    {StaffBio && (
+                      <div class="mt-3 prose prose-sm prose-slate max-w-none text-sm leading-relaxed">
+                        <StaffBio />
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
