@@ -114,6 +114,7 @@ const timeline = defineCollection({
           image: z.string(),
           anneePrecise: optionalString,
           legende: optionalString,
+          cadrage: optionalString,
         })
       )
       .default([]),

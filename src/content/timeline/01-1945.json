@@ -1,8 +1,22 @@
 {
   "ordreAffichage": 1,
-  "annee": "1945",
+  "annee": "1945 – Années 1950",
   "titre": "Les Origines & La Fondation Municipale",
-  "photoArchive": "",
-  "legendePhoto": "Archive municipale — Fondation du club omnisports d'Aubervilliers (1945)",
-  "legendeHistorique": "Au lendemain de la Libération, la Ville d'Aubervilliers fonde le Club Municipal d'Aubervilliers pour ouvrir le sport à toute la jeunesse ouvrière. Le handball s'installe sur les cours d'école et terrains extérieurs de la Plaine."
+  "photoArchive": "/images/archives/1945-pionniers-cma.jpg",
+  "legendePhoto": "Les pionniers du Club Municipal d'Aubervilliers en maillots « CMA » (fin des années 1940)",
+  "legendeHistorique": "Au lendemain de la Libération, la Ville d'Aubervilliers fonde le Club Municipal d'Aubervilliers pour ouvrir le sport à toute la jeunesse ouvrière. Le handball s'installe sur les cours d'école et terrains extérieurs de la Plaine.",
+  "photos": [
+    {
+      "image": "/images/archives/1945-pionniers-cma.jpg",
+      "anneePrecise": "1945 – 1949",
+      "legende": "Les pionniers du CMA : maillots brodés « CMA », terrains en plein air et naissance d'une tradition populaire à Aubervilliers.",
+      "cadrage": "center 18%"
+    },
+    {
+      "image": "/images/archives/1950s-terrain-exterieur.jpg",
+      "anneePrecise": "Années 1950",
+      "legende": "Devant les buts extérieurs rayés noir et blanc, une nouvelle génération forge l'esprit collectif du handball albertivillarien.",
+      "cadrage": "center 22%"
+    }
+  ]
 }

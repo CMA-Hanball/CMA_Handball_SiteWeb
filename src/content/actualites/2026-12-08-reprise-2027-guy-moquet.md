@@ -3,8 +3,8 @@ titre: "Deux grandes affiches gratuites à Guy Môquet dès janvier 2027"
 datePublication: "2026-12-08"
 estPublie: true
 categorie: "evenements"
-imageCouverture: "/images/uploads/n1f-match-action.jpg"
-legendeImage: "Nationale 1 Féminine au Gymnase Guy Môquet — Saison 2026–2027."
+imageCouverture: "/images/uploads/n1f-huddle-aubervilliers-wide.jpg"
+legendeImage: "Le collectif N1F réuni sous les couleurs d'Aubervilliers au Gymnase Guy Môquet."
 auteur: "Pôle Communication CMA"
 resume: "St Amand le 16 janvier puis le leader Rouen le 23 janvier : l'entrée est 100% gratuite ! Réservez votre place sur HelloAsso pour rester informé des événements du club."
 epingleAccueil: false

@@ -1,0 +1,60 @@
+{
+  "titreAlbum": "Archives Historiques du CMA Handball (1945 – Années 2000)",
+  "categorie": "Archives Historiques",
+  "dateEvenement": "1945-09-01",
+  "creditPhotographe": "Archives du Club Municipal d'Aubervilliers",
+  "photos": [
+    {
+      "image": "/images/archives/1945-pionniers-cma.jpg",
+      "legende": "1945–1949 : Les pionniers du Club Municipal d'Aubervilliers en maillots « CMA »."
+    },
+    {
+      "image": "/images/archives/1950s-terrain-exterieur.jpg",
+      "legende": "Années 1950 : Équipe du CMA devant les buts extérieurs rayés."
+    },
+    {
+      "image": "/images/archives/1960s-equipe-gymnase.jpg",
+      "legende": "Années 1960 : Les premiers collectifs en gymnase à Aubervilliers."
+    },
+    {
+      "image": "/images/archives/1970s-pionnieres-feminines.jpg",
+      "legende": "Années 1970 : Les pionnières du handball féminin au CMA Aubervilliers."
+    },
+    {
+      "image": "/images/archives/1970s-collectif-cma-blason.jpg",
+      "legende": "Fin années 1970 : Collectif masculin sous le blason C.M.A. Aubervilliers."
+    },
+    {
+      "image": "/images/archives/1980s-esprit-equipe-survetement.jpg",
+      "legende": "Début années 1980 : Convivialité et esprit de groupe autour du ballon en cuir."
+    },
+    {
+      "image": "/images/archives/1980s-equipe-feminine-but.jpg",
+      "legende": "Années 1980 : Équipe féminine du CMA posant devant le but."
+    },
+    {
+      "image": "/images/archives/1980s-collectif-feminin-maillots.jpg",
+      "legende": "Mi-années 1980 : Collectif féminin en maillots graphiques."
+    },
+    {
+      "image": "/images/archives/1980s-action-tir-suspension-9.jpg",
+      "legende": "Années 1980 : Action de tir en suspension numéro 9."
+    },
+    {
+      "image": "/images/archives/1980s-action-tireuse-2.jpg",
+      "legende": "Années 1980 : Armé du tir numéro 2 en compétition."
+    },
+    {
+      "image": "/images/archives/1980s-action-attaque-salle.jpg",
+      "legende": "Fin années 1980 : Engagement offensif aérien en gymnase."
+    },
+    {
+      "image": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
+      "legende": "Années 1990–2000 : Entraîneur « Aubervilliers » face au parquet — l'arrivée de la couleur."
+    },
+    {
+      "image": "/images/archives/1990s-equipe-feminine-couleur.jpg",
+      "legende": "Années 2000 : Équipe féminine du CMA Handball sur le parquet."
+    }
+  ]
+}

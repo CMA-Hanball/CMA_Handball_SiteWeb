@@ -2,11 +2,47 @@
   "titreAlbum": "Nationale 1 Féminine — Saison 2026–2027 à Guy Môquet",
   "categorie": "Matchs N1F",
   "dateEvenement": "2026-11-21",
-  "creditPhotographe": "Cellule Communication CMA Handball",
+  "creditPhotographe": "CMA Handball",
   "photos": [
     {
-      "image": "/images/uploads/n1f-match-action.jpg",
-      "legende": "Action offensive de l'équipe N1F au Gymnase Guy Môquet."
+      "image": "/images/uploads/n1f-temps-mort-huddle.jpg",
+      "legende": "Temps mort tactique sur le parquet bleu du Gymnase Guy Môquet."
+    },
+    {
+      "image": "/images/uploads/n1f-equipe-celebration.jpg",
+      "legende": "Joie collective du groupe N1F après la victoire devant les buts d'Aubervilliers."
+    },
+    {
+      "image": "/images/uploads/n1f-action-palaiseau.jpg",
+      "legende": "Tir en suspension face à l'US Palaiseau lors de la victoire 25–22 à domicile."
+    },
+    {
+      "image": "/images/uploads/n1f-tir-abdellaoui-19.jpg",
+      "legende": "Prise d'élan et armé du tir numéro 19 en Nationale 1 Féminine."
+    },
+    {
+      "image": "/images/uploads/n1f-joie-victoire.jpg",
+      "legende": "Explosion de joie au coup de sifflet final à Guy Môquet."
+    },
+    {
+      "image": "/images/uploads/n1f-huddle-aubervilliers.jpg",
+      "legende": "Rassemblement du collectif et du staff sous les lettres d'Aubervilliers."
+    },
+    {
+      "image": "/images/uploads/n1f-defense-concentration.jpg",
+      "legende": "Concentration défensive sous le maillot bleu N1F."
+    },
+    {
+      "image": "/images/uploads/n1f-trio-terrain.jpg",
+      "legende": "Solidarité et engagement des joueuses albertivillariennes sur le parquet."
+    },
+    {
+      "image": "/images/uploads/n1f-gardiennes-coach.jpg",
+      "legende": "Échange tactique entre les gardiennes en jaune et l'encadrement."
+    },
+    {
+      "image": "/images/uploads/n1f-consignes-banc.jpg",
+      "legende": "Énergie et consignes depuis le banc de touche."
     }
   ]
 }

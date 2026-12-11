@@ -1,8 +1,22 @@
 {
   "ordreAffichage": 4,
-  "annee": "Années 2000–2010",
-  "titre": "L'Ancrage Territorial & Citoyen",
-  "photoArchive": "",
-  "legendePhoto": "Actions citoyennes, quartiers et partenariats culturels à Aubervilliers",
-  "legendeHistorique": "Au-delà des parquets, le CMA Handball multiplie les passerelles éducatives avec les écoles, les associations locales et les acteurs culturels de la ville. Le sport féminin et le handball santé s'affirment au cœur du projet associatif."
+  "annee": "Années 1990 – 2000",
+  "titre": "L'Ère de la Couleur & L'Ancrage à Aubervilliers",
+  "photoArchive": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
+  "legendePhoto": "Transmission sur le bord du parquet et essor des collectifs féminins",
+  "legendeHistorique": "Au tournant des années 1990 et 2000, les archives passent à la couleur. Éducateurs, entraîneurs et bénévoles consolident la filière de formation au Gymnase Guy Môquet et préparent l'accession vers le niveau national.",
+  "photos": [
+    {
+      "image": "/images/archives/1990s-coach-aubervilliers-parquet.jpg",
+      "anneePrecise": "Années 1990 – 2000",
+      "legende": "« AUBERVILLIERS » dans le dos, regard tourné vers le parquet : des générations d'éducateurs et d'entraîneurs transmettent la passion du jeu.",
+      "cadrage": "center 35%"
+    },
+    {
+      "image": "/images/archives/1990s-equipe-feminine-couleur.jpg",
+      "anneePrecise": "Années 2000",
+      "legende": "Un collectif féminin rayonnant sur le parquet : la filière albertivillarienne franchit un cap et affirme ses ambitions nationales.",
+      "cadrage": "center 30%"
+    }
+  ]
 }

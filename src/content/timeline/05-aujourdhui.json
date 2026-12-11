@@ -1,15 +1,28 @@
 {
   "ordreAffichage": 5,
   "annee": "Aujourd'hui",
-  "titre": "L'Élan N1F & La Formation Vers l'Élite",
-  "photoArchive": "/images/uploads/n1f-match-action.jpg",
+  "titre": "L'Élan Nationale 1 Féminine & La Formation",
+  "photoArchive": "/images/uploads/n1f-equipe-celebration-wide.jpg",
   "legendePhoto": "Nationale 1 Féminine au Gymnase Guy Môquet — Saison 2026–2027",
-  "legendeHistorique": "Porté par son équipe fanion en Nationale 1 Féminine (Poule 2), le CMA Handball fait vibrer le Gymnase Guy Môquet et rassemble toutes les générations autour d'un handball populaire, engagé et formateur.",
+  "legendeHistorique": "Porté par son équipe fanion en Nationale 1 Féminine (Poule 2), le CMA Handball fait vibrer le parquet bleu du Gymnase Guy Môquet et rassemble toutes les générations autour d'un handball populaire, engagé et formateur.",
   "photos": [
     {
-      "image": "/images/uploads/n1f-match-action.jpg",
-      "anneePrecise": "Saison 2026–2027",
-      "legende": "L'équipe Nationale 1 Féminine en action sur le parquet du Gymnase Guy Môquet."
+      "image": "/images/uploads/n1f-temps-mort-huddle.jpg",
+      "anneePrecise": "Saison 2026–2027 • Temps Mort N1F",
+      "legende": "Concentration maximale au temps mort sur le parquet bleu du Gymnase Guy Môquet : la rigueur tactique et la cohésion du collectif N1F.",
+      "cadrage": "center 28%"
+    },
+    {
+      "image": "/images/uploads/n1f-action-palaiseau-wide.jpg",
+      "anneePrecise": "Saison 2026–2027 • Envol Offensif",
+      "legende": "Envol au-dessus de la défense en Nationale 1 Féminine (Poule 2) : intensité athlétique et jeu spectaculaire devant notre public.",
+      "cadrage": "center 22%"
+    },
+    {
+      "image": "/images/uploads/n1f-equipe-celebration-wide.jpg",
+      "anneePrecise": "Aujourd'hui • Fierté Collective",
+      "legende": "La victoire célébrée ensemble devant les buts de Guy Môquet : 80 ans d'histoire municipale qui se prolongent aujourd'hui avec fierté.",
+      "cadrage": "center 25%"
     }
   ]
 }

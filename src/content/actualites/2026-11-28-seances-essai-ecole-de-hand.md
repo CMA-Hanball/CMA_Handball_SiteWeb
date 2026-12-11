@@ -3,8 +3,8 @@ titre: "École de Hand & Handfit : séances d'essai gratuites tout au long de la
 datePublication: "2026-11-28"
 estPublie: true
 categorie: "jeunes"
-imageCouverture: ""
-legendeImage: "Séance découverte à l'École de Hand — Gymnase Guy Môquet."
+imageCouverture: "/images/uploads/n1f-equipe-celebration-wide.jpg"
+legendeImage: "L'esprit collectif du CMA Handball au Gymnase Guy Môquet."
 auteur: "Commission Formation & Jeunes"
 resume: "Filles et garçons dès 6 ans, ou adultes souhaitant découvrir le Handfit santé : le CMA Handball accueille de nouveaux licenciés toute l'année."
 epingleAccueil: false

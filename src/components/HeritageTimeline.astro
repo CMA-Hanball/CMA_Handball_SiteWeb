@@ -19,6 +19,7 @@ interface StorySlide {
   photoSrc: string;
   photoYearLabel: string;
   photoCaption: string;
+  photoPosition: string;
   isFirstOfEra: boolean;
   photoNumInEra: number;
   totalPhotosInEra: number;
@@ -35,6 +36,7 @@ eras.forEach((era, eraIndex) => {
             image: era.data.photoArchive || '',
             anneePrecise: era.data.annee,
             legende: era.data.legendePhoto || era.data.legendeHistorique,
+            cadrage: 'center 25%',
           },
         ];
 
@@ -49,6 +51,7 @@ eras.forEach((era, eraIndex) => {
       photoSrc: cleanImg && !cleanImg.startsWith('[') ? withBase(cleanImg) : '',
       photoYearLabel: photo.anneePrecise || era.data.annee,
       photoCaption: photo.legende || era.data.legendeHistorique,
+      photoPosition: photo.cadrage || 'center 25%',
       isFirstOfEra: pIdx === 0,
       photoNumInEra: pIdx + 1,
       totalPhotosInEra: eraPhotos.length,
@@ -74,14 +77,14 @@ eras.forEach((era, eraIndex) => {
           Huit Décennies de Handball à Aubervilliers
         </h2>
         <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Faites défiler pour traverser les époques du club en plein écran — des origines
-          municipales de 1945 jusqu'à l'énergie de la Nationale 1 Féminine aujourd'hui.
+          Faites défiler pour traverser les époques du club en plein écran — des pionniers de
+          1945 jusqu'à l'énergie de la Nationale 1 Féminine aujourd'hui.
         </p>
       </div>
       <div class="flex items-center gap-3 shrink-0">
         <span class="inline-flex items-center gap-2 font-mono text-xs text-slate-300 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full">
           <span class="w-2 h-2 rounded-full bg-auber-red animate-pulse"></span>
-          <span>Défilez pour explorer ↓</span>
+          <span>{slides.length} archives &amp; instants • Défilez ↓</span>
         </span>
       </div>
     </div>
@@ -89,8 +92,8 @@ eras.forEach((era, eraIndex) => {
 
   <!-- Full-Viewport Sticky Scrollytelling Container -->
   <div id="heritage-scrolly" class="relative">
-    <!-- Sticky Full-Screen Photo Stage -->
-    <div class="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0D1438]">
+    <!-- Sticky Full-Screen Photo Stage (starts cleanly below the sticky navbar) -->
+    <div class="sticky top-[76px] h-[calc(100svh-76px)] w-full overflow-hidden bg-[#0D1438]">
       {slides.map((slide, idx) => (
         <div
           class={`heritage-bg-slide absolute inset-0 w-full h-full ${idx === 0 ? 'is-active' : ''}`}
@@ -100,11 +103,10 @@ eras.forEach((era, eraIndex) => {
           {slide.photoSrc ? (
             <img
               src={slide.photoSrc}
-              alt={`${slide.eraYear} — ${slide.eraTitle}`}
-              class={`w-full h-full object-cover object-center ${
-                slide.isHistorical ? 'contrast-[1.06] saturate-[0.82]' : 'contrast-[1.04]'
-              }`}
-              loading={idx <= 1 ? 'eager' : 'lazy'}
+              alt={`${slide.photoYearLabel} — ${slide.eraTitle}`}
+              style={`object-position: ${slide.photoPosition};`}
+              class="w-full h-full object-cover"
+              loading={idx <= 2 ? 'eager' : 'lazy'}
               decoding="async"
             />
           ) : (
@@ -123,23 +125,23 @@ eras.forEach((era, eraIndex) => {
             </div>
           )}
 
-          <!-- Atmospheric Cinematic Vignette & Contrast Scrim -->
-          <div class="absolute inset-0 bg-gradient-to-t from-[#090E29]/90 via-[#0D1438]/35 to-[#090E29]/60"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#090E29]/75 via-transparent to-[#090E29]/30"></div>
+          <!-- Subtle Atmospheric Edge Vignette (keeps full-bleed photos vivid & unobstructed) -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090E29]/85 via-[#090E29]/12 to-[#090E29]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#090E29]/50 via-transparent to-[#090E29]/20"></div>
         </div>
       ))}
 
       <!-- Floating Top-Left Chronological HUD -->
-      <div class="absolute top-24 left-4 sm:left-8 z-20 flex flex-wrap items-center gap-2.5 pointer-events-none">
+      <div class="absolute top-5 left-4 sm:left-8 z-20 flex flex-wrap items-center gap-2.5 pointer-events-none">
         <span
           id="heritage-hud-year"
           class="bg-auber-red text-white font-display font-extrabold text-xl sm:text-2xl uppercase tracking-wider px-3.5 py-1 rounded shadow-lg tabular-nums"
         >
-          {slides[0]?.eraYear || '1945'}
+          {slides[0]?.photoYearLabel || '1945'}
         </span>
         <span
           id="heritage-hud-counter"
-          class="bg-[#0D1438]/80 backdrop-blur-md border border-white/20 text-slate-200 font-mono text-xs font-semibold px-3 py-1.5 rounded tabular-nums"
+          class="bg-[#0D1438]/85 backdrop-blur-md border border-white/20 text-slate-100 font-mono text-xs font-semibold px-3 py-1.5 rounded tabular-nums"
         >
           01 / {String(slides.length).padStart(2, '0')}
         </span>
@@ -162,17 +164,37 @@ eras.forEach((era, eraIndex) => {
               }`}
               title={`${era.data.annee} — ${era.data.titre}`}
             >
-              <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#0D1438]/80 backdrop-blur text-slate-200 opacity-75 group-hover:opacity-100 transition-opacity">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0D1438]/85 backdrop-blur border border-white/10 text-slate-200 opacity-80 group-hover:opacity-100 transition-opacity">
                 {era.data.annee}
               </span>
-              <span class="dot-pill block w-2.5 h-2.5 rounded-full bg-white/40 ring-2 ring-transparent transition-all duration-300 group-hover:bg-white"></span>
+              <span class="dot-pill block w-2.5 h-2.5 rounded-full bg-white/50 ring-2 ring-transparent transition-all duration-300 group-hover:bg-white"></span>
             </button>
           );
         })}
       </nav>
 
+      <!-- Bottom-Right Quick Step Controls -->
+      <div class="hidden sm:flex items-center gap-2 absolute bottom-6 right-6 z-30">
+        <button
+          type="button"
+          id="heritage-prev-btn"
+          aria-label="Photo précédente"
+          class="w-10 h-10 rounded-full bg-[#0D1438]/85 hover:bg-auber-red backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors shadow-lg"
+        >
+          ↑
+        </button>
+        <button
+          type="button"
+          id="heritage-next-btn"
+          aria-label="Photo suivante"
+          class="w-10 h-10 rounded-full bg-[#0D1438]/85 hover:bg-auber-red backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors shadow-lg"
+        >
+          ↓
+        </button>
+      </div>
+
       <!-- Bottom Full-Width Scroll Progress Bar -->
-      <div class="absolute bottom-0 inset-x-0 h-1 bg-white/15 z-20" aria-hidden="true">
+      <div class="absolute bottom-0 inset-x-0 h-1.5 bg-white/15 z-20" aria-hidden="true">
         <div
           id="heritage-bottom-progress"
           class="h-full bg-gradient-to-r from-auber-red via-rose-400 to-white transition-all duration-300"
@@ -182,22 +204,22 @@ eras.forEach((era, eraIndex) => {
     </div>
 
     <!-- Scrolling Foreground Story Cards Gliding Over the Full-Screen Photos -->
-    <div class="relative z-10 -mt-[100svh] pointer-events-none">
+    <div class="relative z-10 -mt-[calc(100svh-76px)] pointer-events-none">
       {slides.map((slide, idx) => (
         <div
-          class="heritage-step min-h-[92svh] flex items-end md:items-center px-4 sm:px-8 lg:px-16 pb-16 pt-28 md:py-24"
+          class="heritage-step min-h-[78svh] flex items-end px-4 sm:px-8 lg:px-16 pb-12 sm:pb-14 pt-20"
           data-story-step={idx}
           data-era-idx={slide.eraIndex}
           data-year={slide.photoYearLabel}
         >
           <div class="max-w-7xl mx-auto w-full">
             <article
-              class={`heritage-step-card pointer-events-auto max-w-xl bg-[#0D1438]/78 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl ${
+              class={`heritage-step-card pointer-events-auto max-w-lg bg-[#090F2E]/88 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl ${
                 idx === 0 ? 'is-active' : ''
-              } ${idx % 2 === 1 ? 'md:ml-auto md:mr-28' : ''}`}
+              } ${idx % 2 === 1 ? 'md:ml-auto md:mr-36' : ''}`}
             >
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-xs font-bold uppercase tracking-widest text-rose-400">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-rose-300">
                   Époque 0{slide.eraIndex + 1} • {slide.photoYearLabel}
                 </span>
                 {slide.totalPhotosInEra > 1 && (
@@ -314,5 +336,18 @@ eras.forEach((era, eraIndex) => {
       const targetEl = steps[targetIdx];
       targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+  });
+
+  const prevBtn = document.getElementById('heritage-prev-btn');
+  const nextBtn = document.getElementById('heritage-next-btn');
+
+  prevBtn?.addEventListener('click', () => {
+    const prev = Math.max(0, activeIndex - 1);
+    steps[prev]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    const next = Math.min(steps.length - 1, activeIndex + 1);
+    steps[next]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 </script>

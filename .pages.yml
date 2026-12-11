@@ -557,6 +557,16 @@ content:
           - name: legende
             label: "Texte / Légende Affichée sur cette Photo"
             type: text
+          - name: cadrage
+            label: "Cadrage Vertical (Optionnel)"
+            type: select
+            default: "center 25%"
+            options:
+              values:
+                - { label: "Haut / Visages (recommandé groupes)", value: "center 20%" }
+                - { label: "Équilibré (défaut)", value: "center 30%" }
+                - { label: "Centré", value: "center center" }
+                - { label: "Bas", value: "center 75%" }
       - name: photoArchive
         label: "Photo de Couverture (Optionnel — remplacé par la liste Photos ci-dessus)"
         type: image

@@ -1,8 +1,28 @@
 {
   "ordreAffichage": 2,
-  "annee": "Années 1960–1970",
-  "titre": "L'Enracinement à Guy Môquet",
-  "photoArchive": "",
-  "legendePhoto": "Gymnase Guy Môquet — Premiers tournois de l'École de Hand",
-  "legendeHistorique": "L'ouverture du Gymnase Guy Môquet offre au CMA Handball son bastion historique. L'École de Hand structure la formation des jeunes Albertivillariens et forge une identité collective durable en Seine-Saint-Denis."
+  "annee": "Années 1960 – 1970",
+  "titre": "L'Enracinement en Salle & Les Pionnières",
+  "photoArchive": "/images/archives/1960s-equipe-gymnase.jpg",
+  "legendePhoto": "Les premiers collectifs en gymnase et la naissance des équipes féminines du CMA",
+  "legendeHistorique": "Le passage au handball à sept en gymnase marque un tournant décisif. À Aubervilliers, le club structure ses équipes masculines et ouvre la voie aux premières pionnières du handball féminin en Seine-Saint-Denis.",
+  "photos": [
+    {
+      "image": "/images/archives/1960s-equipe-gymnase.jpg",
+      "anneePrecise": "Années 1960",
+      "legende": "L'entrée en salle : les collectifs du CMA posent devant les filets du gymnase, soudés par l'exigence et la camaraderie.",
+      "cadrage": "center 22%"
+    },
+    {
+      "image": "/images/archives/1970s-pionnieres-feminines.jpg",
+      "anneePrecise": "Années 1970",
+      "legende": "Les pionnières du handball féminin au CMA Aubervilliers : déjà l'ADN collectif qui mènera le club vers le haut niveau national.",
+      "cadrage": "center 25%"
+    },
+    {
+      "image": "/images/archives/1970s-collectif-cma-blason.jpg",
+      "anneePrecise": "Fin des années 1970",
+      "legende": "Sous le blason historique « C.M.A. Aubervilliers », la formation locale alimente toutes les catégories du club.",
+      "cadrage": "center 25%"
+    }
+  ]
 }

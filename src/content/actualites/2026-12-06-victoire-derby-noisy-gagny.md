@@ -3,8 +3,8 @@ titre: "Victoire de caractère à Guy Môquet : le CMA renverse l'US Palaiseau (
 datePublication: "2026-11-22"
 estPublie: true
 categorie: "n1f"
-imageCouverture: "/images/uploads/n1f-match-action.jpg"
-legendeImage: "Nationale 1 Féminine au Gymnase Guy Môquet — Saison 2026–2027."
+imageCouverture: "/images/uploads/n1f-action-palaiseau-wide.jpg"
+legendeImage: "Action offensive du CMA face à l'US Palaiseau (25–22) au Gymnase Guy Môquet."
 auteur: "Rédaction CMA Handball"
 resume: "Menées à la pause (10-14), nos joueuses de Nationale 1 Féminine ont renversé la rencontre en seconde période pour s'imposer 25-22 devant le public d'Aubervilliers."
 epingleAccueil: true

@@ -66,29 +66,46 @@
 }
 
 /* Full-bleed Scrollytelling Photo Layers */
+@keyframes slide-ken-burns {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(-0.8%, -0.4%, 0);
+  }
+}
+
 .heritage-bg-slide {
   opacity: 0;
-  transform: scale(1.09);
+  transform: scale(1.08);
+  filter: blur(5px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 
 .heritage-bg-slide.is-active {
   opacity: 1;
   transform: scale(1.01);
+  filter: blur(0px);
+}
+
+.heritage-bg-slide.is-active img {
+  animation: slide-ken-burns 14s ease-out forwards;
 }
 
 .heritage-bg-slide.is-exiting {
   opacity: 0;
   transform: scale(0.97);
+  filter: blur(4px);
 }
 
 /* Floating Story Step Panels */
 .heritage-step-card {
-  opacity: 0.25;
-  transform: translate3d(0, 28px, 0) scale(0.97);
+  opacity: 0.22;
+  transform: translate3d(0, 32px, 0) scale(0.96);
   transition:
     opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);

@@ -4,7 +4,7 @@ dateEvenement: "2027-01-23"
 horaire: "Ouverture des portes 19h30 — Match de Gala N1F"
 lieu: "Gymnase Guy Môquet, Aubervilliers"
 partenaireCulturel: "Soir de Match N1F"
-photoIllustration: "/images/uploads/n1f-match-action.jpg"
+photoIllustration: "/images/uploads/n1f-action-palaiseau-wide.jpg"
 resume: "Les tribunes de Guy Môquet donnent de la voix pour la réception du leader de la Poule 2. Entrée libre gratuite sur inscription HelloAsso."
 ---
 

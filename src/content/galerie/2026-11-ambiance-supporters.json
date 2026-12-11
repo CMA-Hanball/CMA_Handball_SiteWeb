@@ -1,12 +1,20 @@
 {
-  "titreAlbum": "Vie du Club & Tribunes de Guy Môquet",
+  "titreAlbum": "Vie du Club & Esprit Collectif à Guy Môquet",
   "categorie": "Événements & Supporters",
   "dateEvenement": "2026-11-14",
   "creditPhotographe": "CMA Handball",
   "photos": [
     {
-      "image": "/images/uploads/n1f-match-action.jpg",
-      "legende": "Supporters, familles et bénévoles réunis autour des collectifs du CMA Handball."
+      "image": "/images/uploads/n1f-equipe-celebration-wide.jpg",
+      "legende": "Célébration collective du CMA Handball devant le public de Guy Môquet."
+    },
+    {
+      "image": "/images/uploads/n1f-huddle-aubervilliers-wide.jpg",
+      "legende": "Cohésion d'équipe sous les couleurs d'Aubervilliers."
+    },
+    {
+      "image": "/images/uploads/n1f-joie-victoire.jpg",
+      "legende": "L'émotion partagée des soirs de victoire à domicile."
     }
   ]
 }
