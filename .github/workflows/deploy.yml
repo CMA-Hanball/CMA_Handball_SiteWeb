@@ -32,6 +32,8 @@ jobs:
         run: npm ci
 
       - name: Vérification TypeScript & Compilation Statique
+        env:
+          CUSTOM_DOMAIN: 'true'
         run: npm run build
 
       - name: Préparation de l'artefact GitHub Pages
