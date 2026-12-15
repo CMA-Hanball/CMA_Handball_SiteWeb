@@ -92,8 +92,8 @@ eras.forEach((era, eraIndex) => {
 
   <!-- Full-Viewport Sticky Scrollytelling Container -->
   <div id="heritage-scrolly" class="relative">
-    <!-- Sticky Full-Screen Photo Stage (starts cleanly below the 81px sticky navbar) -->
-    <div class="sticky top-[81px] h-[calc(100svh-81px)] w-full overflow-hidden bg-[#0D1438]">
+    <!-- Sticky Full-Screen Photo Stage (isolated z-10 so GPU layers never cover z-20 story cards) -->
+    <div class="sticky top-[81px] z-10 isolate h-[calc(100svh-81px)] w-full overflow-hidden bg-[#0D1438]">
       {slides.map((slide, idx) => (
         <div
           class={`heritage-bg-slide absolute inset-0 w-full h-full ${idx === 0 ? 'is-active' : ''}`}
@@ -198,7 +198,7 @@ eras.forEach((era, eraIndex) => {
     </div>
 
     <!-- Scrolling Foreground Story Cards Gliding Over the Full-Screen Photos -->
-    <div class="relative z-10 -mt-[calc(100svh-81px)] pointer-events-none">
+    <div class="relative z-20 -mt-[calc(100svh-81px)] pointer-events-none">
       {slides.map((slide, idx) => (
         <div
           class="heritage-step min-h-[78svh] flex items-end px-4 sm:px-8 lg:px-16 pb-12 sm:pb-14 pt-20"
@@ -303,22 +303,40 @@ eras.forEach((era, eraIndex) => {
     });
   }
 
-  if ('IntersectionObserver' in window && steps.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-story-step'));
-            if (!Number.isNaN(idx)) activateSlide(idx);
-          }
-        });
-      },
-      {
-        rootMargin: '-35% 0px -35% 0px',
-        threshold: 0.05,
+  function syncActiveSlideToScroll() {
+    if (steps.length === 0) return;
+    const focusY = window.innerHeight * 0.62;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    steps.forEach((step, idx) => {
+      const card = step.querySelector<HTMLElement>('.heritage-step-card') || step;
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.top + rect.height * 0.5;
+      const dist = Math.abs(cardCenter - focusY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
       }
-    );
-    steps.forEach((step) => observer.observe(step));
+    });
+
+    activateSlide(bestIdx);
+  }
+
+  let rafPending = false;
+  function onScrollOrResize() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(() => {
+      rafPending = false;
+      syncActiveSlideToScroll();
+    });
+  }
+
+  if (steps.length > 0) {
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    syncActiveSlideToScroll();
   }
 
   eraDots.forEach((dot) => {

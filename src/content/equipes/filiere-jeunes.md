@@ -3,7 +3,7 @@ nomEquipe: "Filière Jeunes (U13 / U15 / U18)"
 categorieDivision: "Championnats Régionaux & Départementaux 93"
 pole: "jeunes"
 entraineurPrincipal: "Collectif Éducateurs Diplômés FFHB"
-photoOfficielleEquipe: ""
+photoOfficielleEquipe: "/images/uploads/placeholder-handball.jpg"
 ordreAffichage: 3
 creneauxEntrainement:
   - jour: "Mardi"

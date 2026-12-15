@@ -1,0 +1,32 @@
+{
+  "ordreAffichage": 1,
+  "nomComplet": "Allison Pineau",
+  "statutInternational": "Internationale Française • Hall of Fame FFHB",
+  "poste": "Demi-Centre / Arrière Gauche",
+  "clubActuelOuMarquant": "Metz Handball / Brest Bretagne HB / Budućnost / Krim",
+  "passageCma": "Formée au CM Aubervilliers (2001–2003)",
+  "photoPortrait": "/images/anciens/allison-pineau.jpg",
+  "statsCles": [
+    { "valeur": "273", "libelle": "Sélections France" },
+    { "valeur": "696", "libelle": "Buts en Bleue" },
+    { "valeur": "IHF 2009", "libelle": "Meilleure joueuse mondiale" }
+  ],
+  "clubsParcours": [
+    "CM Aubervilliers",
+    "Villemomble",
+    "Issy-les-Moulineaux / Paris 92",
+    "Metz Handball",
+    "Brest Bretagne HB",
+    "ŽRK Budućnost Podgorica",
+    "RK Krim Ljubljana"
+  ],
+  "palmares": [
+    "Championne olympique (Tokyo 2020) • Vice-championne olympique (Rio 2016)",
+    "Championne du monde (2017) • Championne d'Europe (2018)",
+    "Élue Meilleure joueuse mondiale de l'année IHF (2009) • Hall of Fame FFHandball (2026)",
+    "2× Championne de France (Metz 2011, 2025) • 3× Coupe de France (2010, 2018, 2025)"
+  ],
+  "bioCourte": "Passée par les catégories jeunes du CM Aubervilliers au début des années 2000, Allison Pineau s'est imposée comme l'une des plus grandes légendes du handball mondial, réalisant le triplé historique Jeux Olympiques – Mondial – Euro avec les Bleues.",
+  "sourceStatsUrl": "https://www.ffhandball.fr/",
+  "sourceStatsLabel": "FFHandball — Équipe de France"
+}

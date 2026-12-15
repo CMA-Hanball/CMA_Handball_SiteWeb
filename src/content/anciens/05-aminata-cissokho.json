@@ -1,0 +1,26 @@
+{
+  "ordreAffichage": 5,
+  "nomComplet": "Aminata Cissokho",
+  "statutInternational": "Internationale Française Espoirs",
+  "poste": "Ailière Gauche (1m77)",
+  "clubActuelOuMarquant": "Paris 92 (Ligue Butagaz Énergie)",
+  "passageCma": "Passée par le CMA Handball",
+  "photoPortrait": "/images/anciens/aminata-cissokho.jpg",
+  "statsCles": [
+    { "valeur": "37", "libelle": "Matchs D1 LBE (24–26)" },
+    { "valeur": "31 buts", "libelle": "Total D1 LBE" },
+    { "valeur": "60%", "libelle": "Réussite tirs 25–26" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Paris 92 (Ligue Butagaz Énergie — D1F)"
+  ],
+  "palmares": [
+    "Internationale Française Espoirs",
+    "Joueuse professionnelle de Ligue Butagaz Énergie (D1F) avec Paris 92",
+    "60% d'efficacité au tir sur la saison 2025–2026 de D1F (15/25)"
+  ],
+  "bioCourte": "Ailière gauche rapide et efficace (1m77) ayant porté les couleurs du CMA Handball, Aminata Cissokho évolue aujourd'hui au plus haut niveau professionnel français en Ligue Butagaz Énergie sous le maillot de Paris 92.",
+  "sourceStatsUrl": "https://ligue-feminine-handball.fr/joueuses/aminata-cissokho/",
+  "sourceStatsLabel": "Fiche Officielle LFH"
+}

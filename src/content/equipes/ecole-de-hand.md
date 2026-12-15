@@ -3,7 +3,7 @@ nomEquipe: "École de Hand (BabyHand / U9 / U11)"
 categorieDivision: "Labellisée École de Hand FFHandball"
 pole: "ecole"
 entraineurPrincipal: "Référent École de Hand"
-photoOfficielleEquipe: ""
+photoOfficielleEquipe: "/images/uploads/placeholder-handball.jpg"
 ordreAffichage: 4
 creneauxEntrainement:
   - jour: "Mercredi"

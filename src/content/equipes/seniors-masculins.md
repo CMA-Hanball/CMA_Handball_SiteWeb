@@ -3,7 +3,7 @@ nomEquipe: "Séniors Masculins & Féminines 2"
 categorieDivision: "Championnats Régionaux & Départementaux IDF"
 pole: "seniors"
 entraineurPrincipal: "Direction Sportive Séniors"
-photoOfficielleEquipe: ""
+photoOfficielleEquipe: "/images/uploads/equipe-seniors-m-f2.jpg"
 ordreAffichage: 2
 creneauxEntrainement:
   - jour: "Mardi"

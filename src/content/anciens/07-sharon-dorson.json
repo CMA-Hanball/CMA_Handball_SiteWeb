@@ -1,0 +1,27 @@
+{
+  "ordreAffichage": 7,
+  "nomComplet": "Sharon Dorson",
+  "statutInternational": "Internationale Congolaise",
+  "poste": "Pivot",
+  "clubActuelOuMarquant": "Havre AC Handball (D2F) / Noisy-le-Grand HB",
+  "passageCma": "Passée par le CMA Handball",
+  "photoPortrait": "/images/anciens/sharon-dorson.jpg",
+  "statsCles": [
+    { "valeur": "CAN 2026", "libelle": "Championne d'Afrique" },
+    { "valeur": "3×", "libelle": "Mondiaux IHF (21, 23, 27)" },
+    { "valeur": "D2F / N1F", "libelle": "Championnats FFHB" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Havre AC Handball (D2F)",
+    "Noisy-le-Grand Handball (N1F)"
+  ],
+  "palmares": [
+    "Championne d'Afrique des Nations (CAN 2026) avec la République du Congo",
+    "Médaillée de bronze à la CAN Féminine (2022) & qualifiée pour le Mondial 2027",
+    "Joueuse cadre des Diables-Rouges aux Championnats du monde IHF (2021, 2023)"
+  ],
+  "bioCourte": "Pivot puissante passée par Aubervilliers, Sharon-Léa Dorson évolue dans les championnats nationaux FFHandball (Le Havre AC en D2F, Noisy-le-Grand en N1F) et brille sur la scène internationale avec la sélection de République du Congo.",
+  "sourceStatsUrl": "https://www.ffhandball.fr/",
+  "sourceStatsLabel": "Championnats Nationaux FFHandball"
+}

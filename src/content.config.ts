@@ -166,6 +166,32 @@ const presse = defineCollection({
   }),
 });
 
+const anciens = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/anciens' }),
+  schema: z.object({
+    ordreAffichage: z.number().default(10),
+    nomComplet: z.string(),
+    statutInternational: optionalString,
+    poste: z.string(),
+    clubActuelOuMarquant: z.string(),
+    clubsParcours: z.array(z.string()).default([]),
+    passageCma: optionalString,
+    photoPortrait: optionalString,
+    statsCles: z
+      .array(
+        z.object({
+          valeur: z.string(),
+          libelle: z.string(),
+        })
+      )
+      .default([]),
+    palmares: z.array(z.string()).default([]),
+    sourceStatsUrl: optionalString,
+    sourceStatsLabel: optionalString,
+    bioCourte: z.string(),
+  }),
+});
+
 export const collections = {
   actualites,
   matchs,
@@ -176,4 +202,5 @@ export const collections = {
   galerie,
   partenaires,
   presse,
+  anciens,
 };

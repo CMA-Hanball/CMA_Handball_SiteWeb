@@ -1,0 +1,241 @@
+---
+// src/pages/equipes/ils-sont-passes-par-chez-nous.astro
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/paths';
+
+const alumni = (await getCollection('anciens')).sort(
+  (a, b) => a.data.ordreAffichage - b.data.ordreAffichage
+);
+---
+
+<BaseLayout
+  title="Ils sont passés par chez nous — Anciens du CMA Handball"
+  description="Championnes olympiques, internationaux et joueurs professionnels : découvrez les talents formés ou passés par le CMA Handball d'Aubervilliers et leurs statistiques officielles FFHandball, LFH et LNH."
+>
+  <!-- Editorial Hero Header -->
+  <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href={withBase('/equipes')}
+        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white mb-4 transition-colors"
+      >
+        ← Retour aux équipes
+      </a>
+
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+          Fierté d'un Club Formateur • Depuis 1945
+        </span>
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1 leading-none">
+          Ils sont passés par chez nous
+        </h1>
+        <p class="mt-4 text-slate-200 text-sm sm:text-base leading-relaxed">
+          Du parquet du Gymnase Guy Môquet aux plus grandes arènes nationales et internationales :
+          le CMA Handball est fier d'avoir accompagné des générations de joueuses et joueurs qui
+          portent haut les valeurs d'Aubervilliers en Ligue Butagaz Énergie, Proligue, Nationale 1
+          et sélections nationales.
+        </p>
+      </div>
+
+      <!-- Quick Pride Counters -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/15 max-w-4xl">
+        <div>
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-white tabular-nums leading-none">
+            {alumni.length}
+          </p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-300 mt-1">
+            Talents à l'honneur
+          </p>
+        </div>
+        <div>
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-rose-300 tabular-nums leading-none">
+            2
+          </p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-300 mt-1">
+            Championnes Olympiques
+          </p>
+        </div>
+        <div>
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-white tabular-nums leading-none">
+            5
+          </p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-300 mt-1">
+            Sélections Nationales
+          </p>
+        </div>
+        <div>
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-none">
+            LBE • LNH
+          </p>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-300 mt-1">
+            Élite &amp; Coupes d'Europe
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alumni Cards Grid -->
+  <section class="py-14 bg-court-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {alumni.map((entry) => {
+          const p = entry.data;
+          return (
+            <article
+              data-reveal
+              class="bg-white border border-hairline rounded-xl p-6 shadow-editorial hover:shadow-card-hover transition-all flex flex-col justify-between gap-5"
+            >
+              <div class="space-y-4">
+                <!-- Portrait + Identity Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div class="w-24 h-24 rounded-full overflow-hidden shrink-0 border-2 border-white ring-4 ring-auber-blue/15 bg-auber-navy-dark shadow-md">
+                    {p.photoPortrait ? (
+                      <img
+                        src={withBase(p.photoPortrait)}
+                        alt={`Portrait de ${p.nomComplet}`}
+                        class="w-full h-full object-cover object-top"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div class="w-full h-full flex items-center justify-center font-display font-extrabold text-2xl text-white">
+                        {p.nomComplet
+                          .split(' ')
+                          .map((w) => w[0])
+                          .slice(0, 2)
+                          .join('')}
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="min-w-0">
+                    {p.statutInternational && (
+                      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-auber-red bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded mb-1.5">
+                        {p.statutInternational}
+                      </span>
+                    )}
+                    <h2 class="font-display font-extrabold text-3xl text-auber-blue uppercase leading-none">
+                      {p.nomComplet}
+                    </h2>
+                    <p class="text-xs font-sans font-semibold text-ink-dark mt-1">
+                      {p.poste} <span class="text-ink-muted font-normal">• {p.clubActuelOuMarquant}</span>
+                    </p>
+                    {p.passageCma && (
+                      <p class="font-mono text-[11px] text-auber-blue/80 mt-1">
+                        ★ {p.passageCma}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <!-- Key Official Stats Strip -->
+                {p.statsCles.length > 0 && (
+                  <div class="grid grid-cols-3 gap-2.5 bg-court-surface border border-hairline rounded-lg p-3 text-center tabular-nums">
+                    {p.statsCles.map((stat, sIdx) => (
+                      <div class="px-1">
+                        <span
+                          class={`block font-display font-extrabold text-xl sm:text-2xl leading-tight ${
+                            sIdx === 0 ? 'text-auber-red' : 'text-auber-blue'
+                          }`}
+                        >
+                          {stat.valeur}
+                        </span>
+                        <span class="block font-mono text-[10px] uppercase tracking-wide text-ink-muted mt-0.5 leading-tight">
+                          {stat.libelle}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <!-- Bio -->
+                <p class="text-sm text-ink-muted leading-relaxed">
+                  {p.bioCourte}
+                </p>
+
+                <!-- Palmares -->
+                {p.palmares.length > 0 && (
+                  <div class="pt-3 border-t border-hairline">
+                    <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-auber-blue mb-2">
+                      Faits marquants &amp; Palmarès
+                    </p>
+                    <ul class="space-y-1 text-xs text-ink-dark">
+                      {p.palmares.map((item) => (
+                        <li class="flex items-start gap-2">
+                          <span class="text-auber-red font-bold leading-5" aria-hidden="true">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <!-- Footer: Club Trail + Official Link -->
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                {p.clubsParcours.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5">
+                    {p.clubsParcours.slice(0, 4).map((club) => (
+                      <span
+                        class={`font-mono text-[10px] px-2 py-0.5 rounded border ${
+                          club.toLowerCase().includes('aubervilliers') || club.toLowerCase().includes('cma')
+                            ? 'bg-auber-blue text-white border-auber-blue font-bold'
+                            : 'bg-court-surface text-ink-muted border-hairline'
+                        }`}
+                      >
+                        {club}
+                      </span>
+                    ))}
+                    {p.clubsParcours.length > 4 && (
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-court-surface text-ink-muted border border-hairline">
+                        +{p.clubsParcours.length - 4}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {p.sourceStatsUrl && (
+                  <a
+                    href={p.sourceStatsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-auber-blue hover:text-auber-red transition-colors shrink-0"
+                  >
+                    <span>{p.sourceStatsLabel || 'Stats FFHandball'}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Source Note & CTA Banner -->
+      <div class="bg-auber-blue text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold">
+            La relève commence à Aubervilliers
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase mt-1">
+            Envie de porter le maillot du CMA Handball ?
+          </h2>
+          <p class="text-sm text-slate-200 mt-1 max-w-2xl">
+            Du BabyHand à la Nationale 1 Féminine, venez écrire votre propre parcours au Gymnase
+            Guy Môquet.
+          </p>
+          <p class="text-[11px] font-mono text-slate-300/80 mt-2">
+            Données sportives issues des fiches publiques FFHandball, LFH, LNH et EHF — modifiables dans Pages CMS &gt; Ils sont passés par chez nous.
+          </p>
+        </div>
+        <a
+          href={withBase('/rejoindre')}
+          class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-5 py-3 rounded shadow shrink-0 transition-colors"
+        >
+          Rejoindre le club →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

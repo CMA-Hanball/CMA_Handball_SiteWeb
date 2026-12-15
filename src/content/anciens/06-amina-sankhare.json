@@ -1,0 +1,31 @@
+{
+  "ordreAffichage": 6,
+  "nomComplet": "Amina Sankharé",
+  "statutInternational": "Internationale Sénégalaise",
+  "poste": "Arrière Gauche / Demi-Centre",
+  "clubActuelOuMarquant": "Fleury Loiret Handball (Ligue Butagaz Énergie)",
+  "passageCma": "Née à Aubervilliers • Formée au CMA (13 à 19 ans)",
+  "photoPortrait": "/images/anciens/amina-sankhare.jpg",
+  "statsCles": [
+    { "valeur": "6 ans", "libelle": "Formation au CMA" },
+    { "valeur": "D1 LBE", "libelle": "Fleury Loiret HB" },
+    { "valeur": "2×", "libelle": "Vice-championne D2F" }
+  ],
+  "clubsParcours": [
+    "CM Aubervilliers",
+    "Le Havre AC Handball",
+    "EAL Abbeville",
+    "Saint-Amand Handball",
+    "Cergy Handball",
+    "Chambray Touraine HB",
+    "Fleury Loiret Handball"
+  ],
+  "palmares": [
+    "Internationale Sénégalaise (Lionnes du Sénégal — Championnats d'Afrique & TQO)",
+    "Mondial Junior U20 avec l'Équipe de France (2008)",
+    "Vice-championne de France de Division 2 Féminine (2012, 2016)"
+  ],
+  "bioCourte": "Née à Aubervilliers et formée au CMA Handball de 13 à 19 ans, Amina Sankharé a disputé le Mondial Junior U20 avec les Bleues avant de devenir cadre de la sélection nationale du Sénégal et capitaine de combat en Ligue Butagaz Énergie avec Fleury Loiret.",
+  "sourceStatsUrl": "https://ligue-feminine-handball.fr/",
+  "sourceStatsLabel": "Ligue Féminine de Handball"
+}

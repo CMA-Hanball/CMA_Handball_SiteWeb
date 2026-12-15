@@ -1,0 +1,25 @@
+{
+  "ordreAffichage": 9,
+  "nomComplet": "Ludovic Léandry",
+  "statutInternational": "Filière Nationale Élite FFHB",
+  "poste": "Joueur de Champ — Nationale 1 Masculine",
+  "clubActuelOuMarquant": "Élite Val d'Oise / Saint-Gratien-Sannois (N1M)",
+  "passageCma": "Passé par le CMA Handball",
+  "photoPortrait": "/images/anciens/ludovic-leandry.jpg",
+  "statsCles": [
+    { "valeur": "N1M", "libelle": "Nationale 1 Élite FFHB" },
+    { "valeur": "#90", "libelle": "Numéro emblématique" },
+    { "valeur": "IDF", "libelle": "Formé en Seine-Saint-Denis" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Saint-Gratien-Sannois / Élite Val d'Oise (N1M)"
+  ],
+  "palmares": [
+    "Plusieurs saisons en Nationale 1 Masculine Élite (FFHandball) avec Élite Val d'Oise",
+    "Parcours référence de la filière masculine formée à Aubervilliers"
+  ],
+  "bioCourte": "Issu du handball albertivillarien, Ludovic Léandry s'est durablement imposé au niveau national masculin FFHandball sous les couleurs de Saint-Gratien-Sannois / Élite Val d'Oise en Nationale 1.",
+  "sourceStatsUrl": "https://www.ffhandball.fr/",
+  "sourceStatsLabel": "Championnats Nationaux FFHandball"
+}

@@ -39,6 +39,13 @@ media:
     categories: [image]
     rename: safe
 
+  - name: anciens
+    label: "Portraits Anciens Joueurs"
+    input: public/images/anciens
+    output: /images/anciens
+    categories: [image]
+    rename: safe
+
   - name: documents
     label: "Documents & Kits Presse"
     input: public/documents
@@ -724,3 +731,81 @@ content:
       - name: body
         label: "Contenu du Communiqué"
         type: rich-text
+
+  # ----------------------------------------------------------------------------
+  # 11. ILS SONT PASSÉS PAR CHEZ NOUS (ANCIENS DU CMA HANDBALL)
+  # ----------------------------------------------------------------------------
+  - name: anciens
+    label: "Ils sont passés par chez nous"
+    description: "Mettez à l'honneur les joueuses et joueurs formés ou passés par le CMA Handball qui brillent au niveau national et international."
+    type: collection
+    path: src/content/anciens
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [ordreAffichage, nomComplet, statutInternational, clubActuelOuMarquant]
+      primary: nomComplet
+      sort: [ordreAffichage]
+    fields:
+      - name: ordreAffichage
+        label: "Ordre d'Affichage (1 en premier)"
+        type: number
+        default: 10
+      - name: nomComplet
+        label: "Prénom et Nom"
+        type: string
+        required: true
+      - name: statutInternational
+        label: "Sélection / Statut International (ex: Internationale Française)"
+        type: string
+      - name: poste
+        label: "Poste"
+        type: string
+        required: true
+      - name: clubActuelOuMarquant
+        label: "Club Marquant / Actuel"
+        type: string
+        required: true
+      - name: passageCma
+        label: "Passage au CMA Handball (Optionnel)"
+        type: string
+      - name: photoPortrait
+        label: "Portrait [Upload Here]"
+        type: image
+        options:
+          media: anciens
+      - name: statsCles
+        label: "Statistiques Clés (FFHandball / LFH / LNH / Sélection)"
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{fields.valeur} — {fields.libelle}"
+        fields:
+          - name: valeur
+            label: "Chiffre (ex: 273, 188 buts, 60%)"
+            type: string
+            required: true
+          - name: libelle
+            label: "Intitulé (ex: Sélections France, Buts N1M 25-26)"
+            type: string
+            required: true
+      - name: clubsParcours
+        label: "Clubs du Parcours"
+        type: string
+        list: true
+      - name: palmares
+        label: "Palmarès & Distinctions"
+        type: string
+        list: true
+      - name: bioCourte
+        label: "Présentation & Parcours"
+        type: text
+        required: true
+      - name: sourceStatsUrl
+        label: "Lien Fiche Officielle (FFHandball / LFH / LNH)"
+        type: string
+      - name: sourceStatsLabel
+        label: "Libellé du Lien (ex: Fiche FFHandball)"
+        type: string
+

@@ -1,0 +1,27 @@
+{
+  "ordreAffichage": 4,
+  "nomComplet": "Ilyes Brahimi",
+  "statutInternational": "Ancien Proligue LNH • Meilleur Buteur N1M",
+  "poste": "Ailier Gauche (1m81)",
+  "clubActuelOuMarquant": "Tremblay-en-France HB / HBC Livry-Gargan",
+  "passageCma": "Passé par le CMA Handball",
+  "photoPortrait": "/images/anciens/ilyes-brahimi.jpg",
+  "statsCles": [
+    { "valeur": "188 buts", "libelle": "1er buteur N1M 25–26" },
+    { "valeur": "7,8 / m", "libelle": "Moyenne N1M 25–26" },
+    { "valeur": "158 buts", "libelle": "1er buteur N1M 24–25" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Tremblay-en-France Handball (LNH 2019–2023)",
+    "HBC Livry-Gargan (N1M / N2M)"
+  ],
+  "palmares": [
+    "Meilleur buteur de Nationale 1 Masculine Poule 2 en 2025–2026 (188 buts — FFHandball)",
+    "Meilleur buteur de Nationale 1 Masculine Poule 3 en 2024–2025 (158 buts — FFHandball)",
+    "4 saisons au niveau professionnel LNH avec Tremblay-en-France (2019–2023)"
+  ],
+  "bioCourte": "Ailier gauche redoutable passé par Aubervilliers puis par les rangs professionnels de Tremblay-en-France en Proligue LNH, Ilyes Brahimi s'est illustré deux saisons de suite au sommet du classement des buteurs FFHandball en Nationale 1 Masculine.",
+  "sourceStatsUrl": "https://www.lnh.fr/lnh/joueurs/ilyes-brahimi",
+  "sourceStatsLabel": "Fiche Officielle LNH"
+}

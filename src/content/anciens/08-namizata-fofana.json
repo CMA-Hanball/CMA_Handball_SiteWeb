@@ -1,0 +1,27 @@
+{
+  "ordreAffichage": 8,
+  "nomComplet": "Namizata Fofana",
+  "statutInternational": "Internationale Guinéenne",
+  "poste": "Ailière Droite",
+  "clubActuelOuMarquant": "Paris 92 (LBE & EHF) / Noisy-le-Grand HB",
+  "passageCma": "Passée par le CMA Handball",
+  "photoPortrait": "/images/anciens/namizata-fofana.jpg",
+  "statsCles": [
+    { "valeur": "4 saisons", "libelle": "D1 LBE avec Paris 92" },
+    { "valeur": "19 buts", "libelle": "EHF European League" },
+    { "valeur": "N1F 26–27", "libelle": "Championnat FFHB" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Paris 92 (Ligue Butagaz Énergie 2021–2025)",
+    "Noisy-le-Grand Handball (N1F 2026–2027)"
+  ],
+  "palmares": [
+    "Internationale Guinéenne (sélection nationale A)",
+    "4 saisons en Ligue Butagaz Énergie (D1F) avec Paris 92",
+    "Participante à l'EHF European League (13 buts en 2022–2023, 6 buts en 2021–2022)"
+  ],
+  "bioCourte": "Ailière droite vive et engagée ayant porté le maillot du CMA Handball, Namizata Fofana a franchi les marches jusqu'à la Ligue Butagaz Énergie et la Coupe d'Europe EHF avec Paris 92 tout en défendant les couleurs de la Guinée.",
+  "sourceStatsUrl": "https://www.eurohandball.com/en/player/WiXEo9xzroi7tcUiQ0Skdw/Namizata-Fofana/",
+  "sourceStatsLabel": "Fiche Officielle EHF"
+}

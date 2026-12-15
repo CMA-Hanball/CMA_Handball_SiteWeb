@@ -3,7 +3,7 @@ nomEquipe: "Loisir & Handfit Santé"
 categorieDivision: "Pratique Mixte Non-Compétitive & Sport-Santé"
 pole: "loisir"
 entraineurPrincipal: "Animateur Certifié Handfit FFHB"
-photoOfficielleEquipe: ""
+photoOfficielleEquipe: "/images/uploads/placeholder-handball.jpg"
 ordreAffichage: 5
 creneauxEntrainement:
   - jour: "Lundi"

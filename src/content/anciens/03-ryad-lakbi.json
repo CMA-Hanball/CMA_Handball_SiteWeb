@@ -1,0 +1,28 @@
+{
+  "ordreAffichage": 3,
+  "nomComplet": "Ryad Lakbi",
+  "statutInternational": "International Marocain",
+  "poste": "Ailier Gauche (1m78)",
+  "clubActuelOuMarquant": "Tremblay-en-France HB / Caen HB / AS St-Ouen-l'Aumône",
+  "passageCma": "Formé au CMA Handball",
+  "photoPortrait": "/images/anciens/ryad-lakbi.jpg",
+  "statsCles": [
+    { "valeur": "157 buts", "libelle": "N1M FFHB 2025–26" },
+    { "valeur": "24", "libelle": "Matchs N1M 2025–26" },
+    { "valeur": "6,5 / m", "libelle": "Moyenne buts/match" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Tremblay-en-France HB (Starligue / Proligue)",
+    "Caen Handball (Proligue)",
+    "AS Saint-Ouen-l'Aumône (N1M)"
+  ],
+  "palmares": [
+    "International Marocain (sélection nationale A)",
+    "7 saisons en championnats professionnels LNH (2017–2024)",
+    "Top 10 des meilleurs buteurs de Nationale 1 Masculine Poule 2 (2025–2026)"
+  ],
+  "bioCourte": "Ailier gauche explosif formé à Aubervilliers, Ryad Lakbi a évolué pendant sept saisons dans les championnats professionnels LNH (Tremblay-en-France et Caen) tout en représentant la sélection nationale du Maroc, avant de briller comme finisseur majeur en N1M.",
+  "sourceStatsUrl": "https://www.lnh.fr/lnh/joueurs/ryad-lakbi",
+  "sourceStatsLabel": "Fiche Officielle LNH"
+}

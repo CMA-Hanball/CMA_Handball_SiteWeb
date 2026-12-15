@@ -77,14 +77,12 @@
 
 .heritage-bg-slide {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.035);
   transform-origin: center top;
-  filter: blur(4px);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform, filter;
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .heritage-bg-slide img {
@@ -94,7 +92,6 @@
 .heritage-bg-slide.is-active {
   opacity: 1;
   transform: scale(1.0);
-  filter: blur(0px);
 }
 
 .heritage-bg-slide.is-active img {
@@ -104,21 +101,24 @@
 .heritage-bg-slide.is-exiting {
   opacity: 0;
   transform: scale(0.99);
-  filter: blur(4px);
 }
 
-/* Floating Story Step Panels */
+/* Floating Story Step Panels — always legible when scrolling forwards or backwards */
 .heritage-step-card {
-  opacity: 0.22;
-  transform: translate3d(0, 32px, 0) scale(0.96);
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(0.99);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .heritage-step-card.is-active {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 24px 48px -12px rgba(9, 14, 41, 0.72);
 }
 
 /* Scroll-Reveal Cards Across Sections */

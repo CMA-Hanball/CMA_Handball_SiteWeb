@@ -1,0 +1,31 @@
+{
+  "ordreAffichage": 2,
+  "nomComplet": "Kalidiatou Niakaté",
+  "statutInternational": "Internationale Française",
+  "poste": "Arrière Gauche",
+  "clubActuelOuMarquant": "Brest Bretagne Handball / CSM Bucarest / Budućnost",
+  "passageCma": "Passée par le CMA Handball (formation Aubervilliers)",
+  "photoPortrait": "/images/anciens/kalidiatou-niakate.jpg",
+  "statsCles": [
+    { "valeur": "61", "libelle": "Sélections FFHB" },
+    { "valeur": "79", "libelle": "Buts en Bleue" },
+    { "valeur": "265 buts", "libelle": "En 85 matchs (Brest)" }
+  ],
+  "clubsParcours": [
+    "CMA Handball",
+    "Issy Paris Hand",
+    "Nantes Atlantique HB",
+    "Brest Bretagne Handball",
+    "CSM Bucarest",
+    "ŽRK Budućnost Podgorica"
+  ],
+  "palmares": [
+    "Championne olympique (Tokyo 2020)",
+    "Championne du monde (2017) • Vice-championne du monde (2021)",
+    "Championne d'Europe (2018) • Vice-championne d'Europe (2020)",
+    "Championne de France & Coupe de France (2021) • Finaliste Ligue des Champions (2021)"
+  ],
+  "bioCourte": "Formée à Aubervilliers avant de rejoindre l'élite française et européenne, Kalidiatou Niakaté a conquis tous les titres majeurs avec l'Équipe de France et s'est illustrée en Ligue des Champions avec Brest, Bucarest et Budućnost.",
+  "sourceStatsUrl": "https://www.ffhandball.fr/collectif/kalidiatou-niakate/",
+  "sourceStatsLabel": "Fiche Officielle FFHandball"
+}
