@@ -138,6 +138,22 @@ content:
         label: "URL Formulaire Newsletter Brevo (Optionnel)"
         type: string
         description: "URL d'inscription fournie par votre compte Brevo pour la newsletter."
+      - name: googleCalendarMatchsEmbedUrl
+        label: "URL Intégration Google Agenda — Matchs (Optionnel)"
+        type: string
+        description: "Lien public d'intégration iframe Google Workspace Agenda pour le calendrier des matchs."
+      - name: googleCalendarEntrainementsEmbedUrl
+        label: "URL Intégration Google Agenda — Entraînements (Optionnel)"
+        type: string
+        description: "Lien public d'intégration iframe Google Workspace Agenda pour les créneaux d'entraînements."
+      - name: googleSiteVerification
+        label: "Code de Vérification Google Search Console (Optionnel)"
+        type: string
+        description: "Valeur du content de la balise meta google-site-verification."
+      - name: bingSiteVerification
+        label: "Code de Vérification Bing Webmaster Tools (Optionnel)"
+        type: string
+        description: "Valeur du content de la balise meta msvalidate.01 (Bing / DuckDuckGo)."
       - name: codeCouleurPrimaire
         label: "Couleur Primaire (Bleu Aubervilliers Hex)"
         type: string

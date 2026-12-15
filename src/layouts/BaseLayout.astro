@@ -10,6 +10,11 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const brand = getBrandConfig();
@@ -18,15 +23,81 @@ const activeLogo = withBase(rawLogo);
 
 const {
   title,
-  description = "Site officiel du Club Municipal d'Aubervilliers de Handball (CMA Handball) — Nationale 1 Féminine, formation jeunesse, École de Hand et Handfit depuis 1945.",
+  description = "Site officiel du Club Municipal d'Aubervilliers de Handball (CMA Handball) — Club de handball 93 en Seine-Saint-Denis : Nationale 1 Féminine, école de hand Aubervilliers, formation jeunesse et Handfit au Gymnase Guy Môquet depuis 1945.",
   ogImage = brand.afficheHeroDefaut || rawLogo,
+  ogImageAlt = `${brand.clubName} — Gymnase Guy Môquet, Aubervilliers`,
+  ogType = 'website',
+  publishedTime,
+  noindex = false,
+  structuredData,
 } = Astro.props;
 
-const resolvedOgImage = withBase(ogImage);
-const canonicalURL = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).toString()
-  : Astro.url.href;
+const siteBase = Astro.site ?? new URL('https://aubervilliershandball.fr');
+const siteOrigin = siteBase.origin;
+const canonicalURL = new URL(Astro.url.pathname, siteBase).toString();
+const resolvedOgImage = new URL(withBase(ogImage), siteBase).toString();
+const resolvedLogoUrl = new URL(activeLogo, siteBase).toString();
 const faviconHref = withBase(brand.faviconActif || '/favicon.svg');
+
+const sameAsLinks = [
+  brand.helloAssoBilletterieUrl,
+  'https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-32608/',
+].filter(Boolean);
+
+const clubStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': ['SportsClub', 'SportsOrganization'],
+  '@id': `${siteOrigin}/#organization`,
+  name: brand.clubName,
+  alternateName: [brand.clubShortName, 'CMA Handball Aubervilliers'],
+  url: `${siteOrigin}/`,
+  sport: 'Handball',
+  email: 'contact@aubervilliershandball.fr',
+  foundingDate: '1945',
+  description:
+    "Club Municipal d'Aubervilliers de Handball (CMA Handball) — Nationale 1 Féminine, équipes séniors, filière jeunes, école de hand et Handfit au Gymnase Guy Môquet à Aubervilliers (93).",
+  logo: {
+    '@type': 'ImageObject',
+    url: resolvedLogoUrl,
+  },
+  image: resolvedOgImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Gymnase Guy Môquet, 10 Rue Édouard Poisson',
+    addressLocality: 'Aubervilliers',
+    postalCode: '93300',
+    addressRegion: 'Île-de-France',
+    addressCountry: 'FR',
+  },
+  location: {
+    '@type': 'Place',
+    name: 'Gymnase Guy Môquet',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '10 Rue Édouard Poisson',
+      addressLocality: 'Aubervilliers',
+      postalCode: '93300',
+      addressRegion: 'Île-de-France',
+      addressCountry: 'FR',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 48.9114,
+      longitude: 2.3822,
+    },
+  },
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Aubervilliers, Seine-Saint-Denis (93), Île-de-France',
+  },
+  sameAs: sameAsLinks,
+};
+
+const extraJsonLdList = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
 ---
 
 <!DOCTYPE html>
@@ -39,6 +110,13 @@ const faviconHref = withBase(brand.faviconActif || '/favicon.svg');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content={brand.codeCouleurPrimaire} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {brand.googleSiteVerification && (
+      <meta name="google-site-verification" content={brand.googleSiteVerification} />
+    )}
+    {brand.bingSiteVerification && (
+      <meta name="msvalidate.01" content={brand.bingSiteVerification} />
+    )}
     <link rel="icon" href={faviconHref} />
     <link rel="apple-touch-icon" href={activeLogo} />
     <link rel="canonical" href={canonicalURL} />
@@ -47,18 +125,29 @@ const faviconHref = withBase(brand.faviconActif || '/favicon.svg');
 
     <!-- Open Graph / Réseaux Sociaux -->
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={brand.clubName} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={`${title} | ${brand.clubShortName}`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | ${brand.clubShortName}`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Données Structurées JSON-LD (Schema.org) -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(clubStructuredData)} />
+    {extraJsonLdList.map((schemaObj) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaObj)} />
+    ))}
   </head>
   <body class="flex flex-col min-h-screen bg-court-white text-ink-dark">
     <a

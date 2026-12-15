@@ -6,6 +6,8 @@ import BrandSlot from '../../components/BrandSlot.astro';
 import { formatDateFr, formatShortDateFr } from '../../utils/fixtures';
 import { withBase } from '../../utils/paths';
 
+import { getBrandConfig, resolveClubLogo } from '../../utils/branding';
+
 export async function getStaticPaths() {
   const articles = await getCollection('actualites');
   return articles.map((article) => ({
@@ -16,6 +18,44 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+const brand = getBrandConfig();
+const { src: rawLogo } = resolveClubLogo('primary');
+const siteBase = Astro.site ?? new URL('https://aubervilliershandball.fr');
+const articleUrl = new URL(Astro.url.pathname, siteBase).toString();
+const articleImageUrl = new URL(
+  withBase(article.data.imageCouverture || brand.afficheHeroDefaut || rawLogo),
+  siteBase
+).toString();
+const publisherLogoUrl = new URL(withBase(rawLogo), siteBase).toString();
+
+const newsArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: article.data.titre,
+  description: article.data.resume,
+  datePublished: article.data.datePublication.toISOString(),
+  dateModified: article.data.datePublication.toISOString(),
+  inLanguage: 'fr-FR',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': articleUrl,
+  },
+  image: [articleImageUrl],
+  author: {
+    '@type': 'Organization',
+    name: article.data.auteur || brand.clubName,
+    url: `${siteBase.origin}/`,
+  },
+  publisher: {
+    '@type': 'SportsOrganization',
+    name: brand.clubName,
+    url: `${siteBase.origin}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: publisherLogoUrl,
+    },
+  },
+};
 
 const related = (await getCollection('actualites'))
   .filter((a) => a.data.estPublie && a.id !== article.id)
@@ -34,6 +74,10 @@ const categoryLabels: Record<string, string> = {
   title={article.data.titre}
   description={article.data.resume}
   ogImage={article.data.imageCouverture}
+  ogImageAlt={article.data.legendeImage || article.data.titre}
+  ogType="article"
+  publishedTime={article.data.datePublication.toISOString()}
+  structuredData={newsArticleSchema}
 >
   <article>
     <header class="bg-auber-blue text-white py-12 border-b-4 border-auber-red">

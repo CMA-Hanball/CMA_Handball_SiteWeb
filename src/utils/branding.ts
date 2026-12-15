@@ -20,6 +20,10 @@ export interface BrandConfig {
   helloAssoBilletterieUrl: string;
   helloAssoBilletterieWidgetUrl: string;
   brevoFormActionUrl: string;
+  googleCalendarMatchsEmbedUrl: string;
+  googleCalendarEntrainementsEmbedUrl: string;
+  googleSiteVerification: string;
+  bingSiteVerification: string;
   codeCouleurPrimaire: string;
   codeCouleurAccent: string;
 }
@@ -47,11 +51,13 @@ export function getBrandConfig(): BrandConfig {
     emailInscriptions: cleanPath(cfg.emailInscriptions) || DEFAULT_INSCRIPTION_EMAIL,
     helloAssoBilletterieUrl:
       cleanPath(cfg.helloAssoBilletterieUrl) ||
-      'https://www.helloasso.com/associations/cma-handball/evenements',
-    helloAssoBilletterieWidgetUrl:
-      cleanPath(cfg.helloAssoBilletterieWidgetUrl) ||
-      'https://www.helloasso.com/associations/cma-handball/evenements/championnat-nationale-1-feminine/widget',
+      'https://www.helloasso.com/associations/club-municipal-d-aubervilliers-de-handball',
+    helloAssoBilletterieWidgetUrl: cleanPath(cfg.helloAssoBilletterieWidgetUrl),
     brevoFormActionUrl: cleanPath(cfg.brevoFormActionUrl),
+    googleCalendarMatchsEmbedUrl: cleanPath(cfg.googleCalendarMatchsEmbedUrl),
+    googleCalendarEntrainementsEmbedUrl: cleanPath(cfg.googleCalendarEntrainementsEmbedUrl),
+    googleSiteVerification: cleanPath(cfg.googleSiteVerification),
+    bingSiteVerification: cleanPath(cfg.bingSiteVerification),
     codeCouleurPrimaire: cleanPath(cfg.codeCouleurPrimaire) || '#1D2B64',
     codeCouleurAccent: cleanPath(cfg.codeCouleurAccent) || '#E11D48',
   };

@@ -4,10 +4,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HelloAssoWidget from '../components/HelloAssoWidget.astro';
 import { getBrandConfig } from '../utils/branding';
 import { getUnifiedFixtures, pickNextHomeMatch, formatDateFr, formatTimeFr } from '../utils/fixtures';
+import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
 const matches = await getUnifiedFixtures();
 const nextHome = pickNextHomeMatch(matches);
+const siteBase = Astro.site ?? new URL('https://aubervilliershandball.fr');
+const heroImageUrl = new URL(withBase(brand.afficheHeroDefaut), siteBase).toString();
+
+const ticketEventsSchema = matches
+  .filter((m) => m.statut !== 'FINISHED' && m.isAubervilliersHome)
+  .slice(0, 5)
+  .map((m) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    name: `${m.equipeDomicile} vs ${m.equipeExterieur} — ${m.division}`,
+    sport: 'Handball',
+    startDate: m.dateIso,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true,
+    image: [heroImageUrl],
+    description: `Match à domicile de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet à Aubervilliers (93). Entrée 100% gratuite sur réservation HelloAsso.`,
+    location: {
+      '@type': 'Place',
+      name: 'Gymnase Guy Môquet',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '10 Rue Édouard Poisson',
+        addressLocality: 'Aubervilliers',
+        postalCode: '93300',
+        addressRegion: 'Île-de-France',
+        addressCountry: 'FR',
+      },
+    },
+    homeTeam: { '@type': 'SportsTeam', name: m.equipeDomicile },
+    awayTeam: { '@type': 'SportsTeam', name: m.equipeExterieur },
+    organizer: {
+      '@type': 'SportsOrganization',
+      name: brand.clubName,
+      url: `${siteBase.origin}/`,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: m.ticketUrl || brand.helloAssoBilletterieUrl,
+      price: '0',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    },
+  }));
 
 const avantages = [
   {
@@ -29,8 +74,9 @@ const avantages = [
 ---
 
 <BaseLayout
-  title="Billetterie Gratuite N1F"
-  description="Entrée 100% gratuite aux matchs à domicile de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet (10 Rue Édouard Poisson, Aubervilliers). Réservez votre billet gratuit sur HelloAsso."
+  title="Billetterie Gratuite N1F — Matchs à Guy Môquet"
+  description="Entrée 100% gratuite aux matchs de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet (10 Rue Édouard Poisson, 93300 Aubervilliers). Réservez votre billet gratuit sur HelloAsso."
+  structuredData={ticketEventsSchema}
 >
   <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

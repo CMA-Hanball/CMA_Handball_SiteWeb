@@ -37,14 +37,41 @@ const {
   </div>
 
   <div class="relative bg-white">
-    <iframe
-      title={title}
-      src={widgetUrl}
-      loading="lazy"
-      class="w-full border-0"
-      style={`height: ${height}px;`}
-      allow="payment"
-    ></iframe>
+    {widgetUrl ? (
+      <iframe
+        title={title}
+        src={widgetUrl}
+        loading="lazy"
+        class="w-full border-0"
+        style={`height: ${height}px;`}
+        allow="payment"
+      ></iframe>
+    ) : (
+      <div class="p-8 sm:p-12 text-center space-y-5 bg-gradient-to-b from-white to-court-surface">
+        <span class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+          Entrée 100% Gratuite • Gymnase Guy Môquet
+        </span>
+        <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-auber-blue uppercase">
+          Accédez à la Page Officielle HelloAsso du CMA Handball
+        </h3>
+        <p class="text-sm text-ink-muted max-w-xl mx-auto leading-relaxed">
+          Retrouvez nos réservations gratuites de billets pour les rencontres à domicile de
+          Nationale 1 Féminine et nos prochains événements associatifs directement sur notre espace
+          officiel HelloAsso.
+        </p>
+        <div class="pt-1">
+          <a
+            href={directUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-base px-6 py-3.5 rounded shadow transition-colors"
+          >
+            <span>Ouvrir la billetterie gratuite HelloAsso</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    )}
   </div>
 
   <div class="bg-court-surface px-5 py-3 border-t border-hairline text-xs text-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">

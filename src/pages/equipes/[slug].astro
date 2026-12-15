@@ -41,8 +41,10 @@ const roleLabels: Record<string, string> = {
 ---
 
 <BaseLayout
-  title={team.data.nomEquipe}
-  description={`${team.data.nomEquipe} (${team.data.categorieDivision}) — Effectif, biographies, encadrement et horaires d'entraînement au Gymnase Guy Môquet.`}
+  title={`${team.data.nomEquipe} — Handball Aubervilliers`}
+  description={`${team.data.nomEquipe} (${team.data.categorieDivision}) au CMA Handball d'Aubervilliers (93) : effectif, encadrement et horaires d'entraînement au Gymnase Guy Môquet.`}
+  ogImage={team.data.photoOfficielleEquipe}
+  ogImageAlt={`Équipe ${team.data.nomEquipe} — CMA Handball Aubervilliers`}
 >
   <!-- Team Header -->
   <section class="bg-auber-blue text-white py-12 border-b-4 border-auber-red">

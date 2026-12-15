@@ -5,7 +5,11 @@ import BrandLogo from '../components/BrandLogo.astro';
 import { withBase } from '../utils/paths';
 ---
 
-<BaseLayout title="Page introuvable">
+<BaseLayout
+  title="Page introuvable (404)"
+  description="Cette page du site du CMA Handball Aubervilliers est introuvable."
+  noindex={true}
+>
   <section class="py-24 bg-court-surface">
     <div class="max-w-xl mx-auto px-4 text-center space-y-6">
       <BrandLogo variant="primary" sizeClass="h-24 w-24 mx-auto" showBadgeOnDark={false} />

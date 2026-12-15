@@ -10,9 +10,13 @@
   "kitPresseArchiveZip": "",
   "dossierSponsoringPdf": "",
   "emailInscriptions": "5893008@idf.ffhandball.net",
-  "helloAssoBilletterieUrl": "https://www.helloasso.com/associations/cma-handball/evenements",
-  "helloAssoBilletterieWidgetUrl": "https://www.helloasso.com/associations/cma-handball/evenements/championnat-nationale-1-feminine/widget",
+  "helloAssoBilletterieUrl": "https://www.helloasso.com/associations/club-municipal-d-aubervilliers-de-handball",
+  "helloAssoBilletterieWidgetUrl": "",
   "brevoFormActionUrl": "",
+  "googleCalendarMatchsEmbedUrl": "",
+  "googleCalendarEntrainementsEmbedUrl": "",
+  "googleSiteVerification": "",
+  "bingSiteVerification": "",
   "codeCouleurPrimaire": "#1D2B64",
   "codeCouleurAccent": "#E11D48"
 }

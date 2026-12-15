@@ -8,13 +8,67 @@ import {
   formatTimeFr,
 } from '../utils/fixtures';
 import { buildGoogleCalendarUrl } from '../utils/calendar';
+import { getBrandConfig } from '../utils/branding';
+import { withBase } from '../utils/paths';
 
+const brand = getBrandConfig();
 const matches = await getUnifiedFixtures();
+const siteBase = Astro.site ?? new URL('https://aubervilliershandball.fr');
+const heroImageUrl = new URL(withBase(brand.afficheHeroDefaut), siteBase).toString();
+
+const upcomingHomeEvents = matches
+  .filter((m) => m.statut !== 'FINISHED' && m.isAubervilliersHome)
+  .slice(0, 8)
+  .map((m) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    name: `${m.equipeDomicile} vs ${m.equipeExterieur} (${m.division}${m.journee ? ` — J${m.journee}` : ''})`,
+    sport: 'Handball',
+    startDate: m.dateIso,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true,
+    image: [heroImageUrl],
+    description: `Rencontre à domicile du Club Municipal d'Aubervilliers de Handball en ${m.division} au Gymnase Guy Môquet (Aubervilliers, 93). Entrée gratuite sur réservation HelloAsso.`,
+    location: {
+      '@type': 'Place',
+      name: 'Gymnase Guy Môquet',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '10 Rue Édouard Poisson',
+        addressLocality: 'Aubervilliers',
+        postalCode: '93300',
+        addressRegion: 'Île-de-France',
+        addressCountry: 'FR',
+      },
+    },
+    homeTeam: {
+      '@type': 'SportsTeam',
+      name: m.equipeDomicile,
+    },
+    awayTeam: {
+      '@type': 'SportsTeam',
+      name: m.equipeExterieur,
+    },
+    organizer: {
+      '@type': 'SportsOrganization',
+      name: brand.clubName,
+      url: `${siteBase.origin}/`,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: m.ticketUrl || brand.helloAssoBilletterieUrl,
+      price: '0',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    },
+  }));
 ---
 
 <BaseLayout
-  title="Calendrier & Résultats"
-  description="Calendrier complet, scores officiels FFHandball et billetterie HelloAsso des matchs du CMA Handball à domicile au Gymnase Guy Môquet et à l'extérieur."
+  title="Calendrier & Résultats Handball Aubervilliers (N1F)"
+  description="Calendrier complet 2026–2027, résultats officiels FFHandball et billetterie gratuite HelloAsso des matchs de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet à Aubervilliers (93)."
+  structuredData={upcomingHomeEvents}
 >
   <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,6 +225,47 @@ const matches = await getUnifiedFixtures();
         <StandingsTable compact={false} />
       </aside>
     </div>
+
+    {(brand.googleCalendarMatchsEmbedUrl || brand.googleCalendarEntrainementsEmbedUrl) && (
+      <div id="agendas-club" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-auber-red font-bold block">
+            Agendas Officiels Google Workspace
+          </span>
+          <h2 class="font-display font-extrabold text-3xl text-auber-blue uppercase mt-0.5">
+            Planning des Matchs &amp; Entraînements à Guy Môquet
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {brand.googleCalendarMatchsEmbedUrl && (
+            <div class="bg-white border border-hairline rounded-xl overflow-hidden shadow-editorial">
+              <div class="px-5 py-3 bg-auber-blue text-white font-display font-bold uppercase tracking-wider text-sm">
+                Agenda des Matchs — Toutes Catégories
+              </div>
+              <iframe
+                title="Agenda Google des matchs du CMA Handball Aubervilliers"
+                src={brand.googleCalendarMatchsEmbedUrl}
+                loading="lazy"
+                class="w-full h-[540px] border-0"
+              ></iframe>
+            </div>
+          )}
+          {brand.googleCalendarEntrainementsEmbedUrl && (
+            <div class="bg-white border border-hairline rounded-xl overflow-hidden shadow-editorial">
+              <div class="px-5 py-3 bg-auber-blue text-white font-display font-bold uppercase tracking-wider text-sm">
+                Agenda des Entraînements — Gymnase Guy Môquet
+              </div>
+              <iframe
+                title="Agenda Google des entraînements du CMA Handball Aubervilliers"
+                src={brand.googleCalendarEntrainementsEmbedUrl}
+                loading="lazy"
+                class="w-full h-[540px] border-0"
+              ></iframe>
+            </div>
+          )}
+        </div>
+      </div>
+    )}
   </section>
 </BaseLayout>
 
