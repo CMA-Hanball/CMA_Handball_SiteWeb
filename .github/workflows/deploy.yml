@@ -3,6 +3,12 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [ main ]
+  workflow_run:
+    workflows:
+      - "Synchronisation Billetterie HelloAsso"
+      - "Synchronisation Quotidienne FFHandball"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -17,10 +23,13 @@ concurrency:
 jobs:
   build:
     name: Compilation Statique Astro
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Initialisation Node.js 22
         uses: actions/setup-node@v4

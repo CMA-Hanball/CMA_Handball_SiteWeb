@@ -4,15 +4,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HelloAssoWidget from '../components/HelloAssoWidget.astro';
 import { getBrandConfig } from '../utils/branding';
 import { getUnifiedFixtures, pickNextHomeMatch, formatDateFr, formatTimeFr } from '../utils/fixtures';
+import {
+  getUpcomingHelloAssoEvents,
+  getHelloAssoSyncMeta,
+  formatHelloAssoPriceFr,
+  formatHelloAssoPlace,
+} from '../utils/helloasso';
 import { withBase } from '../utils/paths';
 
 const brand = getBrandConfig();
 const matches = await getUnifiedFixtures();
 const nextHome = pickNextHomeMatch(matches);
+const upcomingHelloAssoEvents = getUpcomingHelloAssoEvents();
+const helloAssoMeta = getHelloAssoSyncMeta();
+
 const siteBase = Astro.site ?? new URL('https://aubervilliershandball.fr');
 const heroImageUrl = new URL(withBase(brand.afficheHeroDefaut), siteBase).toString();
 
-const ticketEventsSchema = matches
+// Pick the default active HelloAsso event (prefer matched next home match, else soonest synced event)
+const activeEvent =
+  (nextHome?.helloAssoEventSlug
+    ? upcomingHelloAssoEvents.find((ev) => ev.formSlug === nextHome.helloAssoEventSlug)
+    : undefined) || upcomingHelloAssoEvents[0];
+
+const activeWidgetUrl =
+  activeEvent?.widgetFullUrl ||
+  nextHome?.ticketWidgetUrl ||
+  brand.helloAssoBilletterieWidgetUrl ||
+  '';
+
+const activeDirectUrl =
+  activeEvent?.url ||
+  nextHome?.ticketUrl ||
+  brand.helloAssoBilletterieUrl;
+
+const activeBadgeLabel = activeEvent
+  ? `${activeEvent.title} — ${formatHelloAssoPriceFr(activeEvent)}`
+  : 'Billet 100% Gratuit — Inscription Rapide via HelloAsso';
+
+const matchedEventSlugs = new Set(
+  matches.map((m) => m.helloAssoEventSlug).filter(Boolean) as string[]
+);
+
+const ticketEventsSchema: Record<string, unknown>[] = matches
   .filter((m) => m.statut !== 'FINISHED' && m.isAubervilliersHome)
   .slice(0, 5)
   .map((m) => ({
@@ -54,6 +88,48 @@ const ticketEventsSchema = matches
     },
   }));
 
+// Also expose non-match HelloAsso public events (tournois, galas, stages...) as Schema.org Event
+for (const ev of upcomingHelloAssoEvents) {
+  if (matchedEventSlugs.has(ev.formSlug)) continue;
+  ticketEventsSchema.push({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: ev.title,
+    startDate: ev.startDate || undefined,
+    endDate: ev.endDate || undefined,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: ev.isFree,
+    image: [ev.bannerUrl || heroImageUrl],
+    description:
+      ev.description ||
+      `Événement organisé par le Club Municipal d'Aubervilliers de Handball (CMA Handball) au Gymnase Guy Môquet à Aubervilliers.`,
+    location: {
+      '@type': 'Place',
+      name: ev.place?.name || 'Gymnase Guy Môquet',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: ev.place?.address || '10 Rue Édouard Poisson',
+        addressLocality: ev.place?.city || 'Aubervilliers',
+        postalCode: ev.place?.zipCode || '93300',
+        addressCountry: 'FR',
+      },
+    },
+    organizer: {
+      '@type': 'SportsOrganization',
+      name: brand.clubName,
+      url: `${siteBase.origin}/`,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: ev.url,
+      price: String((ev.minPriceCents || 0) / 100),
+      priceCurrency: ev.currency || 'EUR',
+      availability: 'https://schema.org/InStock',
+    },
+  });
+}
+
 const avantages = [
   {
     badge: '0 € — Pour Tous',
@@ -74,14 +150,14 @@ const avantages = [
 ---
 
 <BaseLayout
-  title="Billetterie Gratuite N1F — Matchs à Guy Môquet"
-  description="Entrée 100% gratuite aux matchs de Nationale 1 Féminine du CMA Handball au Gymnase Guy Môquet (10 Rue Édouard Poisson, 93300 Aubervilliers). Réservez votre billet gratuit sur HelloAsso."
+  title="Billetterie Gratuite N1F & Événements — Matchs à Guy Môquet"
+  description="Entrée 100% gratuite aux matchs de Nationale 1 Féminine et événements du CMA Handball au Gymnase Guy Môquet (10 Rue Édouard Poisson, 93300 Aubervilliers). Réservez votre billet sur HelloAsso."
   structuredData={ticketEventsSchema}
 >
   <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs uppercase tracking-widest font-bold px-3 py-1 rounded mb-3">
-        Entrée 100% Gratuite • Sur Inscription HelloAsso
+        Entrée 100% Gratuite • Synchronisé avec HelloAsso
       </div>
       <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
         Réservez Votre Place Gratuite
@@ -115,14 +191,141 @@ const avantages = [
         ))}
       </div>
 
+      <!-- Synced Live HelloAsso Public Events Grid (auto-populated via HelloAsso API v5) -->
+      {upcomingHelloAssoEvents.length > 0 && (
+        <div id="evenements-helloasso" class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-auber-red block">
+                Flux Officiel HelloAsso • {upcomingHelloAssoEvents.length}{' '}
+                {upcomingHelloAssoEvents.length > 1 ? 'Billetteries Ouvertes' : 'Billetterie Ouverte'}
+              </span>
+              <h2 class="font-display font-extrabold text-3xl text-auber-blue uppercase mt-0.5">
+                Prochains Matchs &amp; Événements Ouverts à la Réservation
+              </h2>
+            </div>
+            {helloAssoMeta.lastUpdated && (
+              <span class="font-mono text-[11px] text-ink-muted">
+                Synchronisé automatiquement via l'API HelloAsso
+              </span>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {upcomingHelloAssoEvents.map((ev) => {
+              const isSelected = activeEvent?.formSlug === ev.formSlug;
+              const priceLabel = formatHelloAssoPriceFr(ev);
+              const badgeText = `${ev.title} — ${priceLabel}`;
+              return (
+                <article
+                  class={`ha-event-card bg-white rounded-xl overflow-hidden border transition-all flex flex-col shadow-editorial ${
+                    isSelected
+                      ? 'border-auber-red ring-2 ring-auber-red/20'
+                      : 'border-hairline hover:border-auber-blue/50'
+                  }`}
+                  data-ha-slug={ev.formSlug}
+                >
+                  <div class="relative aspect-[16/9] bg-auber-blue overflow-hidden">
+                    <img
+                      src={ev.bannerUrl || withBase(brand.afficheHeroDefaut)}
+                      alt={ev.title}
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F1746]/80 via-transparent to-transparent"></div>
+                    <span
+                      class={`absolute top-3 left-3 font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded ${
+                        ev.isFree
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-auber-blue text-white'
+                      }`}
+                    >
+                      {priceLabel}
+                    </span>
+                    {ev.startDate && (
+                      <time
+                        datetime={ev.startDate}
+                        class="absolute bottom-3 left-3 right-3 font-mono text-xs font-semibold text-white capitalize drop-shadow"
+                      >
+                        {formatDateFr(ev.startDate)} • {formatTimeFr(ev.startDate)}
+                      </time>
+                    )}
+                  </div>
+
+                  <div class="p-5 flex flex-col flex-grow gap-3">
+                    <div class="flex-grow space-y-1.5">
+                      <h3 class="font-display font-extrabold text-xl text-auber-blue uppercase leading-tight">
+                        {ev.title}
+                      </h3>
+                      <p class="text-xs text-ink-muted">
+                        {formatHelloAssoPlace(ev.place)}
+                      </p>
+                      {ev.description && (
+                        <p class="text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-3 pt-1">
+                          {ev.description}
+                        </p>
+                      )}
+                    </div>
+
+                    {ev.tiers.length > 0 && (
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        {ev.tiers.slice(0, 3).map((tier) => (
+                          <span class="font-mono text-[10px] font-semibold bg-court-surface border border-hairline text-ink-dark px-2 py-0.5 rounded">
+                            {tier.label} · {tier.isFree ? '0 €' : `${(tier.priceCents / 100).toFixed(0)} €`}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div class="pt-3 border-t border-hairline flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-select-ha-event
+                        data-slug={ev.formSlug}
+                        data-widget-url={ev.widgetFullUrl}
+                        data-direct-url={ev.url}
+                        data-title={`Billetterie HelloAsso — ${ev.title}`}
+                        data-badge={badgeText}
+                        aria-pressed={isSelected ? 'true' : 'false'}
+                        class={`ha-select-btn flex-1 font-display uppercase tracking-wider font-extrabold text-xs px-3.5 py-2.5 rounded transition-colors ${
+                          isSelected
+                            ? 'bg-auber-blue text-white'
+                            : 'bg-auber-red hover:bg-auber-red-hover text-white'
+                        }`}
+                      >
+                        {isSelected ? 'Affiché ci-dessous ✓' : 'Réserver ici ↓'}
+                      </button>
+                      <a
+                        href={ev.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="border border-hairline hover:border-auber-blue text-auber-blue font-display uppercase tracking-wider font-bold text-xs px-3 py-2.5 rounded transition-colors shrink-0"
+                        title={`Ouvrir ${ev.title} sur HelloAsso`}
+                      >
+                        HelloAsso ↗
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <!-- Sandboxed HelloAsso Free Ticketing Widget -->
-      <div id="billetterie-n1f">
+      <div id="billetterie-n1f" class="scroll-mt-24">
         <HelloAssoWidget
-          title="Inscription Billet Gratuit HelloAsso — CMA Handball N1F"
-          widgetUrl={brand.helloAssoBilletterieWidgetUrl}
-          directUrl={nextHome?.ticketUrl || brand.helloAssoBilletterieUrl}
-          badgeLabel="Billet 100% Gratuit — Inscription Rapide via HelloAsso"
-          height={740}
+          widgetId="helloasso-main"
+          title={
+            activeEvent
+              ? `Billetterie HelloAsso — ${activeEvent.title}`
+              : 'Inscription Billet Gratuit HelloAsso — CMA Handball N1F'
+          }
+          widgetUrl={activeWidgetUrl}
+          directUrl={activeDirectUrl}
+          badgeLabel={activeBadgeLabel}
+          height={760}
         />
       </div>
 
@@ -152,3 +355,50 @@ const avantages = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const selectButtons = document.querySelectorAll<HTMLButtonElement>('[data-select-ha-event]');
+  const eventCards = document.querySelectorAll<HTMLElement>('.ha-event-card');
+  const iframe = document.getElementById('helloasso-main-iframe') as HTMLIFrameElement | null;
+  const badgeEl = document.getElementById('helloasso-main-badge');
+  const directTop = document.getElementById('helloasso-main-direct-top') as HTMLAnchorElement | null;
+  const directBottom = document.getElementById('helloasso-main-direct-bottom') as HTMLAnchorElement | null;
+  const widgetContainer = document.getElementById('billetterie-n1f');
+
+  selectButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.slug || '';
+      const widgetUrl = btn.dataset.widgetUrl || '';
+      const directUrl = btn.dataset.directUrl || '';
+      const title = btn.dataset.title || 'Billetterie HelloAsso';
+      const badge = btn.dataset.badge || '';
+
+      if (iframe && widgetUrl) {
+        iframe.src = widgetUrl;
+        iframe.title = title;
+      }
+      if (badgeEl && badge) badgeEl.textContent = badge;
+      if (directTop && directUrl) directTop.href = directUrl;
+      if (directBottom && directUrl) directBottom.href = directUrl;
+
+      eventCards.forEach((card) => {
+        const isCurrent = card.dataset.haSlug === slug;
+        card.classList.toggle('border-auber-red', isCurrent);
+        card.classList.toggle('ring-2', isCurrent);
+        card.classList.toggle('ring-auber-red/20', isCurrent);
+        card.classList.toggle('border-hairline', !isCurrent);
+      });
+
+      selectButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.setAttribute('aria-pressed', String(isCurrent));
+        b.textContent = isCurrent ? 'Affiché ci-dessous ✓' : 'Réserver ici ↓';
+        b.className = isCurrent
+          ? 'ha-select-btn flex-1 font-display uppercase tracking-wider font-extrabold text-xs px-3.5 py-2.5 rounded transition-colors bg-auber-blue text-white'
+          : 'ha-select-btn flex-1 font-display uppercase tracking-wider font-extrabold text-xs px-3.5 py-2.5 rounded transition-colors bg-auber-red hover:bg-auber-red-hover text-white';
+      });
+
+      widgetContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>

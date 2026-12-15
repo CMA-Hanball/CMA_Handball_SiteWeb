@@ -9,6 +9,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "sync:ffhb": "node scripts/fetch-ffhb.mjs",
+    "sync:helloasso": "node scripts/fetch-helloasso.mjs",
     "astro": "astro"
   },
   "dependencies": {

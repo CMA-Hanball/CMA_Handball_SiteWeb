@@ -1,12 +1,14 @@
 ---
 // src/components/HelloAssoWidget.astro
-// Sandboxed HelloAsso iframe embed with accessible direct external link fallback.
+// Sandboxed HelloAsso iframe embed with accessible direct external link fallback
+// and optional DOM hooks for dynamic switching across multiple synced HelloAsso events.
 interface Props {
   widgetUrl: string;
   directUrl: string;
   title: string;
   height?: number;
   badgeLabel?: string;
+  widgetId?: string;
 }
 
 const {
@@ -15,22 +17,27 @@ const {
   title,
   height = 720,
   badgeLabel = 'Paiement sécurisé 0% commission — HelloAsso',
+  widgetId = 'helloasso-widget',
 } = Astro.props;
 ---
 
-<div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
+<div id={widgetId} class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
   <div class="bg-court-surface px-5 py-3.5 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-      <span class="font-display font-bold text-sm uppercase tracking-wider text-auber-blue">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+      <span
+        id={`${widgetId}-badge`}
+        class="font-display font-bold text-sm uppercase tracking-wider text-auber-blue truncate"
+      >
         {badgeLabel}
       </span>
     </div>
     <a
+      id={`${widgetId}-direct-top`}
       href={directUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="text-xs font-sans font-semibold text-auber-blue hover:text-auber-red underline transition-colors"
+      class="text-xs font-sans font-semibold text-auber-blue hover:text-auber-red underline transition-colors shrink-0"
     >
       Ouvrir dans un nouvel onglet ↗
     </a>
@@ -39,6 +46,7 @@ const {
   <div class="relative bg-white">
     {widgetUrl ? (
       <iframe
+        id={`${widgetId}-iframe`}
         title={title}
         src={widgetUrl}
         loading="lazy"
@@ -77,6 +85,7 @@ const {
   <div class="bg-court-surface px-5 py-3 border-t border-hairline text-xs text-ink-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <span>Association Loi 1901 : Club Municipal d'Aubervilliers de Handball (RNA W931009336)</span>
     <a
+      id={`${widgetId}-direct-bottom`}
       href={directUrl}
       target="_blank"
       rel="noopener noreferrer"

@@ -2,6 +2,10 @@
 import { getCollection } from 'astro:content';
 import scrapedMatchesPayload from '../data/ffhb-matches.json';
 import { getBrandConfig } from './branding';
+import {
+  findMatchingHelloAssoEvent,
+  isSpecificHelloAssoEventUrl,
+} from './helloasso';
 
 export interface UnifiedMatch {
   id: string;
@@ -23,9 +27,55 @@ export interface UnifiedMatch {
   lieu: string;
   fdmUrl?: string | null;
   ticketUrl?: string;
+  ticketWidgetUrl?: string;
+  helloAssoEventSlug?: string;
   afficheMatch?: string;
   notes?: string;
   isFeatured: boolean;
+}
+
+function resolveMatchTicketing(params: {
+  overrideUrl?: string;
+  adversaire: string;
+  dateIso: string;
+  isHome: boolean;
+  hasScore: boolean;
+  journee: number | null;
+  fallbackUrl: string;
+}): { ticketUrl?: string; ticketWidgetUrl?: string; helloAssoEventSlug?: string } {
+  const { overrideUrl, adversaire, dateIso, isHome, hasScore, journee, fallbackUrl } = params;
+  if (!isHome || hasScore) {
+    return { ticketUrl: overrideUrl || undefined };
+  }
+
+  const matchedEvent = findMatchingHelloAssoEvent({
+    adversaire,
+    dateIso,
+    isAubervilliersHome: isHome,
+    journee,
+  });
+
+  // Explicit specific HelloAsso event URL in Pages CMS wins; otherwise prefer synced API event over generic club URL.
+  if (isSpecificHelloAssoEventUrl(overrideUrl)) {
+    const cleanOverride = overrideUrl!.replace(/\/+$/, '');
+    return {
+      ticketUrl: cleanOverride,
+      ticketWidgetUrl: matchedEvent?.widgetFullUrl || `${cleanOverride}/widget`,
+      helloAssoEventSlug: matchedEvent?.formSlug,
+    };
+  }
+
+  if (matchedEvent) {
+    return {
+      ticketUrl: matchedEvent.url,
+      ticketWidgetUrl: matchedEvent.widgetFullUrl,
+      helloAssoEventSlug: matchedEvent.formSlug,
+    };
+  }
+
+  return {
+    ticketUrl: overrideUrl || fallbackUrl,
+  };
 }
 
 export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
@@ -56,11 +106,23 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
     const adversaire =
       override?.adversaire ||
       (isHome ? remote.equipeExterieur : remote.equipeDomicile);
+    const journee = override?.journee ?? remote.journee ?? null;
+    const dateIso = override?.dateHeure || remote.dateIso;
+
+    const ticketing = resolveMatchTicketing({
+      overrideUrl: override?.urlHelloAssoBilletterie,
+      adversaire,
+      dateIso,
+      isHome,
+      hasScore,
+      journee,
+      fallbackUrl: brand.helloAssoBilletterieUrl,
+    });
 
     return {
       id: remote.id,
       ffhbMatchId: remote.ffhbMatchId,
-      journee: override?.journee ?? remote.journee ?? null,
+      journee,
       division: override?.division || remote.division || 'Nationale 1 Féminine',
       equipeDomicile: isHome ? "CLUB MUNICIPAL D'AUBERVILLIERS" : adversaire,
       equipeExterieur: isHome ? adversaire : "CLUB MUNICIPAL D'AUBERVILLIERS",
@@ -72,15 +134,15 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
       scoreMiTempsDomicile: remote.scoreMiTempsDomicile ?? null,
       scoreMiTempsExterieur: remote.scoreMiTempsExterieur ?? null,
       statut: hasScore ? 'FINISHED' : (remote.statut as UnifiedMatch['statut']) || 'SCHEDULED',
-      dateIso: override?.dateHeure || remote.dateIso,
+      dateIso,
       heureAConfirmer: override?.dateHeure ? false : Boolean(remote.heureAConfirmer),
       lieu:
         override?.lieuPersonnalise ||
         (isHome ? 'Gymnase Guy Môquet, Aubervilliers' : remote.lieu),
       fdmUrl: remote.fdmUrl || null,
-      ticketUrl:
-        override?.urlHelloAssoBilletterie ||
-        (isHome && !hasScore ? brand.helloAssoBilletterieUrl : undefined),
+      ticketUrl: ticketing.ticketUrl,
+      ticketWidgetUrl: ticketing.ticketWidgetUrl,
+      helloAssoEventSlug: ticketing.helloAssoEventSlug,
       afficheMatch: override?.afficheMatch,
       notes: override?.noteReportAnnulation,
       isFeatured: override?.isFeatured ?? false,
@@ -95,10 +157,21 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
       const scoreHome = isHome ? (m.scoreAubervilliers ?? null) : (m.scoreAdversaire ?? null);
       const scoreAway = isHome ? (m.scoreAdversaire ?? null) : (m.scoreAubervilliers ?? null);
       const hasScore = scoreHome !== null && scoreAway !== null;
+      const journee = m.journee ?? null;
+
+      const ticketing = resolveMatchTicketing({
+        overrideUrl: m.urlHelloAssoBilletterie,
+        adversaire: m.adversaire,
+        dateIso: m.dateHeure,
+        isHome,
+        hasScore,
+        journee,
+        fallbackUrl: brand.helloAssoBilletterieUrl,
+      });
 
       return {
         id: m.idMatch,
-        journee: m.journee ?? null,
+        journee,
         division: m.division,
         equipeDomicile: isHome ? "CLUB MUNICIPAL D'AUBERVILLIERS" : m.adversaire,
         equipeExterieur: isHome ? m.adversaire : "CLUB MUNICIPAL D'AUBERVILLIERS",
@@ -113,9 +186,9 @@ export async function getUnifiedFixtures(): Promise<UnifiedMatch[]> {
         lieu:
           m.lieuPersonnalise ||
           (isHome ? 'Gymnase Guy Môquet, Aubervilliers' : `Extérieur (${m.adversaire})`),
-        ticketUrl:
-          m.urlHelloAssoBilletterie ||
-          (isHome && !hasScore ? brand.helloAssoBilletterieUrl : undefined),
+        ticketUrl: ticketing.ticketUrl,
+        ticketWidgetUrl: ticketing.ticketWidgetUrl,
+        helloAssoEventSlug: ticketing.helloAssoEventSlug,
         afficheMatch: m.afficheMatch,
         notes: m.noteReportAnnulation,
         isFeatured: m.isFeatured ?? false,
