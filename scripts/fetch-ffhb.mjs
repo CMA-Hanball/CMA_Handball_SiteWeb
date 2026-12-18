@@ -1,33 +1,48 @@
 /**
  * scripts/fetch-ffhb.mjs
- * Live FFHandball N1F Poule 2 (2026-2027) sync engine for CMA Handball.
+ * Live FFHandball sync engine for CMA Handball (Saison 2026-2027):
+ *   1. Nationale 1 Féminine (N1F — Compétition 32608, Poule 191235, Team ID 2127583)
+ *   2. Régionale 2 Masculine (R2M — Compétition 32418, Poule 190525, Team ID 2119650)
  *
  * Official Verified Identifiers:
  * - Club Affiliation Code : 5893008 (Club Municipal d'Aubervilliers)
- * - Competition ID        : 32608 (Nationale 1 Féminine 2026-2027)
- * - Poule ID              : 191235 (Poule 2)
- * - CMA N1F Team ID       : 2127583 (CLUB MUNICIPAL D'AUBERVILLIERS)
  *
- * Strategy 1: HandAPI v1 public REST API (standings, all 22 matches, and FDME match-sheet
- *             roster & player/goalkeeper stats — no API key required; optional FFHB_API_KEY supported).
- * Strategy 2: Official ffhandball.fr Smartfire embedded JSON fallback.
- * Strategy 3: Graceful fallback retaining existing cached JSON files so builds never fail.
+ * Privacy:
+ * - Never writes FFHandball licence numbers into public repository JSON files.
+ * - Keeps cached JSON files intact if upstream APIs are temporarily unavailable.
  */
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import * as cheerio from 'cheerio';
 
-const COMPETITION_ID = '32608';
-const POULE_ID = '191235';
 const CLUB_AFFILIATION = '5893008';
-const TEAM_ID = '2127583';
-
 const HANDAPI_BASE = 'https://api.handapi.fr/v1';
-const FFHB_POULE_URL = `https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-${COMPETITION_ID}/poule-${POULE_ID}/`;
 
-const STANDINGS_OUT = resolve('src/data/ffhb-standings.json');
-const MATCHES_OUT = resolve('src/data/ffhb-matches.json');
-const ROSTER_OUT = resolve('src/data/ffhb-roster.json');
+const TEAMS = [
+  {
+    key: 'n1f',
+    label: 'Nationale 1 Féminine',
+    competitionId: '32608',
+    pouleId: '191235',
+    teamId: '2127583',
+    ffhbPouleUrl:
+      'https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-32608/poule-191235/',
+    standingsOut: resolve('src/data/ffhb-standings.json'),
+    matchesOut: resolve('src/data/ffhb-matches.json'),
+    rosterOut: resolve('src/data/ffhb-roster.json'),
+  },
+  {
+    key: 'r2m',
+    label: 'Régionale 2 Masculine',
+    competitionId: '32418',
+    pouleId: '190525',
+    teamId: '2119650',
+    ffhbPouleUrl: null,
+    standingsOut: resolve('src/data/ffhb-r2m-standings.json'),
+    matchesOut: resolve('src/data/ffhb-r2m-matches.json'),
+    rosterOut: resolve('src/data/ffhb-r2m-roster.json'),
+  },
+];
 
 function apiHeaders(extra = {}) {
   const headers = {
@@ -55,8 +70,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
   }
 }
 
-function isAubervilliers(name = '', teamId = '') {
-  return String(teamId) === TEAM_ID || String(name).toUpperCase().includes('AUBERVILLIERS');
+function isAubervilliers(name = '', teamId = '', expectedTeamId = '') {
+  return (
+    (expectedTeamId && String(teamId) === String(expectedTeamId)) ||
+    String(name).toUpperCase().includes('AUBERVILLIERS')
+  );
 }
 
 function titleCaseName(str = '') {
@@ -66,6 +84,15 @@ function titleCaseName(str = '') {
     .replace(/(^|[\s'-])([a-zà-öø-ÿ])/g, (_, sep, ch) => sep + ch.toUpperCase());
 }
 
+function slugify(str = '') {
+  return String(str)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function formatVenue(m, isHome) {
   if (isHome) return 'Gymnase Guy Môquet, Aubervilliers';
   const parts = [m.salle_nom, m.salle_ville].filter(Boolean).map((s) => titleCaseName(s));
@@ -73,9 +100,9 @@ function formatVenue(m, isHome) {
   return `Extérieur (${titleCaseName(m.equipe_dom_nom)})`;
 }
 
-async function fetchStandingsFromHandApi() {
-  const url = `${HANDAPI_BASE}/classements?poule_id_ffhb=${POULE_ID}`;
-  console.log(`[FFHB] Fetching live standings: ${url}`);
+async function fetchStandingsFromHandApi(team) {
+  const url = `${HANDAPI_BASE}/classements?poule_id_ffhb=${team.pouleId}`;
+  console.log(`[FFHB:${team.key.toUpperCase()}] Fetching live standings: ${url}`);
   const res = await fetchWithTimeout(url);
   if (!res.ok) throw new Error(`HandAPI standings HTTP ${res.status}`);
   const json = await res.json();
@@ -95,13 +122,14 @@ async function fetchStandingsFromHandApi() {
     butsContre: Number(row.buts_contre ?? 0),
     differentiel: Number(row.difference ?? 0),
     forme: row.dernieres_rencontres || '',
-    isAubervilliers: isAubervilliers(row.equipe_nom, row.equipe_id_ffhb),
+    isAubervilliers: isAubervilliers(row.equipe_nom, row.equipe_id_ffhb, team.teamId),
   }));
 }
 
-async function fetchStandingsFromFFHBSmartfire() {
-  console.log(`[FFHB] Fallback: Fetching Smartfire JSON from ${FFHB_POULE_URL}`);
-  const res = await fetchWithTimeout(FFHB_POULE_URL);
+async function fetchStandingsFromFFHBSmartfire(team) {
+  if (!team.ffhbPouleUrl) throw new Error('No Smartfire URL configured');
+  console.log(`[FFHB:${team.key.toUpperCase()}] Fallback: Fetching Smartfire JSON from ${team.ffhbPouleUrl}`);
+  const res = await fetchWithTimeout(team.ffhbPouleUrl);
   if (!res.ok) throw new Error(`FFHB HTML HTTP ${res.status}`);
   const html = await res.text();
   const $ = cheerio.load(html);
@@ -124,13 +152,13 @@ async function fetchStandingsFromFFHBSmartfire() {
     butsContre: Number(row.butMoins ?? 0),
     differentiel: Number(row.diff ?? 0),
     forme: '',
-    isAubervilliers: isAubervilliers(row.equipe_libelle, row.ext_equipeId),
+    isAubervilliers: isAubervilliers(row.equipe_libelle, row.ext_equipeId, team.teamId),
   }));
 }
 
-async function fetchMatchesFromHandApi() {
-  const url = `${HANDAPI_BASE}/matchs?equipe_id_ffhb=${TEAM_ID}&limit=50`;
-  console.log(`[FFHB] Fetching all CMA N1F matches: ${url}`);
+async function fetchMatchesFromHandApi(team) {
+  const url = `${HANDAPI_BASE}/matchs?equipe_id_ffhb=${team.teamId}&limit=50`;
+  console.log(`[FFHB:${team.key.toUpperCase()}] Fetching all matches: ${url}`);
   const res = await fetchWithTimeout(url);
   if (!res.ok) throw new Error(`HandAPI matches HTTP ${res.status}`);
   const json = await res.json();
@@ -140,18 +168,11 @@ async function fetchMatchesFromHandApi() {
   return list
     .sort((a, b) => Number(a.journee || 0) - Number(b.journee || 0))
     .map((m) => {
-      const isHome = isAubervilliers(m.equipe_dom_nom, m.equipe_dom_id_ffhb);
+      const isHome = isAubervilliers(m.equipe_dom_nom, m.equipe_dom_id_ffhb, team.teamId);
       const isFinished = m.statut === 'joue' && m.score_dom !== null && m.score_ext !== null;
       const journeeNum = Number(m.journee || 0);
-      const slugOpp = (isHome ? m.equipe_ext_nom : m.equipe_dom_nom)
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-        .slice(0, 28);
+      const slugOpp = slugify(isHome ? m.equipe_ext_nom : m.equipe_dom_nom).slice(0, 28);
 
-      // Handle unconfirmed midnight placeholder dates gracefully
       const dateConfirmed = !m.date_a_confirmer && !m.heure_estimee;
       const dateIso =
         !dateConfirmed && String(m.date_heure).endsWith('T00:00:00.000Z')
@@ -162,7 +183,7 @@ async function fetchMatchesFromHandApi() {
         id: `j${String(journeeNum).padStart(2, '0')}-${isHome ? 'cma-' + slugOpp : slugOpp + '-cma'}`,
         ffhbMatchId: String(m.id_ffhb_match),
         journee: journeeNum,
-        division: 'Nationale 1 Féminine',
+        division: team.label,
         equipeDomicile: String(m.equipe_dom_nom || '').trim(),
         equipeExterieur: String(m.equipe_ext_nom || '').trim(),
         isAubervilliersHome: isHome,
@@ -181,9 +202,11 @@ async function fetchMatchesFromHandApi() {
     });
 }
 
-async function fetchRosterFromMatchSheets(matches) {
+async function fetchRosterFromMatchSheets(team, matches) {
   const playedMatches = matches.filter((m) => m.statut === 'FINISHED' && m.ffhbMatchId);
-  console.log(`[FFHB] Aggregating official N1F roster & stats from ${playedMatches.length} played match sheets...`);
+  console.log(
+    `[FFHB:${team.key.toUpperCase()}] Aggregating official roster & stats from ${playedMatches.length} played match sheets...`
+  );
 
   const playersMap = new Map();
   const officialsMap = new Map();
@@ -200,12 +223,18 @@ async function fetchRosterFromMatchSheets(matches) {
 
       for (const comp of detail.compositions || []) {
         if (comp.cote !== cmaSide || !comp.joueur) continue;
-        const licence = String(comp.joueur.numero_licence || `${comp.joueur.nom}-${comp.joueur.prenom}`);
-        const existing = playersMap.get(licence) || {
-          numeroLicence: licence,
-          prenom: titleCaseName(comp.joueur.prenom),
-          nom: String(comp.joueur.nom || '').trim().toUpperCase(),
-          nomComplet: `${titleCaseName(comp.joueur.prenom)} ${titleCaseName(comp.joueur.nom)}`,
+        const prenom = titleCaseName(comp.joueur.prenom);
+        const nomUpper = String(comp.joueur.nom || '').trim().toUpperCase();
+        const nomComplet = `${prenom} ${titleCaseName(comp.joueur.nom)}`;
+        // Deduplicate internally using normalized full name (never persist licence numbers in public JSON)
+        const key = slugify(`${prenom}-${nomUpper}`);
+        if (!key) continue;
+
+        const existing = playersMap.get(key) || {
+          playerKey: `${team.key}-${key}`,
+          prenom,
+          nom: nomUpper,
+          nomComplet,
           numeroMaillot: comp.numero_maillot ?? null,
           gardienne: Boolean(comp.gardien),
           capitaine: Boolean(comp.capitaine),
@@ -227,7 +256,7 @@ async function fetchRosterFromMatchSheets(matches) {
         if (comp.gardien) existing.gardienne = true;
         if (comp.capitaine) existing.capitaine = true;
 
-        playersMap.set(licence, existing);
+        playersMap.set(key, existing);
       }
 
       for (const off of detail.officiels || []) {
@@ -246,7 +275,7 @@ async function fetchRosterFromMatchSheets(matches) {
         }
       }
     } catch (err) {
-      console.warn(`[FFHB] Skipping match sheet ${m.ffhbMatchId}: ${err.message}`);
+      console.warn(`[FFHB:${team.key.toUpperCase()}] Skipping match sheet ${m.ffhbMatchId}: ${err.message}`);
     }
   }
 
@@ -259,29 +288,36 @@ async function fetchRosterFromMatchSheets(matches) {
   return { players, staff };
 }
 
-async function run() {
-  mkdirSync(dirname(STANDINGS_OUT), { recursive: true });
+async function syncTeam(team) {
+  mkdirSync(dirname(team.standingsOut), { recursive: true });
 
   // 1. Standings
   try {
     let standings;
     try {
-      standings = await fetchStandingsFromHandApi();
+      standings = await fetchStandingsFromHandApi(team);
     } catch (err) {
-      console.warn(`[FFHB] HandAPI standings error (${err.message}), trying ffhandball.fr Smartfire...`);
-      standings = await fetchStandingsFromFFHBSmartfire();
+      if (team.ffhbPouleUrl) {
+        console.warn(
+          `[FFHB:${team.key.toUpperCase()}] HandAPI standings error (${err.message}), trying ffhandball.fr Smartfire...`
+        );
+        standings = await fetchStandingsFromFFHBSmartfire(team);
+      } else {
+        throw err;
+      }
     }
 
     writeFileSync(
-      STANDINGS_OUT,
+      team.standingsOut,
       JSON.stringify(
         {
           lastUpdated: new Date().toISOString(),
           season: '2026-2027',
-          competitionId: COMPETITION_ID,
-          pouleId: POULE_ID,
+          division: team.label,
+          competitionId: team.competitionId,
+          pouleId: team.pouleId,
           clubAffiliation: CLUB_AFFILIATION,
-          teamId: TEAM_ID,
+          teamId: team.teamId,
           source: 'FFHandball / HandAPI Officiel',
           data: standings,
         },
@@ -290,26 +326,30 @@ async function run() {
       ),
       'utf-8'
     );
-    console.log(`[FFHB] Synced ${standings.length} live standings rows.`);
+    console.log(`[FFHB:${team.key.toUpperCase()}] Synced ${standings.length} live standings rows.`);
   } catch (err) {
-    console.warn(`[FFHB] Standings sync failed (${err.message}). Keeping existing cache.`);
-    if (!existsSync(STANDINGS_OUT)) {
-      writeFileSync(STANDINGS_OUT, JSON.stringify({ lastUpdated: new Date().toISOString(), data: [] }, null, 2));
+    console.warn(`[FFHB:${team.key.toUpperCase()}] Standings sync failed (${err.message}). Keeping existing cache.`);
+    if (!existsSync(team.standingsOut)) {
+      writeFileSync(
+        team.standingsOut,
+        JSON.stringify({ lastUpdated: new Date().toISOString(), division: team.label, data: [] }, null, 2)
+      );
     }
   }
 
   // 2. Matches + 3. Roster & Stats from official FDME match sheets
   try {
-    const matches = await fetchMatchesFromHandApi();
+    const matches = await fetchMatchesFromHandApi(team);
     writeFileSync(
-      MATCHES_OUT,
+      team.matchesOut,
       JSON.stringify(
         {
           lastUpdated: new Date().toISOString(),
           season: '2026-2027',
-          competitionId: COMPETITION_ID,
-          pouleId: POULE_ID,
-          teamId: TEAM_ID,
+          division: team.label,
+          competitionId: team.competitionId,
+          pouleId: team.pouleId,
+          teamId: team.teamId,
           source: 'FFHandball / HandAPI Officiel',
           data: matches,
         },
@@ -318,17 +358,18 @@ async function run() {
       ),
       'utf-8'
     );
-    console.log(`[FFHB] Synced ${matches.length} official N1F matches.`);
+    console.log(`[FFHB:${team.key.toUpperCase()}] Synced ${matches.length} official matches.`);
 
-    const roster = await fetchRosterFromMatchSheets(matches);
+    const roster = await fetchRosterFromMatchSheets(team, matches);
     if (roster.players.length > 0) {
       writeFileSync(
-        ROSTER_OUT,
+        team.rosterOut,
         JSON.stringify(
           {
             lastUpdated: new Date().toISOString(),
             season: '2026-2027',
-            teamId: TEAM_ID,
+            division: team.label,
+            teamId: team.teamId,
             source: 'FFHandball FDME / HandAPI Officiel',
             players: roster.players,
             staff: roster.staff,
@@ -339,14 +380,29 @@ async function run() {
         'utf-8'
       );
       console.log(
-        `[FFHB] Synced ${roster.players.length} official N1F players and ${roster.staff.length} staff members from FDME match sheets.`
+        `[FFHB:${team.key.toUpperCase()}] Synced ${roster.players.length} official players and ${roster.staff.length} staff members from FDME match sheets.`
       );
     }
   } catch (err) {
-    console.warn(`[FFHB] Matches/roster sync failed (${err.message}). Keeping existing cache.`);
-    if (!existsSync(MATCHES_OUT)) {
-      writeFileSync(MATCHES_OUT, JSON.stringify({ lastUpdated: new Date().toISOString(), data: [] }, null, 2));
+    console.warn(`[FFHB:${team.key.toUpperCase()}] Matches/roster sync failed (${err.message}). Keeping existing cache.`);
+    if (!existsSync(team.matchesOut)) {
+      writeFileSync(
+        team.matchesOut,
+        JSON.stringify({ lastUpdated: new Date().toISOString(), division: team.label, data: [] }, null, 2)
+      );
     }
+    if (!existsSync(team.rosterOut)) {
+      writeFileSync(
+        team.rosterOut,
+        JSON.stringify({ lastUpdated: new Date().toISOString(), division: team.label, players: [], staff: [] }, null, 2)
+      );
+    }
+  }
+}
+
+async function run() {
+  for (const team of TEAMS) {
+    await syncTeam(team);
   }
 }
 

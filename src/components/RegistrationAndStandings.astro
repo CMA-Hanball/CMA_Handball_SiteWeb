@@ -1,6 +1,6 @@
 ---
 // src/components/RegistrationAndStandings.astro
-// Priority 3 — Registration Pathways (Direct Email 5893008@idf.ffhandball.net, no prices)
+// Priority 3 — Registration Pathways (inscriptions@aubervilliershandball.fr, no prices)
 // + Live FFHandball N1F Poule 2 Standings
 import StandingsTable from './StandingsTable.astro';
 import { buildInscriptionMailto, getBrandConfig } from '../utils/branding';
@@ -10,25 +10,25 @@ const brand = getBrandConfig();
 
 const pathways = [
   {
-    badge: 'Compétition',
-    title: 'Filière Compétition & Performance',
-    categories: 'Nationale 1 Féminine • Séniors Féminines & Masculins',
-    hours: 'Lun, Mar, Mer, Jeu, Ven (soirs) • Gymnase Guy Môquet',
-    cta: 'Demander une inscription',
-  },
-  {
     badge: 'Formation',
     title: 'École de Hand & Pôle Jeunes',
     categories: 'BabyHand • U9 • U11 • U13 • U15 • U18',
-    hours: 'Mercredi après-midi, Mar/Jeu 17h30, Samedi matin',
-    cta: 'Inscrire un jeune',
+    hours: 'Samedi 10h–12h (BabyHand / École) • Lun au Ven 17h30–20h30 (U11 à U18)',
+    cta: "S'inscrire ici",
   },
   {
     badge: 'Bien-être',
     title: 'Loisir & Handfit Santé',
     categories: 'Adultes mixte • Débutants & reprise sportive',
-    hours: 'Lundi 18h30 & Vendredi 18h45 • Gymnase Guy Môquet',
-    cta: 'Rejoindre le Handfit',
+    hours: 'Gymnase Guy Môquet • Horaires sur demande par e-mail',
+    cta: "S'inscrire ici",
+  },
+  {
+    badge: 'Compétition',
+    title: 'Séniors Compétition, R2M & N1F',
+    categories: 'SF2 / SF3 / SM2 • Séniors Masculins 1 (R2) • Nationale 1 Féminine',
+    hours: 'Lun, Mar, Mer, Jeu, Ven (19h00 – 22h00) • Aubervilliers',
+    cta: "S'inscrire ici",
   },
 ];
 ---
@@ -46,7 +46,7 @@ const pathways = [
             Rejoindre le CMA Handball
           </h2>
           <p class="mt-2 text-sm text-ink-muted leading-relaxed">
-            Écrivez directement au secrétariat sportif (<a
+            Écrivez directement au club (<a
               href={buildInscriptionMailto()}
               class="font-mono font-semibold text-auber-blue hover:text-auber-red underline"
             >{brand.emailInscriptions}</a>) pour connaître les créneaux d'essai et les modalités de licence.
@@ -75,13 +75,13 @@ const pathways = [
                   href={withBase('/rejoindre')}
                   class="text-xs font-sans font-semibold text-ink-muted hover:text-auber-blue underline"
                 >
-                  Démarches &amp; pièces FFHB
+                  Démarches &amp; planning complet
                 </a>
                 <a
                   href={buildInscriptionMailto(item.title)}
                   class="inline-flex items-center gap-1.5 bg-auber-blue hover:bg-auber-navy-dark text-white font-display uppercase tracking-wider font-bold text-xs px-4 py-2 rounded transition-colors"
                 >
-                  {item.cta} →
+                  {item.cta}
                 </a>
               </div>
             </div>

@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandSlot from '../../components/BrandSlot.astro';
 import StandingsTable from '../../components/StandingsTable.astro';
 import { getUnifiedTeamRoster } from '../../utils/roster';
+import { buildInscriptionMailto } from '../../utils/branding';
 import { withBase } from '../../utils/paths';
 
 export async function getStaticPaths() {
@@ -18,21 +19,29 @@ export async function getStaticPaths() {
 const { team } = Astro.props;
 const { Content } = await render(team);
 const { players, staff } = await getUnifiedTeamRoster(team.id);
+const isMenTeam = team.id === 'regionale-2-masculine';
+const standingsTeam: 'n1f' | 'r2m' | null =
+  team.id === 'nationale-1-feminine'
+    ? 'n1f'
+    : team.id === 'regionale-2-masculine'
+      ? 'r2m'
+      : null;
 
 const posteLabels: Record<string, string> = {
-  GB: 'Gardienne de but',
-  ALG: 'Ailière / Ailier Gauche',
+  GB: isMenTeam ? 'Gardien de but' : 'Gardienne de but',
+  ALG: isMenTeam ? 'Ailier Gauche' : 'Ailière Gauche',
   ARG: 'Arrière Gauche',
-  DC: 'Joueuse de Champ / Demi-Centre',
+  DC: 'Demi-Centre',
   PVT: 'Pivot',
-  ARD: 'Arrière Droite / Droit',
-  ALD: 'Ailière / Ailier Droit',
+  ARD: isMenTeam ? 'Arrière Droit' : 'Arrière Droite',
+  ALD: isMenTeam ? 'Ailier Droit' : 'Ailière Droite',
   JOUEUSE: 'Joueuse de Champ',
+  JOUEUR: 'Joueur de Champ',
   STAFF: 'Encadrement & Staff',
 };
 
 const roleLabels: Record<string, string> = {
-  joueur: 'Joueuse / Joueur',
+  joueur: isMenTeam ? 'Joueur' : 'Joueuse',
   head_coach: 'Entraîneur Principal',
   assistant_coach: 'Entraîneur Adjoint',
   staff_medical: 'Staff Médical / Kiné',
@@ -42,7 +51,7 @@ const roleLabels: Record<string, string> = {
 
 <BaseLayout
   title={`${team.data.nomEquipe} — Handball Aubervilliers`}
-  description={`${team.data.nomEquipe} (${team.data.categorieDivision}) au CMA Handball d'Aubervilliers (93) : effectif, encadrement et horaires d'entraînement au Gymnase Guy Môquet.`}
+  description={`${team.data.nomEquipe} (${team.data.categorieDivision}) au CMA Handball d'Aubervilliers (93) : effectif, encadrement et horaires d'entraînement 2026–2027.`}
   ogImage={team.data.photoOfficielleEquipe}
   ogImageAlt={`Équipe ${team.data.nomEquipe} — CMA Handball Aubervilliers`}
 >
@@ -51,13 +60,13 @@ const roleLabels: Record<string, string> = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <a
         href={withBase('/equipes')}
-        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white mb-4"
+        class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-200 hover:text-white mb-4"
       >
         ← Retour aux équipes
       </a>
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-200 font-semibold block">
             {team.data.categorieDivision}
           </span>
           <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
@@ -107,17 +116,23 @@ const roleLabels: Record<string, string> = {
               </li>
             ))}
           </ul>
-          <div class="mt-5 pt-4 border-t border-hairline">
+          <div class="mt-5 pt-4 border-t border-hairline space-y-2">
             <a
-              href={withBase('/rejoindre')}
+              href={buildInscriptionMailto(team.data.nomEquipe)}
               class="block w-full text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-3 rounded transition-colors"
             >
-              S'inscrire dans ce collectif →
+              S'inscrire ici
+            </a>
+            <a
+              href={withBase('/rejoindre')}
+              class="block w-full text-center text-xs font-sans font-semibold text-auber-blue hover:text-auber-red underline pt-1"
+            >
+              Voir le planning complet &amp; les démarches FFHB
             </a>
           </div>
         </div>
 
-        {team.data.pole === 'elite' && <StandingsTable compact={true} />}
+        {standingsTeam && <StandingsTable compact={true} team={standingsTeam} />}
       </aside>
     </div>
   </section>

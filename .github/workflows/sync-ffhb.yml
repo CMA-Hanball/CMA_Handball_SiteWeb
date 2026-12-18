@@ -35,10 +35,10 @@ jobs:
         run: |
           git config --local user.name "CMA Handball Data Bot"
           git config --local user.email "bot@aubervilliershandball.fr"
-          git add src/data/ffhb-standings.json src/data/ffhb-matches.json src/data/ffhb-roster.json
+          git add src/data/ffhb-*.json
           if git diff --quiet --cached; then
             echo "Aucune mise à jour de classement, score ou statistique détectée."
           else
-            git commit -m "chore(data): mise à jour auto classements, matchs et stats FFHandball"
+            git commit -m "chore(data): mise à jour auto classements, matchs et stats FFHandball (N1F & R2M)"
             git push origin main
           fi

@@ -1,13 +1,26 @@
 ---
 // src/components/StandingsTable.astro
-import standingsPayload from '../data/ffhb-standings.json';
+import n1fStandingsPayload from '../data/ffhb-standings.json';
+import r2mStandingsPayload from '../data/ffhb-r2m-standings.json';
 import { formatShortDateFr } from '../utils/fixtures';
 
 interface Props {
   compact?: boolean;
+  team?: 'n1f' | 'r2m';
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, team = 'n1f' } = Astro.props;
+const standingsPayload = team === 'r2m' ? r2mStandingsPayload : n1fStandingsPayload;
+const title =
+  team === 'r2m'
+    ? 'Classement Régionale 2 Masculine'
+    : 'Classement Nationale 1 Féminine';
+const pouleLabel = team === 'r2m' ? 'R2M Poule 1' : `Poule ${standingsPayload.pouleId}`;
+const ffhbStandingsUrl =
+  team === 'r2m'
+    ? `https://www.ffhandball.fr/competitions/saison-2026-2027-22/regional/regionale-2-masculine-${standingsPayload.competitionId}/poule-${standingsPayload.pouleId}/classements/`
+    : `https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-${standingsPayload.competitionId}/poule-${standingsPayload.pouleId}/classements/`;
+
 const rows = standingsPayload.data || [];
 const lastUpdatedLabel = standingsPayload.lastUpdated
   ? formatShortDateFr(standingsPayload.lastUpdated)
@@ -17,14 +30,14 @@ const lastUpdatedLabel = standingsPayload.lastUpdated
 <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial">
   <div class="px-5 py-4 bg-auber-blue text-white flex flex-wrap items-center justify-between gap-2">
     <div>
-      <span class="font-mono text-[11px] uppercase tracking-widest text-rose-300 font-semibold block">
-        Officiel FFHandball • Poule {standingsPayload.pouleId}
+      <span class="font-mono text-[11px] uppercase tracking-widest text-rose-200 font-semibold block">
+        Officiel FFHandball • {pouleLabel}
       </span>
       <h3 class="font-display text-2xl font-extrabold uppercase tracking-wide text-white leading-tight mt-0.5">
-        Classement Nationale 1 Féminine
+        {title}
       </h3>
     </div>
-    <span class="font-mono text-[11px] bg-white/10 border border-white/15 px-2.5 py-1 rounded text-slate-200">
+    <span class="font-mono text-[11px] bg-white/10 border border-white/15 px-2.5 py-1 rounded text-slate-100">
       Saison {standingsPayload.season || '2026–2027'}
     </span>
   </div>
@@ -116,7 +129,7 @@ const lastUpdatedLabel = standingsPayload.lastUpdated
   <div class="px-5 py-3 bg-court-surface border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
     <span>Sync auto FFHandball : {lastUpdatedLabel}</span>
     <a
-      href={`https://www.ffhandball.fr/competitions/saison-2026-2027-22/national/nationale-1-feminine-2026-2027-${standingsPayload.competitionId}/poule-${standingsPayload.pouleId}/classements/`}
+      href={ffhbStandingsUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="text-auber-blue hover:text-auber-red font-semibold underline"

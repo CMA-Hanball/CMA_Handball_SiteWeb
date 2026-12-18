@@ -4,14 +4,23 @@ categorieDivision: "Labellisée École de Hand FFHandball"
 pole: "ecole"
 entraineurPrincipal: "Référent École de Hand"
 photoOfficielleEquipe: "/images/uploads/placeholder-handball.jpg"
-ordreAffichage: 4
+ordreAffichage: 1
 creneauxEntrainement:
-  - jour: "Mercredi"
-    horaires: "14h00 – 16h30"
-    lieu: "Gymnase Guy Môquet, Aubervilliers"
-  - jour: "Samedi matin"
+  - jour: "Samedi (BabyHand & École de Hand)"
     horaires: "10h00 – 12h00"
+    lieu: "Gymnase Guy Môquet, Aubervilliers"
+  - jour: "Mardi (U11)"
+    horaires: "17h30 – 19h00"
+    lieu: "Gymnase Guy Môquet, Aubervilliers"
+  - jour: "Mercredi (U11)"
+    horaires: "17h30 – 19h00"
+    lieu: "Gymnase Guy Môquet, Aubervilliers"
+  - jour: "Jeudi (U11)"
+    horaires: "17h30 – 19h00"
+    lieu: "Gymnase Guy Môquet, Aubervilliers"
+  - jour: "Vendredi (U11)"
+    horaires: "17h30 – 19h00"
     lieu: "Gymnase Guy Môquet, Aubervilliers"
 ---
 
-Ouverte aux enfants de 6 à 11 ans, l'École de Hand du CMA privilégie le plaisir du jeu, la coordination motrice et les premiers tournois inter-clubs du Comité 93.
+Première marche du parcours sportif au CMA Handball, l'**École de Hand** accueille les plus jeunes dès le BabyHand et jusqu'aux U11. Elle privilégie le plaisir du jeu, la motricité, l'esprit collectif et les premiers plateaux et tournois du Comité 93.

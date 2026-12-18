@@ -63,17 +63,11 @@ function isActive(href: string): boolean {
         })}
       </nav>
 
-      <!-- Desktop CTA Buttons -->
+      <!-- Desktop CTA Button -->
       <div class="hidden sm:flex items-center gap-2.5">
         <a
-          href={withBase('/billetterie')}
-          class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded shadow-sm transition-all duration-150 hover:-translate-y-0.5"
-        >
-          Billetterie N1F
-        </a>
-        <a
           href={withBase('/rejoindre')}
-          class="border border-white/35 hover:border-white hover:bg-white/10 text-white font-display uppercase tracking-wider font-bold text-sm px-3.5 py-2 rounded transition-colors"
+          class="bg-white hover:bg-rose-50 text-auber-red font-display uppercase tracking-wider font-extrabold text-sm px-5 py-2.5 rounded shadow-sm transition-all duration-150 hover:-translate-y-0.5"
         >
           Rejoindre
         </a>
@@ -117,16 +111,10 @@ function isActive(href: string): boolean {
           </a>
         );
       })}
-      <div class="pt-4 mt-3 border-t border-white/10 grid grid-cols-2 gap-3">
-        <a
-          href={withBase('/billetterie')}
-          class="text-center bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded"
-        >
-          Billetterie N1F
-        </a>
+      <div class="pt-4 mt-3 border-t border-white/10">
         <a
           href={withBase('/rejoindre')}
-          class="text-center border border-white/40 hover:border-white text-white font-display uppercase tracking-wider font-bold text-sm px-4 py-2.5 rounded"
+          class="block w-full text-center bg-white hover:bg-rose-50 text-auber-red font-display uppercase tracking-wider font-extrabold text-sm px-4 py-2.5 rounded shadow-sm transition-colors"
         >
           Rejoindre
         </a>

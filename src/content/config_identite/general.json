@@ -9,7 +9,7 @@
   "afficheHeroDefaut": "/images/brand/hero-matchday-default.jpg",
   "kitPresseArchiveZip": "",
   "dossierSponsoringPdf": "",
-  "emailInscriptions": "5893008@idf.ffhandball.net",
+  "emailInscriptions": "inscriptions@aubervilliershandball.fr",
   "helloAssoBilletterieUrl": "https://www.helloasso.com/associations/club-municipal-d-aubervilliers-de-handball",
   "helloAssoBilletterieWidgetUrl": "",
   "brevoFormActionUrl": "",
@@ -17,6 +17,6 @@
   "googleCalendarEntrainementsEmbedUrl": "",
   "googleSiteVerification": "",
   "bingSiteVerification": "",
-  "codeCouleurPrimaire": "#1D2B64",
+  "codeCouleurPrimaire": "#0B46B8",
   "codeCouleurAccent": "#E11D48"
 }

@@ -7,9 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        'auber-blue': 'var(--color-auber-blue, #1D2B64)',
-        'auber-navy': '#1E2B7B',
-        'auber-navy-dark': '#141D54',
+        'auber-blue': 'var(--color-auber-blue, #0B46B8)',
+        'auber-navy': '#1254D4',
+        'auber-navy-dark': '#072B7A',
         'auber-red': 'var(--color-auber-red, #E11D48)',
         'auber-red-hover': '#D9232E',
         'court-white': '#FFFFFF',
@@ -25,7 +25,7 @@ export default {
       },
       boxShadow: {
         'editorial': '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06)',
-        'card-hover': '0 12px 28px -8px rgba(20, 29, 84, 0.14)',
+        'card-hover': '0 12px 28px -8px rgba(11, 70, 184, 0.16)',
       },
     },
   },

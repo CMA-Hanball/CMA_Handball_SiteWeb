@@ -124,7 +124,7 @@ content:
         label: "E-mail Officiel pour les Inscriptions & Licences"
         type: string
         required: true
-        default: "5893008@idf.ffhandball.net"
+        default: "inscriptions@aubervilliershandball.fr"
         description: "Adresse ouverte automatiquement lorsqu'un visiteur clique sur les boutons d'inscription."
       - name: helloAssoBilletterieUrl
         label: "Lien Billetterie Gratuite HelloAsso"
@@ -155,9 +155,9 @@ content:
         type: string
         description: "Valeur du content de la balise meta msvalidate.01 (Bing / DuckDuckGo)."
       - name: codeCouleurPrimaire
-        label: "Couleur Primaire (Bleu Aubervilliers Hex)"
+        label: "Couleur Primaire (Bleu Maillot Aubervilliers Hex)"
         type: string
-        default: "#1D2B64"
+        default: "#0B46B8"
       - name: codeCouleurAccent
         label: "Couleur Accent (Rouge Sportif Hex)"
         type: string
@@ -422,12 +422,12 @@ content:
         default: "nationale-1-feminine"
         options:
           values:
-            - { label: "Nationale 1 Féminine (N1F)", value: "nationale-1-feminine" }
-            - { label: "Séniors Masculins", value: "seniors-masculins" }
-            - { label: "Séniors Féminines 2", value: "seniors-feminines-2" }
-            - { label: "Filière Jeunes (U18 / U15 / U13)", value: "filiere-jeunes" }
-            - { label: "École de Hand (U11 / BabyHand)", value: "ecole-de-hand" }
+            - { label: "École de Hand (BabyHand / U9 / U11)", value: "ecole-de-hand" }
+            - { label: "Filière Jeunes (U13 / U15 / U18)", value: "filiere-jeunes" }
             - { label: "Loisir & Handfit", value: "loisir-handfit" }
+            - { label: "Séniors Féminines 2, 3 & Masculins 2", value: "seniors-masculins" }
+            - { label: "Séniors Masculins 1 (Régionale 2)", value: "regionale-2-masculine" }
+            - { label: "Nationale 1 Féminine (N1F)", value: "nationale-1-feminine" }
       - name: numeroMaillot
         label: "Numéro de Maillot"
         type: number

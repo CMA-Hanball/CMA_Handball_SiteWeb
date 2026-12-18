@@ -3,7 +3,7 @@ import rawBrandConfig from '../content/config_identite/general.json';
 
 export const TEMP_CREST_FALLBACK = '/images/brand/crest-1945-temp.jpg';
 export const DEFAULT_HERO_FALLBACK = '/images/brand/hero-matchday-default.jpg';
-export const DEFAULT_INSCRIPTION_EMAIL = '5893008@idf.ffhandball.net';
+export const DEFAULT_INSCRIPTION_EMAIL = 'inscriptions@aubervilliershandball.fr';
 
 export interface BrandConfig {
   clubName: string;
@@ -58,7 +58,7 @@ export function getBrandConfig(): BrandConfig {
     googleCalendarEntrainementsEmbedUrl: cleanPath(cfg.googleCalendarEntrainementsEmbedUrl),
     googleSiteVerification: cleanPath(cfg.googleSiteVerification),
     bingSiteVerification: cleanPath(cfg.bingSiteVerification),
-    codeCouleurPrimaire: cleanPath(cfg.codeCouleurPrimaire) || '#1D2B64',
+    codeCouleurPrimaire: cleanPath(cfg.codeCouleurPrimaire) || '#0B46B8',
     codeCouleurAccent: cleanPath(cfg.codeCouleurAccent) || '#E11D48',
   };
 }

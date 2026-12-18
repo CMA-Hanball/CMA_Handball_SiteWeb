@@ -1,11 +1,12 @@
 {
-  "lastUpdated": "2026-12-18T03:43:22.947Z",
+  "lastUpdated": "2026-12-18T17:04:00.728Z",
   "season": "2026-2027",
+  "division": "Nationale 1 Féminine",
   "teamId": "2127583",
   "source": "FFHandball FDME / HandAPI Officiel",
   "players": [
     {
-      "numeroLicence": "5893008202661",
+      "playerKey": "n1f-anitha-anpuchchelvan",
       "prenom": "Anitha",
       "nom": "ANPUCHCHELVAN",
       "nomComplet": "Anitha Anpuchchelvan",
@@ -20,7 +21,7 @@
       "exclusions2min": 1
     },
     {
-      "numeroLicence": "5893008202907",
+      "playerKey": "n1f-ella-zedjaoui",
       "prenom": "Ella",
       "nom": "ZEDJAOUI",
       "nomComplet": "Ella Zedjaoui",
@@ -35,7 +36,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203220",
+      "playerKey": "n1f-asty-amir",
       "prenom": "Asty",
       "nom": "AMIR",
       "nomComplet": "Asty Amir",
@@ -50,7 +51,7 @@
       "exclusions2min": 4
     },
     {
-      "numeroLicence": "5893008203072",
+      "playerKey": "n1f-myriame-mze-mouigni",
       "prenom": "Myriame",
       "nom": "MZE MOUIGNI",
       "nomComplet": "Myriame Mze Mouigni",
@@ -65,7 +66,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203084",
+      "playerKey": "n1f-fanta-meite",
       "prenom": "Fanta",
       "nom": "MEITE",
       "nomComplet": "Fanta Meite",
@@ -80,7 +81,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008202810",
+      "playerKey": "n1f-sandra-mbeko",
       "prenom": "Sandra",
       "nom": "MBEKO",
       "nomComplet": "Sandra Mbeko",
@@ -95,7 +96,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203224",
+      "playerKey": "n1f-naney-diarra",
       "prenom": "Naney",
       "nom": "DIARRA",
       "nomComplet": "Naney Diarra",
@@ -110,7 +111,7 @@
       "exclusions2min": 2
     },
     {
-      "numeroLicence": "5893008203228",
+      "playerKey": "n1f-koura-coulibaly",
       "prenom": "Koura",
       "nom": "COULIBALY",
       "nomComplet": "Koura Coulibaly",
@@ -125,7 +126,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203226",
+      "playerKey": "n1f-lalya-bougaa",
       "prenom": "Lalya",
       "nom": "BOUGAA",
       "nomComplet": "Lalya Bougaa",
@@ -140,7 +141,7 @@
       "exclusions2min": 1
     },
     {
-      "numeroLicence": "5893008203223",
+      "playerKey": "n1f-nabila-abdellaoui",
       "prenom": "Nabila",
       "nom": "ABDELLAOUI",
       "nomComplet": "Nabila Abdellaoui",
@@ -155,7 +156,7 @@
       "exclusions2min": 2
     },
     {
-      "numeroLicence": "5893008203216",
+      "playerKey": "n1f-jeanne-bonnard",
       "prenom": "Jeanne",
       "nom": "BONNARD",
       "nomComplet": "Jeanne Bonnard",
@@ -170,7 +171,7 @@
       "exclusions2min": 7
     },
     {
-      "numeroLicence": "5893008203235",
+      "playerKey": "n1f-nour-elhoda-mansari",
       "prenom": "Nour-Elhoda",
       "nom": "MANSARI",
       "nomComplet": "Nour-Elhoda Mansari",
@@ -185,7 +186,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203076",
+      "playerKey": "n1f-marine-brissonnaud",
       "prenom": "Marine",
       "nom": "BRISSONNAUD",
       "nomComplet": "Marine Brissonnaud",
@@ -200,7 +201,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203069",
+      "playerKey": "n1f-boula-kanoute",
       "prenom": "Boula",
       "nom": "KANOUTE",
       "nomComplet": "Boula Kanoute",
@@ -215,7 +216,7 @@
       "exclusions2min": 6
     },
     {
-      "numeroLicence": "5893008203070",
+      "playerKey": "n1f-sarah-haroune",
       "prenom": "Sarah",
       "nom": "HAROUNE",
       "nomComplet": "Sarah Haroune",
@@ -230,7 +231,7 @@
       "exclusions2min": 3
     },
     {
-      "numeroLicence": "5893008203221",
+      "playerKey": "n1f-lilou-travers",
       "prenom": "Lilou",
       "nom": "TRAVERS",
       "nomComplet": "Lilou Travers",
@@ -245,7 +246,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008202920",
+      "playerKey": "n1f-djata-bamba",
       "prenom": "Djata",
       "nom": "BAMBA",
       "nomComplet": "Djata Bamba",
@@ -260,7 +261,7 @@
       "exclusions2min": 7
     },
     {
-      "numeroLicence": "5893008203219",
+      "playerKey": "n1f-azais-hamidi",
       "prenom": "Azais",
       "nom": "HAMIDI",
       "nomComplet": "Azais Hamidi",
@@ -275,7 +276,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203066",
+      "playerKey": "n1f-whitley-boketsu",
       "prenom": "Whitley",
       "nom": "BOKETSU",
       "nomComplet": "Whitley Boketsu",
@@ -290,7 +291,7 @@
       "exclusions2min": 0
     },
     {
-      "numeroLicence": "5893008203203",
+      "playerKey": "n1f-kafine-bamba",
       "prenom": "Kafine",
       "nom": "BAMBA",
       "nomComplet": "Kafine Bamba",

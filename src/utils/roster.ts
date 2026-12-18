@@ -1,9 +1,11 @@
 // src/utils/roster.ts
 // Merges nightly FFHandball / HandAPI official match-sheet roster & stats
-// (src/data/ffhb-roster.json) with volunteer-authored biographies, portraits,
-// and custom positions in Pages CMS (src/content/joueurs_staff/*.md).
+// (src/data/ffhb-roster.json for N1F & src/data/ffhb-r2m-roster.json for R2M)
+// with volunteer-authored biographies, portraits, and custom positions in Pages CMS
+// (src/content/joueurs_staff/*.md).
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import liveRosterPayload from '../data/ffhb-roster.json';
+import n1fRosterPayload from '../data/ffhb-roster.json';
+import r2mRosterPayload from '../data/ffhb-r2m-roster.json';
 
 export interface UnifiedRosterMember {
   id: string;
@@ -34,6 +36,26 @@ function normalizeName(str: string): string {
     .trim();
 }
 
+const LIVE_ROSTER_BY_SLUG: Record<
+  string,
+  { payload: typeof n1fRosterPayload; defaultFieldPosition: string }
+> = {
+  'nationale-1-feminine': {
+    payload: n1fRosterPayload,
+    defaultFieldPosition: 'JOUEUSE',
+  },
+  'regionale-2-masculine': {
+    payload: r2mRosterPayload,
+    defaultFieldPosition: 'JOUEUR',
+  },
+};
+
+export function getLiveFFHBRosterCount(teamSlug: string): number {
+  const cfg = LIVE_ROSTER_BY_SLUG[teamSlug];
+  if (!cfg || !Array.isArray(cfg.payload.players)) return 0;
+  return cfg.payload.players.length;
+}
+
 export async function getUnifiedTeamRoster(teamSlug: string): Promise<{
   players: UnifiedRosterMember[];
   staff: UnifiedRosterMember[];
@@ -51,22 +73,26 @@ export async function getUnifiedTeamRoster(teamSlug: string): Promise<{
   const consumedCmsIds = new Set<string>();
   const unified: UnifiedRosterMember[] = [];
 
-  // For N1F, start from official live FFHandball / HandAPI FDME roster
-  if (teamSlug === 'nationale-1-feminine' && Array.isArray(liveRosterPayload.players)) {
-    for (const live of liveRosterPayload.players) {
+  const liveConfig = LIVE_ROSTER_BY_SLUG[teamSlug];
+  const livePayload = liveConfig?.payload;
+
+  // For N1F and R2M, start from official live FFHandball / HandAPI FDME roster
+  if (liveConfig && livePayload && Array.isArray(livePayload.players)) {
+    for (const live of livePayload.players) {
       const cms = cmsByName.get(normalizeName(live.nomComplet));
       if (cms) consumedCmsIds.add(cms.id);
       const rendered = cms ? await render(cms) : undefined;
 
       const isGk = cms ? cms.data.poste === 'GB' || live.gardienne : live.gardienne;
-      const poste = cms?.data.poste && cms.data.poste !== 'DC'
-        ? cms.data.poste
-        : isGk
-          ? 'GB'
-          : cms?.data.poste || 'JOUEUSE';
+      const poste =
+        cms?.data.poste && cms.data.poste !== 'DC'
+          ? cms.data.poste
+          : isGk
+            ? 'GB'
+            : cms?.data.poste || liveConfig.defaultFieldPosition;
 
       unified.push({
-        id: cms?.id || `ffhb-${live.numeroLicence}`,
+        id: cms?.id || `ffhb-${live.playerKey}`,
         nomComplet: cms?.data.nomComplet || live.nomComplet,
         role: cms?.data.role || 'joueur',
         equipeSlug: teamSlug,
@@ -122,6 +148,6 @@ export async function getUnifiedTeamRoster(teamSlug: string): Promise<{
   return {
     players,
     staff,
-    lastUpdated: liveRosterPayload.lastUpdated || '',
+    lastUpdated: livePayload?.lastUpdated || n1fRosterPayload.lastUpdated || '',
   };
 }

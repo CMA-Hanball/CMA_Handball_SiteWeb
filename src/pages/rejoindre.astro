@@ -9,11 +9,11 @@ const steps = [
   {
     num: '01',
     title: 'Séance d’Essai Gratuite',
-    desc: 'Venez essayer sur le créneau de votre catégorie au Gymnase Guy Môquet (tenue de sport + chaussures de salle propres).',
+    desc: 'Venez essayer sur le créneau de votre catégorie (tenue de sport + chaussures de salle propres).',
   },
   {
     num: '02',
-    title: 'Contactez le Secrétariat',
+    title: 'Contactez les Inscriptions',
     desc: `Envoyez un e-mail à ${brand.emailInscriptions} en précisant le nom, l’année de naissance et la catégorie souhaitée.`,
   },
   {
@@ -28,38 +28,120 @@ const steps = [
   },
 ];
 
+// Planning officiel Saison 2026–2027 (planing_saison_2026-2027_new.xlsx)
+// Ordre progressif : de l'École de Hand jusqu'à la Nationale 1 Féminine
 const categories = [
-  { name: 'École de Hand (BabyHand / U9 / U11)', years: '6 à 10 ans', schedule: 'Mercredi 14h–16h30 & Samedi 10h–12h' },
-  { name: 'Filière Jeunes (U13 / U15 / U18)', years: '11 à 17 ans', schedule: 'Mardi & Jeudi 17h30–19h45' },
-  { name: 'Séniors Compétition (Régional / Dép.)', years: '18 ans et +', schedule: 'Mardi & Vendredi 20h00–22h00' },
-  { name: 'Nationale 1 Féminine (N1F)', years: 'Collectif Élite', schedule: 'Lun, Mer, Jeu (soirs)' },
-  { name: 'Loisir & Handfit Santé', years: 'Adultes mixte', schedule: 'Lundi 18h30 & Vendredi 18h45' },
+  {
+    name: 'BabyHand & École de Hand',
+    years: 'Premiers pas',
+    schedule: 'Samedi 10h00 – 12h00',
+    gym: 'Gymnase Guy Môquet',
+  },
+  {
+    name: 'U11 Mixte',
+    years: '9 – 10 ans',
+    schedule: 'Mardi, Mercredi, Jeudi & Vendredi 17h30 – 19h00',
+    gym: 'Gymnase Guy Môquet',
+  },
+  {
+    name: 'U13 Féminines',
+    years: '11 – 12 ans',
+    schedule: 'Lundi 17h30 – 19h00 (G.M) • Mercredi 16h30 – 18h00 (H.W) • Vendredi 17h30 – 19h00 (G.H)',
+    gym: 'Guy Môquet / Henri Wallon / Gisèle Halimi',
+  },
+  {
+    name: 'U13 Masculins',
+    years: '11 – 12 ans',
+    schedule: 'Lundi & Mercredi 17h30 – 19h00',
+    gym: 'Gymnase Gisèle Halimi',
+  },
+  {
+    name: 'U15 Féminines',
+    years: '13 – 14 ans',
+    schedule: 'Lundi 19h00 – 20h30 (G.M) • Vendredi 19h00 – 20h30 (G.H)',
+    gym: 'Guy Môquet / Gisèle Halimi',
+  },
+  {
+    name: 'U15 Masculins',
+    years: '13 – 14 ans',
+    schedule: 'Lundi & Mercredi 19h00 – 20h30',
+    gym: 'Gymnase Gisèle Halimi',
+  },
+  {
+    name: 'U18 Masculins 1',
+    years: '15 – 17 ans',
+    schedule: 'Mardi 19h00 – 20h30 (H.W) • Jeudi 19h00 – 20h30 (G.M)',
+    gym: 'Henri Wallon / Guy Môquet',
+  },
+  {
+    name: 'U18 Masculins 2',
+    years: '15 – 17 ans',
+    schedule: 'Mercredi 19h00 – 20h30 (G.M) • Vendredi 19h00 – 20h30 (Rob)',
+    gym: 'Guy Môquet / Robespierre',
+  },
+  {
+    name: 'Séniors Féminines 2 (SF2)',
+    years: 'Régionale 2 Féminine',
+    schedule: 'Mardi 20h30 – 22h00 (H.W) • Vendredi 19h00 – 20h30 (G.M)',
+    gym: 'Henri Wallon / Guy Môquet',
+  },
+  {
+    name: 'Séniors Féminines 3 (SF3)',
+    years: 'Territorial 93',
+    schedule: 'Mardi 20h30 – 22h00 (H.W) • Vendredi 20h30 – 22h00 (Rob)',
+    gym: 'Henri Wallon / Robespierre',
+  },
+  {
+    name: 'Séniors Masculins 2 (SM2)',
+    years: 'Territorial 93',
+    schedule: 'Mercredi 20h30 – 22h00 (Corb) • Vendredi 20h30 – 22h00 (G.H)',
+    gym: 'Le Corbusier / Gisèle Halimi',
+  },
+  {
+    name: 'Séniors Masculins 1 (SM1 — R2)',
+    years: 'Régionale 2 Masculine',
+    schedule: 'Mardi & Jeudi 20h30 – 22h00',
+    gym: 'Gymnase Guy Môquet',
+  },
+  {
+    name: 'Nationale 1 Féminine (SF1 / N1F)',
+    years: 'Collectif Élite Nationale',
+    schedule: 'Lundi, Mercredi & Vendredi 20h30 – 22h00 • Mardi 19h00 – 20h30',
+    gym: 'Gymnase Guy Môquet',
+  },
+];
+
+const gymnasesLegend = [
+  { code: 'G.M', name: 'Gymnase Guy Môquet' },
+  { code: 'G.H', name: 'Gymnase Gisèle Halimi' },
+  { code: 'H.W', name: 'Gymnase Henri Wallon' },
+  { code: 'Corb', name: 'Gymnase Le Corbusier' },
+  { code: 'Rob', name: 'Gymnase Robespierre' },
 ];
 ---
 
 <BaseLayout
-  title="Inscriptions & École de Hand Aubervilliers (93)"
-  description="Rejoignez le CMA Handball en Seine-Saint-Denis (93) pour la saison 2026–2027 : école de hand Aubervilliers dès 6 ans, filière jeunes, séniors, Handfit et démarches de licence FFHandball au Gymnase Guy Môquet."
+  title="Inscriptions & Planning 2026–2027 — Handball Aubervilliers (93)"
+  description="Rejoignez le CMA Handball en Seine-Saint-Denis (93) pour la saison 2026–2027 : planning officiel des entraînements, école de hand, filière jeunes, séniors R2M, N1F et démarches de licence FFHandball."
 >
   <section class="bg-auber-blue text-white py-14 border-b-4 border-auber-red">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
+      <span class="font-mono text-xs uppercase tracking-widest text-rose-200 font-semibold block">
         Saison 2026–2027 • Club Affilié FFHandball 5893008
       </span>
       <h1 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight mt-1">
         Rejoindre le CMA Handball
       </h1>
-      <p class="mt-3 text-slate-200 max-w-2xl text-sm sm:text-base">
-        Filles et garçons dès 6 ans, compétiteurs confirmés ou pratiquants Handfit santé :
-        contactez le secrétariat pour réserver votre séance d'essai et démarrer votre inscription.
+      <p class="mt-3 text-slate-100 max-w-2xl text-sm sm:text-base">
+        De l'École de Hand aux équipes Séniors R2M et Nationale 1 Féminine : contactez le club pour
+        réserver votre séance d'essai et démarrer votre inscription.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a
           href={buildInscriptionMailto()}
           class="inline-flex items-center gap-2 bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-base px-6 py-3.5 rounded shadow-lg transition-all hover:-translate-y-0.5"
         >
-          <span>S'inscrire par e-mail ({brand.emailInscriptions})</span>
-          <span aria-hidden="true">→</span>
+          <span>S'inscrire ici</span>
         </a>
       </div>
     </div>
@@ -80,20 +162,24 @@ const categories = [
         ))}
       </div>
 
-      <!-- Categories & Schedules Table (No Prices) -->
+      <!-- Full Official 2026-2027 Training Schedule Table (No Prices) -->
       <div class="bg-white border border-hairline rounded-lg overflow-hidden shadow-editorial" data-reveal>
-        <div class="px-6 py-4 bg-auber-blue text-white">
+        <div class="px-6 py-4 bg-auber-blue text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h2 class="font-display font-extrabold text-2xl uppercase tracking-wide">
-            Catégories &amp; Créneaux 2026–2027 (Gymnase Guy Môquet)
+            Planning Officiel des Entraînements — Saison 2026–2027
           </h2>
+          <span class="font-mono text-xs text-slate-100 bg-white/10 border border-white/15 px-3 py-1 rounded self-start sm:self-auto">
+            Aubervilliers (5 gymnases)
+          </span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-court-surface border-b border-hairline font-display uppercase text-xs tracking-wider text-ink-muted">
                 <th class="py-3 px-5">Catégorie</th>
-                <th class="py-3 px-4">Âge / Profil</th>
-                <th class="py-3 px-4">Créneaux Guy Môquet</th>
+                <th class="py-3 px-4">Profil / Niveau</th>
+                <th class="py-3 px-4">Créneaux Hebdomadaires</th>
+                <th class="py-3 px-4">Gymnase(s)</th>
                 <th class="py-3 px-5 text-right">Inscription</th>
               </tr>
             </thead>
@@ -102,13 +188,14 @@ const categories = [
                 <tr class="hover:bg-court-surface/60">
                   <td class="py-3.5 px-5 font-semibold text-auber-blue">{c.name}</td>
                   <td class="py-3.5 px-4 text-xs text-ink-muted">{c.years}</td>
-                  <td class="py-3.5 px-4 text-xs text-ink-dark">{c.schedule}</td>
-                  <td class="py-3.5 px-5 text-right">
+                  <td class="py-3.5 px-4 text-xs text-ink-dark font-medium">{c.schedule}</td>
+                  <td class="py-3.5 px-4 text-xs text-ink-muted">{c.gym}</td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap">
                     <a
                       href={buildInscriptionMailto(c.name)}
                       class="inline-flex items-center gap-1 font-display uppercase tracking-wider font-bold text-xs text-auber-red hover:text-auber-blue transition-colors"
                     >
-                      Écrire au club →
+                      S'inscrire ici
                     </a>
                   </td>
                 </tr>
@@ -116,18 +203,26 @@ const categories = [
             </tbody>
           </table>
         </div>
+        <div class="px-6 py-3.5 bg-court-surface border-t border-hairline flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted">
+          <span class="font-mono font-bold uppercase text-auber-blue">Légende gymnases :</span>
+          {gymnasesLegend.map((g) => (
+            <span>
+              <strong class="font-mono text-ink-dark">{g.code}</strong> = {g.name}
+            </span>
+          ))}
+        </div>
       </div>
 
       <!-- Direct Email Sign-up Callout -->
       <div class="bg-auber-navy-dark text-white rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-editorial" data-reveal>
         <div class="max-w-2xl space-y-2">
-          <span class="font-mono text-xs uppercase tracking-widest text-rose-300 font-semibold block">
-            Secrétariat Officiel FFHandball
+          <span class="font-mono text-xs uppercase tracking-widest text-rose-200 font-semibold block">
+            Inscriptions &amp; Licences CMA Handball
           </span>
           <h2 class="font-display font-extrabold text-3xl uppercase">
             Démarrer Votre Inscription par E-mail
           </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
+          <p class="text-sm text-slate-200 leading-relaxed">
             Cliquez sur le bouton ci-contre pour ouvrir un message pré-rempli vers notre adresse
             officielle <strong class="text-white font-mono">{brand.emailInscriptions}</strong>.
             Notre équipe vous répondra avec la fiche de renseignements et les modalités complètes.
@@ -138,7 +233,7 @@ const categories = [
             href={buildInscriptionMailto()}
             class="bg-auber-red hover:bg-auber-red-hover text-white font-display uppercase tracking-wider font-extrabold text-sm px-6 py-3.5 rounded shadow transition-colors"
           >
-            Ouvrir mon e-mail →
+            S'inscrire ici
           </a>
           <button
             type="button"
