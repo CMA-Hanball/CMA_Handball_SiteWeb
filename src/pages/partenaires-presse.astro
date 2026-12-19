@@ -92,24 +92,55 @@ const swatches = [
 
       <!-- Tier 2 & 3: Corporate / Local Sponsors -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="border border-hairline rounded-lg p-6 bg-white">
-          <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
-            Partenaires Majeurs &amp; Officiels
-          </h3>
+        <div class="border border-hairline rounded-lg p-6 bg-white shadow-editorial flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+              Partenaires Majeurs &amp; Sponsors Officiels
+            </h3>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-auber-red/10 text-auber-red shrink-0">
+              Sponsors
+            </span>
+          </div>
           {officiels.length > 0 ? (
-            <div class="mt-4 grid grid-cols-2 gap-4">
+            <div class={`mt-5 grid gap-4 ${officiels.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
               {officiels.map((p) => (
                 <a
                   href={p.data.siteWebUrl || '#'}
                   target={p.data.siteWebUrl ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  class="p-4 border border-hairline rounded bg-court-surface text-center font-display font-bold text-auber-blue"
+                  class="group p-5 border border-hairline hover:border-auber-blue rounded-lg bg-court-surface hover:bg-white transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-card-hover"
                 >
-                  {p.data.logoFichier ? (
-                    <img src={withBase(p.data.logoFichier)} alt={p.data.nom} class="h-10 mx-auto object-contain" />
-                  ) : (
-                    p.data.nom
-                  )}
+                  <div class="bg-white border border-hairline rounded-md px-5 py-4 flex items-center justify-center min-h-[84px]">
+                    {p.data.logoFichier ? (
+                      <img
+                        src={withBase(p.data.logoFichier)}
+                        alt={`Logo ${p.data.nom} — Sponsor officiel CMA Handball`}
+                        class="h-11 sm:h-12 w-auto max-w-[220px] object-contain group-hover:scale-105 transition-transform duration-200"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span class="font-display font-extrabold text-2xl text-auber-blue uppercase">
+                        {p.data.nom}
+                      </span>
+                    )}
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-extrabold text-xl text-auber-blue uppercase group-hover:text-auber-red transition-colors">
+                        {p.data.nom}
+                      </span>
+                      {p.data.siteWebUrl && (
+                        <span class="font-mono text-[11px] font-semibold text-auber-blue group-hover:text-auber-red underline shrink-0">
+                          Site officiel ↗
+                        </span>
+                      )}
+                    </div>
+                    {p.data.descriptionCourte && (
+                      <p class="text-xs text-ink-muted leading-relaxed">
+                        {p.data.descriptionCourte}
+                      </p>
+                    )}
+                  </div>
                 </a>
               ))}
             </div>
